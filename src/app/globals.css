@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* Trap Font - Custom font via CDN or local files */
+@font-face {
+  font-family: 'Trap';
+  src: url('https://fonts.cdnfonts.com/s/89544/Trap-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Trap';
+  src: url('https://fonts.cdnfonts.com/s/89544/Trap-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Trap';
+  src: url('https://fonts.cdnfonts.com/s/89544/Trap-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Trap';
+  src: url('https://fonts.cdnfonts.com/s/89544/Trap-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* PP Mori Font - Custom font */
+@font-face {
+  font-family: 'PP Mori';
+  src: url('https://cdn.jsdelivr.net/gh/amaralbruno9/pp-mori-font@latest/PPMori-Regular.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/amaralbruno9/pp-mori-font@latest/PPMori-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* PP Frama Font - Custom font */
+@font-face {
+  font-family: 'PP Frama';
+  src: url('https://cdn.jsdelivr.net/gh/amaralbruno9/pp-frama-font@latest/PPFrama-Regular.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/amaralbruno9/pp-frama-font@latest/PPFrama-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Brand Colors */
+  --freeda-red: #F02C2C;
+  --freeda-gray: #EDEDED;
+
+  /* Font Families */
+  --font-trap: 'Trap', system-ui, -apple-system, sans-serif;
+  --font-inter: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-space-mono: var(--font-space-mono), 'Space Mono', monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-freeda-red: var(--freeda-red);
+  --color-freeda-gray: var(--freeda-gray);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-space-mono);
+  --font-heading: var(--font-trap);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+}
+
+/* Utility classes for fonts */
+.font-trap {
+  font-family: var(--font-trap);
+}
+
+.font-space-mono {
+  font-family: var(--font-space-mono);
+}
+
+/* Custom utility for hero heading */
+.hero-heading {
+  font-family: var(--font-trap);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 110%;
+  letter-spacing: -1.6px;
+}
+
+/* Custom button styles */
+.btn-primary {
+  background-color: var(--freeda-red);
+  color: white;
+  font-family: var(--font-space-mono);
+  font-size: 18px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  color: black;
+  font-family: var(--font-space-mono);
+  font-size: 18px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  transition: border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Logo Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

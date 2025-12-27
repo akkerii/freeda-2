@@ -1,0 +1,112 @@
+{
+  "id": "hero",
+  "type": "SharedSlice",
+  "name": "Hero",
+  "description": "Main hero section with headline, description, CTAs and product image",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default hero variation",
+      "imageUrl": "",
+      "primary": {
+        "logo_icon": {
+          "type": "Image",
+          "config": {
+            "label": "Logo Icon",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "logo_text": {
+          "type": "Text",
+          "config": {
+            "label": "Logo Text",
+            "placeholder": "Freeda."
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": "Main headline text"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "Hero description text",
+            "allowTargetBlank": true,
+            "multi": "paragraph"
+          }
+        },
+        "primary_button_text": {
+          "type": "Text",
+          "config": {
+            "label": "Primary Button Text",
+            "placeholder": "Get Started"
+          }
+        },
+        "primary_button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Primary Button Link",
+            "placeholder": "Link for primary button",
+            "allowTargetBlank": true
+          }
+        },
+        "secondary_button_text": {
+          "type": "Text",
+          "config": {
+            "label": "Secondary Button Text",
+            "placeholder": "Learn More"
+          }
+        },
+        "secondary_button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Secondary Button Link",
+            "placeholder": "Link for secondary button",
+            "allowTargetBlank": true
+          }
+        },
+        "hero_image": {
+          "type": "Image",
+          "config": {
+            "label": "Hero Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "decorative_image_1": {
+          "type": "Image",
+          "config": {
+            "label": "Decorative Image 1 (Top Left)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "decorative_image_2": {
+          "type": "Image",
+          "config": {
+            "label": "Decorative Image 2 (Top Right)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "decorative_image_3": {
+          "type": "Image",
+          "config": {
+            "label": "Decorative Image 3 (Left)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

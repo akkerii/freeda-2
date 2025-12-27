@@ -1,0 +1,65 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "You build. We double-check."
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Construction risk starts long before the site opens. Freeda analyses plans and technical documents to detect errors early - before they turn into delays, redesigns, or disputes."
+            }
+          }
+        ]
+      },
+      "primary_button_text": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Request Demo"
+      },
+      "primary_button_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "url": "#demo",
+          "link_type": "Web"
+        }
+      },
+      "secondary_button_text": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Watch Video"
+      },
+      "secondary_button_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "url": "#video",
+          "link_type": "Web"
+        }
+      },
+      "hero_image": {
+        "__TYPE__": "ImageContent",
+        "value": {
+          "origin": {
+            "url": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200",
+            "width": 1200,
+            "height": 800
+          },
+          "alt": "Construction project dashboard"
+        }
+      },
+      "background_color": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Gray"
+      }
+    },
+    "items": []
+  }
+]
