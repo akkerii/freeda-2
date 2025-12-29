@@ -26,7 +26,7 @@ const Hero = ({ slice }: HeroProps) => {
 
       {/* Red Vertical Line - Left (coming from below - red at bottom) */}
       <div
-        className="absolute left-[28%] bottom-0 w-[1.26px] h-[80%] pointer-events-none hidden lg:block z-20"
+        className="absolute left-[28%] bottom-0 w-[1.26px] h-[80%] pointer-events-none hidden lg:block z-30"
         style={{
           background: 'linear-gradient(to top, #EC0606 0%, rgba(255,255,255,0.1) 100%)',
         }}
@@ -34,7 +34,7 @@ const Hero = ({ slice }: HeroProps) => {
 
       {/* Red Vertical Line - Right (coming from above - red at top) */}
       <div
-        className="absolute right-[26%] top-0 w-[1.26px] h-[80%] pointer-events-none hidden lg:block z-20"
+        className="absolute right-[26%] top-0 w-[1.26px] h-[80%] pointer-events-none hidden lg:block z-30"
         style={{
           background: 'linear-gradient(to bottom, #EC0606 0%, rgba(255,255,255,0.1) 100%)',
         }}
@@ -42,37 +42,37 @@ const Hero = ({ slice }: HeroProps) => {
 
       {/* Decorative Red Dots with Numbers */}
       {/* Top Left */}
-      <div className="absolute left-[30%] top-[18%] hidden lg:flex items-center gap-2 pointer-events-none">
+      <div className="absolute left-[30%] top-[18%] hidden lg:flex items-center gap-2 pointer-events-none z-30">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
       </div>
 
       {/* Top Right */}
-      <div className="absolute right-[24%] top-[14%] hidden lg:flex items-center gap-2 pointer-events-none">
+      <div className="absolute right-[24%] top-[14%] hidden lg:flex items-center gap-2 pointer-events-none z-30">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
       </div>
 
       {/* Middle Left */}
-      <div className="absolute left-[30%] top-[45%] hidden lg:flex items-center gap-2 pointer-events-none">
+      <div className="absolute left-[30%] top-[45%] hidden lg:flex items-center gap-2 pointer-events-none z-30">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
       </div>
 
       {/* Bottom Left */}
-      <div className="absolute left-[14%] top-[58%] hidden lg:flex items-center gap-2 pointer-events-none">
+      <div className="absolute left-[14%] top-[58%] hidden lg:flex items-center gap-2 pointer-events-none z-30">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
       </div>
 
       {/* Bottom Right */}
-      <div className="absolute right-[10%] top-[55%] hidden lg:flex items-center gap-2 pointer-events-none">
+      <div className="absolute right-[10%] top-[55%] hidden lg:flex items-center gap-2 pointer-events-none z-30">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
       </div>
 
       {/* Middle Right near image */}
-      <div className="absolute right-[24%] top-[68%] hidden lg:flex items-center gap-2 pointer-events-none">
+      <div className="absolute right-[24%] top-[68%] hidden lg:flex items-center gap-2 pointer-events-none z-30">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
       </div>
@@ -156,7 +156,7 @@ const Hero = ({ slice }: HeroProps) => {
           </div>
 
           {/* Hero Image - extends beyond section (cut off at bottom) */}
-          <div className="w-full max-w-[1139px] mt-8 md:mt-12 lg:mt-16 pb-[200px]">
+          <div className="relative z-10 w-full max-w-[1139px] mt-12 md:mt-16 lg:mt-20 xl:mt-24 pb-[200px]">
             {slice.primary.hero_image?.url ? (
               <PrismicNextImage
                 field={slice.primary.hero_image}
