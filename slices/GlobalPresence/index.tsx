@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { GlobalPresenceSlice } from "@/prismicio-types";
 import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";

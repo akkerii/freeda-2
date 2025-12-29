@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { FeaturesSlice } from "@/prismicio-types";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";

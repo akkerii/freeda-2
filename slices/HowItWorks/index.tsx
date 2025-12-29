@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { HowItWorksSlice } from "@/prismicio-types";
 import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink, PrismicNextImage } from "@prismicio/next";

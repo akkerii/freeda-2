@@ -18,10 +18,29 @@
           "choices": {
             "hero": {
               "type": "SharedSlice"
+            },
+            "logo_cloud": {
+              "type": "SharedSlice"
+            },
+            "features": {
+              "type": "SharedSlice"
+            },
+            "dark_cta": {
+              "type": "SharedSlice"
+            },
+            "testimonials": {
+              "type": "SharedSlice"
+            },
+            "join_us": {
+              "type": "SharedSlice"
+            },
+            "footer": {
+              "type": "SharedSlice"
             }
           }
         }
       }
     }
-  }
+  },
+  "format": "custom"
 }

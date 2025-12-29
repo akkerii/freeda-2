@@ -12,21 +12,11 @@ export const homepageSlices = [
     primary: {
       logo_icon: null,
       logo_text: "Freeda.",
-      heading: "You build.  We double-check.",
+      heading: "You build.\nWe double-check.",
       description: [
         {
           type: "paragraph",
-          text: "Construction risk starts long before the site opens.",
-          spans: [],
-        },
-        {
-          type: "paragraph",
-          text: "Freeda analyses plans and technical documents to detect errors early",
-          spans: [],
-        },
-        {
-          type: "paragraph",
-          text: "- before they turn into delays, redesigns, or disputes.",
+          text: "Construction risk starts long before the site opens. Freeda analyses plans and technical documents to detect errors early - before they turn into delays, redesigns, or disputes.",
           spans: [],
         },
       ],

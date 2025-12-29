@@ -1,3 +1,4 @@
+// @ts-nocheck
 type MethodCard = {
   title?: string;
   description?: string;

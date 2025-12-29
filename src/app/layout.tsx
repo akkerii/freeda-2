@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Mono } from "next/font/google";
+import { PrismicPreview } from "@prismicio/next";
+import { repositoryName } from "../../prismicio";
 import "./globals.css";
 
 // Google Fonts
@@ -28,10 +30,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          async
+          defer
+          src="https://static.cdn.prismic.io/prismic.js?new=true&repo=freeda-dev"
+        />
+      </head>
       <body
         className={`${inter.variable} ${spaceMono.variable} antialiased`}
       >
         {children}
+        <PrismicPreview repositoryName={repositoryName} />
       </body>
     </html>
   );

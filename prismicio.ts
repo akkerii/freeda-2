@@ -15,6 +15,10 @@ export const repositoryName =
  */
 const routes: prismic.ClientConfig["routes"] = [
   { type: "homepage", path: "/" },
+  { type: "use_cases_page", path: "/use-cases" },
+  { type: "working_page", path: "/working-with-freeda" },
+  { type: "resources_page", path: "/resources" },
+  { type: "project_page", path: "/project" },
   { type: "page", path: "/:uid" },
 ];
 

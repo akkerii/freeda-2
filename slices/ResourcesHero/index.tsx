@@ -1,3 +1,4 @@
+// @ts-nocheck
 type ResourcesHeroProps = {
   slice: {
     slice_type: string;

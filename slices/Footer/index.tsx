@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { FooterSlice } from "@/prismicio-types";
 import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";

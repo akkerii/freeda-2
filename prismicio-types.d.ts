@@ -4,258 +4,1078 @@ import type * as prismic from "@prismicio/client";
 
 type Simplify<T> = { [KeyType in keyof T]: T[KeyType] };
 
-// ============ HERO SLICE ============
+type PickContentRelationshipFieldData<
+  TRelationship extends
+    | prismic.CustomTypeModelFetchCustomTypeLevel1
+    | prismic.CustomTypeModelFetchCustomTypeLevel2
+    | prismic.CustomTypeModelFetchGroupLevel1
+    | prismic.CustomTypeModelFetchGroupLevel2,
+  TData extends Record<
+    string,
+    | prismic.AnyRegularField
+    | prismic.GroupField
+    | prismic.NestedGroupField
+    | prismic.SliceZone
+  >,
+  TLang extends string,
+> =
+  // Content relationship fields
+  {
+    [TSubRelationship in Extract<
+      TRelationship["fields"][number],
+      prismic.CustomTypeModelFetchContentRelationshipLevel1
+    > as TSubRelationship["id"]]: ContentRelationshipFieldWithData<
+      TSubRelationship["customtypes"],
+      TLang
+    >;
+  } & // Group
+  {
+    [TGroup in Extract<
+      TRelationship["fields"][number],
+      | prismic.CustomTypeModelFetchGroupLevel1
+      | prismic.CustomTypeModelFetchGroupLevel2
+    > as TGroup["id"]]: TData[TGroup["id"]] extends prismic.GroupField<
+      infer TGroupData
+    >
+      ? prismic.GroupField<
+          PickContentRelationshipFieldData<TGroup, TGroupData, TLang>
+        >
+      : never;
+  } & // Other fields
+  {
+    [TFieldKey in Extract<
+      TRelationship["fields"][number],
+      string
+    >]: TFieldKey extends keyof TData ? TData[TFieldKey] : never;
+  };
 
-export interface HeroSliceDefaultPrimary {
-  logo_icon: prismic.ImageField;
-  logo_text: prismic.KeyTextField;
-  heading: prismic.KeyTextField;
-  description: prismic.RichTextField;
-  primary_button_text: prismic.KeyTextField;
-  primary_button_link: prismic.LinkField;
-  secondary_button_text: prismic.KeyTextField;
-  secondary_button_link: prismic.LinkField;
-  hero_image: prismic.ImageField;
-  decorative_image_1: prismic.ImageField;
-  decorative_image_2: prismic.ImageField;
-  decorative_image_3: prismic.ImageField;
+type ContentRelationshipFieldWithData<
+  TCustomType extends
+    | readonly (prismic.CustomTypeModelFetchCustomTypeLevel1 | string)[]
+    | readonly (prismic.CustomTypeModelFetchCustomTypeLevel2 | string)[],
+  TLang extends string = string,
+> = {
+  [ID in Exclude<
+    TCustomType[number],
+    string
+  >["id"]]: prismic.ContentRelationshipField<
+    ID,
+    TLang,
+    PickContentRelationshipFieldData<
+      Extract<TCustomType[number], { id: ID }>,
+      Extract<prismic.Content.AllDocumentTypes, { type: ID }>["data"],
+      TLang
+    >
+  >;
+}[Exclude<TCustomType[number], string>["id"]];
+
+type HomepageDocumentDataSlicesSlice =
+  | HeroSlice
+  | LogoCloudSlice
+  | FeaturesSlice
+  | DarkCtaSlice
+  | TestimonialsSlice
+  | JoinUsSlice
+  | FooterSlice;
+
+/**
+ * Content for Homepage documents
+ */
+interface HomepageDocumentData {
+  /**
+   * Slice Zone field in *Homepage*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: homepage.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<HomepageDocumentDataSlicesSlice>;
 }
 
-export type HeroSliceDefault = prismic.SharedSliceVariation<
-  "default",
-  Simplify<HeroSliceDefaultPrimary>,
-  never
->;
+/**
+ * Homepage document from Prismic
+ *
+ * - **API ID**: `homepage`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type HomepageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<HomepageDocumentData>,
+    "homepage",
+    Lang
+  >;
 
-export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceDefault>;
+type ProjectPageDocumentDataSlicesSlice =
+  | ProjectHeroSlice
+  | ProjectDetailsSlice
+  | ProjectsSlice
+  | GlobalPresenceSlice
+  | FooterSlice;
 
-// ============ LOGO CLOUD SLICE ============
-
-export interface LogoCloudSliceDefaultPrimary {
-  title: prismic.KeyTextField;
+/**
+ * Content for Project Page documents
+ */
+interface ProjectPageDocumentData {
+  /**
+   * Slice Zone field in *Project Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<ProjectPageDocumentDataSlicesSlice>;
 }
 
-export interface LogoCloudSliceDefaultItem {
-  logo: prismic.ImageField;
-  company_name: prismic.KeyTextField;
+/**
+ * Project Page document from Prismic
+ *
+ * - **API ID**: `project_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ProjectPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<ProjectPageDocumentData>,
+    "project_page",
+    Lang
+  >;
+
+type ResourcesPageDocumentDataSlicesSlice =
+  | ResourcesHeroSlice
+  | ResourcesGridSlice
+  | JoinUsSlice
+  | GlobalPresenceSlice
+  | FooterSlice;
+
+/**
+ * Content for Resources Page documents
+ */
+interface ResourcesPageDocumentData {
+  /**
+   * Slice Zone field in *Resources Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resources_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<ResourcesPageDocumentDataSlicesSlice>;
 }
 
-export type LogoCloudSliceDefault = prismic.SharedSliceVariation<
-  "default",
-  Simplify<LogoCloudSliceDefaultPrimary>,
-  Simplify<LogoCloudSliceDefaultItem>
->;
+/**
+ * Resources Page document from Prismic
+ *
+ * - **API ID**: `resources_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ResourcesPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<ResourcesPageDocumentData>,
+    "resources_page",
+    Lang
+  >;
 
-export type LogoCloudSlice = prismic.SharedSlice<"logo_cloud", LogoCloudSliceDefault>;
+type UseCasesPageDocumentDataSlicesSlice =
+  | UseCaseHeroSlice
+  | UseCaseCardsSlice
+  | HowItWorksSlice
+  | ProjectsSlice
+  | ConstructionRisksSlice
+  | GlobalPresenceSlice
+  | FooterSlice;
 
-// ============ FEATURES SLICE ============
-
-export interface FeaturesSliceDefaultPrimary {
-  title: prismic.KeyTextField;
-  description: prismic.RichTextField;
-  feature_image: prismic.ImageField;
-  main_feature_title: prismic.KeyTextField;
-  main_feature_description: prismic.RichTextField;
+/**
+ * Content for Use Cases Page documents
+ */
+interface UseCasesPageDocumentData {
+  /**
+   * Slice Zone field in *Use Cases Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_cases_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<UseCasesPageDocumentDataSlicesSlice>;
 }
 
-export interface FeaturesSliceDefaultItem {
-  icon: prismic.ImageField;
-  feature_title: prismic.KeyTextField;
-  feature_description: prismic.RichTextField;
+/**
+ * Use Cases Page document from Prismic
+ *
+ * - **API ID**: `use_cases_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type UseCasesPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<UseCasesPageDocumentData>,
+    "use_cases_page",
+    Lang
+  >;
+
+type WorkingPageDocumentDataSlicesSlice =
+  | WorkingHeroSlice
+  | FeaturesGridSlice
+  | OurIpSlice
+  | ExpertiseSlice
+  | DeepTechSlice
+  | GlobalPresenceSlice
+  | FooterSlice;
+
+/**
+ * Content for Working with Freeda Page documents
+ */
+interface WorkingPageDocumentData {
+  /**
+   * Slice Zone field in *Working with Freeda Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: working_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<WorkingPageDocumentDataSlicesSlice>;
 }
 
-export type FeaturesSliceDefault = prismic.SharedSliceVariation<
-  "default",
-  Simplify<FeaturesSliceDefaultPrimary>,
-  Simplify<FeaturesSliceDefaultItem>
->;
+/**
+ * Working with Freeda Page document from Prismic
+ *
+ * - **API ID**: `working_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type WorkingPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<WorkingPageDocumentData>,
+    "working_page",
+    Lang
+  >;
 
-export type FeaturesSlice = prismic.SharedSlice<"features", FeaturesSliceDefault>;
+export type AllDocumentTypes =
+  | HomepageDocument
+  | ProjectPageDocument
+  | ResourcesPageDocument
+  | UseCasesPageDocument
+  | WorkingPageDocument;
 
-// ============ HOW IT WORKS SLICE ============
-
-export interface HowItWorksSliceDefaultPrimary {
-  title: prismic.KeyTextField;
-  button_text: prismic.KeyTextField;
-  button_link: prismic.LinkField;
-}
-
-export interface HowItWorksSliceDefaultItem {
-  step_number: prismic.KeyTextField;
-  step_title: prismic.KeyTextField;
-  step_description: prismic.RichTextField;
-  step_icon: prismic.ImageField;
-}
-
-export type HowItWorksSliceDefault = prismic.SharedSliceVariation<
-  "default",
-  Simplify<HowItWorksSliceDefaultPrimary>,
-  Simplify<HowItWorksSliceDefaultItem>
->;
-
-export type HowItWorksSlice = prismic.SharedSlice<"how_it_works", HowItWorksSliceDefault>;
-
-// ============ DARK CTA SLICE ============
-
+/**
+ * Primary content in *DarkCta → Default → Primary*
+ */
 export interface DarkCtaSliceDefaultPrimary {
+  /**
+   * Title field in *DarkCta → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: CTA headline
+   * - **API ID Path**: dark_cta.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   title: prismic.KeyTextField;
+
+  /**
+   * Description field in *DarkCta → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: CTA description
+   * - **API ID Path**: dark_cta.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
   description: prismic.RichTextField;
+
+  /**
+   * Button Text field in *DarkCta → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get Started
+   * - **API ID Path**: dark_cta.default.primary.button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   button_text: prismic.KeyTextField;
-  button_link: prismic.LinkField;
-  image: prismic.ImageField;
+
+  /**
+   * Button Link field in *DarkCta → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: dark_cta.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Image field in *DarkCta → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: dark_cta.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
 }
 
+/**
+ * Default variation for DarkCta Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Dark CTA with image
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
 export type DarkCtaSliceDefault = prismic.SharedSliceVariation<
   "default",
   Simplify<DarkCtaSliceDefaultPrimary>,
   never
 >;
 
-export type DarkCtaSlice = prismic.SharedSlice<"dark_cta", DarkCtaSliceDefault>;
+/**
+ * Slice variation for *DarkCta*
+ */
+type DarkCtaSliceVariation = DarkCtaSliceDefault;
 
-// ============ TESTIMONIALS SLICE ============
-
-export interface TestimonialsSliceDefaultPrimary {
-  title: prismic.KeyTextField;
-}
-
-export interface TestimonialsSliceDefaultItem {
-  quote: prismic.RichTextField;
-  author_name: prismic.KeyTextField;
-  author_title: prismic.KeyTextField;
-  author_image: prismic.ImageField;
-  company_logo: prismic.ImageField;
-}
-
-export type TestimonialsSliceDefault = prismic.SharedSliceVariation<
-  "default",
-  Simplify<TestimonialsSliceDefaultPrimary>,
-  Simplify<TestimonialsSliceDefaultItem>
+/**
+ * DarkCta Shared Slice
+ *
+ * - **API ID**: `dark_cta`
+ * - **Description**: Dark background call-to-action section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DarkCtaSlice = prismic.SharedSlice<
+  "dark_cta",
+  DarkCtaSliceVariation
 >;
 
-export type TestimonialsSlice = prismic.SharedSlice<"testimonials", TestimonialsSliceDefault>;
-
-// ============ GLOBAL PRESENCE SLICE ============
-
-export interface GlobalPresenceSliceDefaultPrimary {
+/**
+ * Primary content in *Features → Default → Primary*
+ */
+export interface FeaturesSliceDefaultPrimary {
+  /**
+   * Title field in *Features → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Features section title
+   * - **API ID Path**: features.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   title: prismic.KeyTextField;
-  subtitle: prismic.KeyTextField;
-  map_image: prismic.ImageField;
-  card_title: prismic.KeyTextField;
-  card_description: prismic.KeyTextField;
-  card_image: prismic.ImageField;
-  button_text: prismic.KeyTextField;
-  button_link: prismic.LinkField;
+
+  /**
+   * Description field in *Features → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Section description
+   * - **API ID Path**: features.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Feature Image field in *Features → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **API ID Path**: features.default.primary.feature_image
+   */
+  feature_image: prismic.ImageField;
+
+  /**
+   * Main Feature Title field in *Features → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: features.default.primary.main_feature_title
+   */
+  main_feature_title: prismic.KeyTextField;
+
+  /**
+   * Main Feature Description field in *Features → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **API ID Path**: features.default.primary.main_feature_description
+   */
+  main_feature_description: prismic.RichTextField;
 }
 
-export type GlobalPresenceSliceDefault = prismic.SharedSliceVariation<
+/**
+ * Primary content in *Features → Items*
+ */
+export interface FeaturesSliceDefaultItem {
+  /**
+   * Icon field in *Features → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: features.items[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  icon: prismic.ImageField<never>;
+
+  /**
+   * Feature Title field in *Features → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Feature name
+   * - **API ID Path**: features.items[].feature_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  feature_title: prismic.KeyTextField;
+
+  /**
+   * Feature Description field in *Features → Items*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Feature description
+   * - **API ID Path**: features.items[].feature_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  feature_description: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Features Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Features grid with cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FeaturesSliceDefault = prismic.SharedSliceVariation<
   "default",
-  Simplify<GlobalPresenceSliceDefaultPrimary>,
+  Simplify<FeaturesSliceDefaultPrimary>,
+  Simplify<FeaturesSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *Features*
+ */
+type FeaturesSliceVariation = FeaturesSliceDefault;
+
+/**
+ * Features Shared Slice
+ *
+ * - **API ID**: `features`
+ * - **Description**: Feature cards section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FeaturesSlice = prismic.SharedSlice<
+  "features",
+  FeaturesSliceVariation
+>;
+
+/**
+ * Primary content in *Footer → Default → Primary*
+ */
+export interface FooterSliceDefaultPrimary {
+  /**
+   * Logo field in *Footer → Default → Primary*
+   */
+  logo: prismic.ImageField<never>;
+
+  /**
+   * Copyright field in *Footer → Default → Primary*
+   */
+  copyright: prismic.KeyTextField;
+
+  /**
+   * Background Image field in *Footer → Default → Primary*
+   */
+  background_image: prismic.ImageField;
+
+  /**
+   * Partners Title field in *Footer → Default → Primary*
+   */
+  partners_title: prismic.KeyTextField;
+
+  /**
+   * Partners Logos field in *Footer → Default → Primary*
+   */
+  partners_logos: prismic.ImageField;
+
+  /**
+   * Company Name field in *Footer → Default → Primary*
+   */
+  company_name: prismic.KeyTextField;
+
+  /**
+   * Description field in *Footer → Default → Primary*
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Social Icons field in *Footer → Default → Primary*
+   */
+  social_icons: prismic.ImageField;
+}
+
+/**
+ * Primary content in *Footer → Items*
+ */
+export interface FooterSliceDefaultItem {
+  /**
+   * Link Text field in *Footer → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Link label
+   * - **API ID Path**: footer.items[].link_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  link_text: prismic.KeyTextField;
+
+  /**
+   * Link URL field in *Footer → Items*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.items[].link_url
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link_url: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+}
+
+/**
+ * Default variation for Footer Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Footer with links
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FooterSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<FooterSliceDefaultPrimary>,
+  Simplify<FooterSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *Footer*
+ */
+type FooterSliceVariation = FooterSliceDefault;
+
+/**
+ * Footer Shared Slice
+ *
+ * - **API ID**: `footer`
+ * - **Description**: Footer section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FooterSlice = prismic.SharedSlice<"footer", FooterSliceVariation>;
+
+/**
+ * Primary content in *Hero → Default → Primary*
+ */
+export interface HeroSliceDefaultPrimary {
+  /**
+   * Logo Icon field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: hero.default.primary.logo_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  logo_icon: prismic.ImageField<never>;
+
+  /**
+   * Logo Text field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Freeda.
+   * - **API ID Path**: hero.default.primary.logo_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  logo_text: prismic.KeyTextField;
+
+  /**
+   * Heading field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Main headline text
+   * - **API ID Path**: hero.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  heading: prismic.KeyTextField;
+
+  /**
+   * Description field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Hero description text
+   * - **API ID Path**: hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Primary Button Text field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get Started
+   * - **API ID Path**: hero.default.primary.primary_button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  primary_button_text: prismic.KeyTextField;
+
+  /**
+   * Primary Button Link field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: Link for primary button
+   * - **API ID Path**: hero.default.primary.primary_button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  primary_button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Secondary Button Text field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Learn More
+   * - **API ID Path**: hero.default.primary.secondary_button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  secondary_button_text: prismic.KeyTextField;
+
+  /**
+   * Secondary Button Link field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: Link for secondary button
+   * - **API ID Path**: hero.default.primary.secondary_button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  secondary_button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Hero Image field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: hero.default.primary.hero_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  hero_image: prismic.ImageField<never>;
+
+  /**
+   * Decorative Image 1 (Top Left) field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: hero.default.primary.decorative_image_1
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  decorative_image_1: prismic.ImageField<never>;
+
+  /**
+   * Decorative Image 2 (Top Right) field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: hero.default.primary.decorative_image_2
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  decorative_image_2: prismic.ImageField<never>;
+
+  /**
+   * Decorative Image 3 (Left) field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: hero.default.primary.decorative_image_3
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  decorative_image_3: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for Hero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default hero variation
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<HeroSliceDefaultPrimary>,
   never
 >;
 
-export type GlobalPresenceSlice = prismic.SharedSlice<"global_presence", GlobalPresenceSliceDefault>;
+/**
+ * Slice variation for *Hero*
+ */
+type HeroSliceVariation = HeroSliceDefault;
 
-// ============ JOIN US SLICE ============
+/**
+ * Hero Shared Slice
+ *
+ * - **API ID**: `hero`
+ * - **Description**: Main hero section with headline, description, CTAs and product image
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
+/**
+ * Primary content in *JoinUs → Default → Primary*
+ */
 export interface JoinUsSliceDefaultPrimary {
+  /**
+   * Title field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Join us
+   * - **API ID Path**: join_us.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   title: prismic.KeyTextField;
+
+  /**
+   * Button Text field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: View Careers
+   * - **API ID Path**: join_us.default.primary.button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   button_text: prismic.KeyTextField;
-  button_link: prismic.LinkField;
-  image_1: prismic.ImageField;
-  image_2: prismic.ImageField;
-  card_title: prismic.KeyTextField;
-  card_description: prismic.KeyTextField;
+
+  /**
+   * Button Link field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: join_us.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Image 1 field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: join_us.default.primary.image_1
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image_1: prismic.ImageField<never>;
+
+  /**
+   * Image 2 field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: join_us.default.primary.image_2
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image_2: prismic.ImageField<never>;
 }
 
+/**
+ * Default variation for JoinUs Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Join us section with images
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
 export type JoinUsSliceDefault = prismic.SharedSliceVariation<
   "default",
   Simplify<JoinUsSliceDefaultPrimary>,
   never
 >;
 
-export type JoinUsSlice = prismic.SharedSlice<"join_us", JoinUsSliceDefault>;
+/**
+ * Slice variation for *JoinUs*
+ */
+type JoinUsSliceVariation = JoinUsSliceDefault;
 
-// ============ PARTNERS SLICE ============
+/**
+ * JoinUs Shared Slice
+ *
+ * - **API ID**: `join_us`
+ * - **Description**: Join us / careers section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type JoinUsSlice = prismic.SharedSlice<"join_us", JoinUsSliceVariation>;
 
-export interface PartnersSliceDefaultPrimary {
+/**
+ * Primary content in *LogoCloud → Default → Primary*
+ */
+export interface LogoCloudSliceDefaultPrimary {
+  /**
+   * Title field in *LogoCloud → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Trusted By
+   * - **API ID Path**: logo_cloud.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   title: prismic.KeyTextField;
-  logos_image: prismic.ImageField;
 }
 
-export type PartnersSliceDefault = prismic.SharedSliceVariation<
-  "default",
-  Simplify<PartnersSliceDefaultPrimary>,
-  never
->;
+/**
+ * Primary content in *LogoCloud → Items*
+ */
+export interface LogoCloudSliceDefaultItem {
+  /**
+   * Logo field in *LogoCloud → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: logo_cloud.items[].logo
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  logo: prismic.ImageField<never>;
 
-export type PartnersSlice = prismic.SharedSlice<"partners", PartnersSliceDefault>;
-
-// ============ FOOTER SLICE ============
-
-export interface FooterSliceDefaultPrimary {
-  background_image: prismic.ImageField;
-  partners_title: prismic.KeyTextField;
-  partners_logos: prismic.ImageField;
+  /**
+   * Company Name field in *LogoCloud → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Company name for alt text
+   * - **API ID Path**: logo_cloud.items[].company_name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
   company_name: prismic.KeyTextField;
-  description: prismic.KeyTextField;
-  social_icons: prismic.ImageField;
 }
 
-export type FooterSliceDefault = prismic.SharedSliceVariation<
+/**
+ * Default variation for LogoCloud Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Logo cloud with title and partner logos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LogoCloudSliceDefault = prismic.SharedSliceVariation<
   "default",
-  Simplify<FooterSliceDefaultPrimary>,
-  never
+  Simplify<LogoCloudSliceDefaultPrimary>,
+  Simplify<LogoCloudSliceDefaultItem>
 >;
 
-export type FooterSlice = prismic.SharedSlice<"footer", FooterSliceDefault>;
+/**
+ * Slice variation for *LogoCloud*
+ */
+type LogoCloudSliceVariation = LogoCloudSliceDefault;
 
-// ============ MODULE DECLARATION ============
+/**
+ * LogoCloud Shared Slice
+ *
+ * - **API ID**: `logo_cloud`
+ * - **Description**: Trusted by logo carousel section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LogoCloudSlice = prismic.SharedSlice<
+  "logo_cloud",
+  LogoCloudSliceVariation
+>;
+
+/**
+ * Primary content in *Testimonials → Default → Primary*
+ */
+export interface TestimonialsSliceDefaultPrimary {
+  /**
+   * Title field in *Testimonials → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Testimonials
+   * - **API ID Path**: testimonials.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Testimonials → Items*
+ */
+export interface TestimonialsSliceDefaultItem {
+  /**
+   * Quote field in *Testimonials → Items*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Testimonial quote
+   * - **API ID Path**: testimonials.items[].quote
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  quote: prismic.RichTextField;
+
+  /**
+   * Author Name field in *Testimonials → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: John Doe
+   * - **API ID Path**: testimonials.items[].author_name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author_name: prismic.KeyTextField;
+
+  /**
+   * Author Title field in *Testimonials → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: CEO at Company
+   * - **API ID Path**: testimonials.items[].author_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author_title: prismic.KeyTextField;
+
+  /**
+   * Author Image field in *Testimonials → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: testimonials.items[].author_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  author_image: prismic.ImageField<never>;
+
+  /**
+   * Company Logo field in *Testimonials → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: testimonials.items[].company_logo
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  company_logo: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for Testimonials Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Testimonials with cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TestimonialsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<TestimonialsSliceDefaultPrimary>,
+  Simplify<TestimonialsSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *Testimonials*
+ */
+type TestimonialsSliceVariation = TestimonialsSliceDefault;
+
+/**
+ * Testimonials Shared Slice
+ *
+ * - **API ID**: `testimonials`
+ * - **Description**: Client testimonials section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TestimonialsSlice = prismic.SharedSlice<
+  "testimonials",
+  TestimonialsSliceVariation
+>;
 
 declare module "@prismicio/client" {
   interface CreateClient {
     (
       repositoryNameOrEndpoint: string,
-      options?: prismic.ClientConfig
-    ): prismic.Client;
+      options?: prismic.ClientConfig,
+    ): prismic.Client<AllDocumentTypes>;
+  }
+
+  interface CreateWriteClient {
+    (
+      repositoryNameOrEndpoint: string,
+      options: prismic.WriteClientConfig,
+    ): prismic.WriteClient<AllDocumentTypes>;
+  }
+
+  interface CreateMigration {
+    (): prismic.Migration<AllDocumentTypes>;
   }
 
   namespace Content {
     export type {
-      HeroSlice,
-      HeroSliceDefault,
-      HeroSliceDefaultPrimary,
-      LogoCloudSlice,
-      LogoCloudSliceDefault,
-      LogoCloudSliceDefaultPrimary,
-      LogoCloudSliceDefaultItem,
+      HomepageDocument,
+      HomepageDocumentData,
+      HomepageDocumentDataSlicesSlice,
+      ProjectPageDocument,
+      ProjectPageDocumentData,
+      ProjectPageDocumentDataSlicesSlice,
+      ResourcesPageDocument,
+      ResourcesPageDocumentData,
+      ResourcesPageDocumentDataSlicesSlice,
+      UseCasesPageDocument,
+      UseCasesPageDocumentData,
+      UseCasesPageDocumentDataSlicesSlice,
+      WorkingPageDocument,
+      WorkingPageDocumentData,
+      WorkingPageDocumentDataSlicesSlice,
+      AllDocumentTypes,
+      DarkCtaSlice,
+      DarkCtaSliceDefaultPrimary,
+      DarkCtaSliceVariation,
+      DarkCtaSliceDefault,
       FeaturesSlice,
-      FeaturesSliceDefault,
       FeaturesSliceDefaultPrimary,
       FeaturesSliceDefaultItem,
-      HowItWorksSlice,
-      HowItWorksSliceDefault,
-      HowItWorksSliceDefaultPrimary,
-      HowItWorksSliceDefaultItem,
-      DarkCtaSlice,
-      DarkCtaSliceDefault,
-      DarkCtaSliceDefaultPrimary,
+      FeaturesSliceVariation,
+      FeaturesSliceDefault,
+      FooterSlice,
+      FooterSliceDefaultPrimary,
+      FooterSliceDefaultItem,
+      FooterSliceVariation,
+      FooterSliceDefault,
+      HeroSlice,
+      HeroSliceDefaultPrimary,
+      HeroSliceVariation,
+      HeroSliceDefault,
+      JoinUsSlice,
+      JoinUsSliceDefaultPrimary,
+      JoinUsSliceVariation,
+      JoinUsSliceDefault,
+      LogoCloudSlice,
+      LogoCloudSliceDefaultPrimary,
+      LogoCloudSliceDefaultItem,
+      LogoCloudSliceVariation,
+      LogoCloudSliceDefault,
       TestimonialsSlice,
-      TestimonialsSliceDefault,
       TestimonialsSliceDefaultPrimary,
       TestimonialsSliceDefaultItem,
-      GlobalPresenceSlice,
-      GlobalPresenceSliceDefault,
-      GlobalPresenceSliceDefaultPrimary,
-      JoinUsSlice,
-      JoinUsSliceDefault,
-      JoinUsSliceDefaultPrimary,
-      PartnersSlice,
-      PartnersSliceDefault,
-      PartnersSliceDefaultPrimary,
-      FooterSlice,
-      FooterSliceDefault,
-      FooterSliceDefaultPrimary,
+      TestimonialsSliceVariation,
+      TestimonialsSliceDefault,
     };
   }
 }

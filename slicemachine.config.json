@@ -1,5 +1,7 @@
 {
-  "repositoryName": "perso-homepage",
+  "repositoryName": "freeda-dev",
   "adapter": "@slicemachine/adapter-next",
-  "libraries": ["./slices"]
+  "libraries": ["./slices"],
+  "localSliceSimulatorURL": "http://localhost:3000/slice-simulator",
+  "sliceSimulatorURL": "https://freeda-website.vercel.app/slice-simulator"
 }

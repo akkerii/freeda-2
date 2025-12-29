@@ -55,7 +55,8 @@
           "config": {
             "label": "Primary Button Link",
             "placeholder": "Link for primary button",
-            "allowTargetBlank": true
+            "allowTargetBlank": true,
+            "select": null
           }
         },
         "secondary_button_text": {
@@ -70,7 +71,8 @@
           "config": {
             "label": "Secondary Button Link",
             "placeholder": "Link for secondary button",
-            "allowTargetBlank": true
+            "allowTargetBlank": true,
+            "select": null
           }
         },
         "hero_image": {

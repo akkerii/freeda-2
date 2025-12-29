@@ -26,6 +26,29 @@
             "placeholder": "Section description",
             "multi": "paragraph"
           }
+        },
+        "feature_image": {
+          "type": "Image",
+          "config": {
+            "label": "Feature Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "main_feature_title": {
+          "type": "Text",
+          "config": {
+            "label": "Main Feature Title",
+            "placeholder": "Main feature headline"
+          }
+        },
+        "main_feature_description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Main Feature Description",
+            "placeholder": "Main feature description",
+            "multi": "paragraph"
+          }
         }
       },
       "items": {

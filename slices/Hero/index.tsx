@@ -9,80 +9,91 @@ const Hero = ({ slice }: HeroProps) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="relative w-full min-h-screen bg-[#EDEDED] overflow-hidden"
+      className="relative w-full h-[700px] sm:h-[800px] md:h-[900px] xl:h-[982px] bg-[#EDEDED] overflow-hidden"
     >
-      {/* Gradient Lines - Desktop only */}
-      <div className="hidden xl:block absolute left-[28.17%] top-[5px] w-[1.26px] h-[calc(100%-10px)] max-h-[977px] bg-gradient-to-b from-[#EC0606] to-white/10 z-[1]" />
-      <div className="hidden xl:block absolute left-[73.87%] top-[5px] w-[1.26px] h-[calc(100%-10px)] max-h-[977px] bg-gradient-to-t from-[#EC0606] to-white/10 z-[1]" />
+      {/* Topographic Background Pattern */}
+      <div
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        style={{
+          backgroundImage: 'url(/images/hero-bg-pattern.svg)',
+          backgroundSize: '135%',
+          backgroundPosition: 'center top',
+          backgroundRepeat: 'no-repeat',
+          mixBlendMode: 'color-dodge',
+          opacity: 0.4,
+        }}
+      />
 
-      {/* Decorative Images - Desktop only */}
-      {slice.primary.decorative_image_1?.url && (
-        <div className="hidden xl:block absolute left-[8.73%] top-[243px] w-[295px] h-[353px] z-[2]">
-          <PrismicNextImage
-            field={slice.primary.decorative_image_1}
-            className="w-full h-full object-cover"
-            fallbackAlt=""
-          />
-        </div>
-      )}
-      {slice.primary.decorative_image_2?.url && (
-        <div className="hidden xl:block absolute right-[2.77%] top-[519px] w-[296px] h-[249px] z-[2]">
-          <PrismicNextImage
-            field={slice.primary.decorative_image_2}
-            className="w-full h-full object-cover"
-            fallbackAlt=""
-          />
-        </div>
-      )}
-      {slice.primary.decorative_image_3?.url && (
-        <div className="hidden xl:block absolute left-[3.24%] top-[518px] w-[243px] h-[268px] z-[2]">
-          <PrismicNextImage
-            field={slice.primary.decorative_image_3}
-            className="w-full h-full object-cover"
-            fallbackAlt=""
-          />
-        </div>
-      )}
+      {/* Red Vertical Line - Left (coming from below - red at bottom) */}
+      <div
+        className="absolute left-[28%] bottom-0 w-[1.26px] h-[80%] pointer-events-none hidden lg:block z-20"
+        style={{
+          background: 'linear-gradient(to top, #EC0606 0%, rgba(255,255,255,0.1) 100%)',
+        }}
+      />
 
-      {/* Red Dot Labels - Desktop only */}
-      {[
-        { left: "28.04%", top: "172px" },
-        { left: "28.04%", top: "633px" },
-        { left: "28.04%", top: "724px" },
-        { left: "73.74%", top: "140px" },
-        { left: "14.15%", top: "798px" },
-        { left: "78.24%", top: "590px" },
-        { left: "71.23%", top: "264px" },
-      ].map((pos, i) => (
-        <div
-          key={i}
-          className="hidden xl:flex absolute items-center gap-2 z-[3]"
-          style={{ left: pos.left, top: pos.top }}
-        >
-          <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] shrink-0" />
-          <span className="font-mono text-xl font-normal text-[#F02C2C] tracking-[-1px] uppercase whitespace-nowrap">
-            123OO
-          </span>
-        </div>
-      ))}
+      {/* Red Vertical Line - Right (coming from above - red at top) */}
+      <div
+        className="absolute right-[26%] top-0 w-[1.26px] h-[80%] pointer-events-none hidden lg:block z-20"
+        style={{
+          background: 'linear-gradient(to bottom, #EC0606 0%, rgba(255,255,255,0.1) 100%)',
+        }}
+      />
+
+      {/* Decorative Red Dots with Numbers */}
+      {/* Top Left */}
+      <div className="absolute left-[30%] top-[18%] hidden lg:flex items-center gap-2 pointer-events-none">
+        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
+        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
+      </div>
+
+      {/* Top Right */}
+      <div className="absolute right-[24%] top-[14%] hidden lg:flex items-center gap-2 pointer-events-none">
+        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
+        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
+      </div>
+
+      {/* Middle Left */}
+      <div className="absolute left-[30%] top-[45%] hidden lg:flex items-center gap-2 pointer-events-none">
+        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
+        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
+      </div>
+
+      {/* Bottom Left */}
+      <div className="absolute left-[14%] top-[58%] hidden lg:flex items-center gap-2 pointer-events-none">
+        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
+        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
+      </div>
+
+      {/* Bottom Right */}
+      <div className="absolute right-[10%] top-[55%] hidden lg:flex items-center gap-2 pointer-events-none">
+        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
+        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
+      </div>
+
+      {/* Middle Right near image */}
+      <div className="absolute right-[24%] top-[68%] hidden lg:flex items-center gap-2 pointer-events-none">
+        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C]" />
+        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px]">12300</span>
+      </div>
 
       {/* Header - Full width */}
-      <div className="relative z-10 flex items-center justify-between px-5 md:px-10 py-8 md:py-12">
-        {/* Left: Nav Links */}
-        <nav className="hidden md:flex items-center gap-4 lg:gap-8">
-          {["Use Cases", "Working with Freeda", "Resources"].map((text) => (
-            <a
-              key={text}
-              href={`/${text.toLowerCase().replace(/ /g, "-")}`}
-              className="font-mono text-sm lg:text-base text-black no-underline hover:opacity-70 transition-opacity"
-            >
-              {text}
-            </a>
-          ))}
+      <div className="relative z-10 flex items-center justify-between px-5 md:px-10 py-6 md:py-8">
+        {/* Left: Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          <a href="/use-cases" className="font-mono text-[16px] text-black no-underline hover:opacity-70 transition-opacity">
+            Use Cases
+          </a>
+          <a href="/working-with-freeda" className="font-mono text-[16px] text-black no-underline hover:opacity-70 transition-opacity">
+            Working with Freeda
+          </a>
+          <a href="/resources" className="font-mono text-[16px] text-black no-underline hover:opacity-70 transition-opacity">
+            Resources
+          </a>
         </nav>
 
-        {/* Center: Logo - absolutely positioned */}
-        <a href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center gap-3 md:gap-4 no-underline hover:opacity-80 transition-opacity">
+        {/* Center: Logo */}
+        <a href="/" className="flex items-center gap-3 md:gap-4 no-underline hover:opacity-80 transition-opacity absolute left-1/2 -translate-x-1/2">
           <svg
             width="32"
             height="32"
@@ -96,7 +107,7 @@ const Hero = ({ slice }: HeroProps) => {
               fill="#F02C2C"
             />
           </svg>
-          <span className="text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-[#0F0F0F] whitespace-nowrap">
+          <span className="font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-[#0F0F0F] whitespace-nowrap">
             {slice.primary.logo_text || "Freeda."}
           </span>
         </a>
@@ -104,7 +115,7 @@ const Hero = ({ slice }: HeroProps) => {
         {/* Right: Button */}
         <a
           href="#contact"
-          className="hidden sm:flex items-center justify-center px-4 py-3 border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-base text-black no-underline hover:bg-black/5 transition-colors ml-auto"
+          className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#EDEDED] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] text-black no-underline hover:bg-black/5 transition-colors"
         >
           Another button
         </a>
@@ -112,16 +123,15 @@ const Hero = ({ slice }: HeroProps) => {
 
       {/* Main Container */}
       <div className="relative z-10 max-w-[1512px] mx-auto px-5 md:px-10">
-
         {/* Hero Content */}
-        <div className="flex flex-col items-center text-center pt-16 md:pt-24 lg:pt-32 xl:pt-36">
+        <div className="flex flex-col items-center text-center pt-8 md:pt-12 lg:pt-16 xl:pt-20">
           {/* Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-semibold leading-[1.1] tracking-[-1.6px] text-black max-w-[1152px]">
-            {slice.primary.heading || "You build.  We double-check."}
+          <h1 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-semibold leading-[1.1] tracking-[-1.6px] text-black max-w-[1152px] whitespace-pre-line">
+            {slice.primary.heading || "You build.\nWe double-check."}
           </h1>
 
           {/* Description */}
-          <div className="mt-4 md:mt-6 max-w-[705px] text-sm sm:text-base md:text-lg font-normal leading-[1.45] tracking-[-0.09px] text-black/65 [&_p]:m-0">
+          <div className="mt-4 md:mt-6 max-w-[705px] font-inter text-sm sm:text-base md:text-lg xl:text-[18px] font-normal leading-[1.45] tracking-[-0.09px] text-black/65 [&_p]:m-0">
             <PrismicRichText field={slice.primary.description} />
           </div>
 
@@ -130,7 +140,7 @@ const Hero = ({ slice }: HeroProps) => {
             {slice.primary.primary_button_text && (
               <PrismicNextLink
                 field={slice.primary.primary_button_link}
-                className="inline-flex items-center justify-center min-w-[160px] h-[50px] px-6 bg-[#F02C2C] rounded-[9px] font-mono text-base md:text-lg text-white hover:bg-[#d92626] transition-colors"
+                className="inline-flex items-center justify-center h-[50px] px-4 bg-[#F02C2C] rounded-[9px] font-mono text-base md:text-lg xl:text-[18px] text-white hover:bg-[#d92626] transition-colors"
               >
                 {slice.primary.primary_button_text}
               </PrismicNextLink>
@@ -138,19 +148,19 @@ const Hero = ({ slice }: HeroProps) => {
             {slice.primary.secondary_button_text && (
               <PrismicNextLink
                 field={slice.primary.secondary_button_link}
-                className="inline-flex items-center justify-center min-w-[160px] h-[50px] px-6 border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg text-black hover:border-black/30 transition-colors"
+                className="inline-flex items-center justify-center h-[50px] px-4 bg-[#EDEDED] border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg xl:text-[18px] text-black hover:border-black/30 transition-colors"
               >
                 {slice.primary.secondary_button_text}
               </PrismicNextLink>
             )}
           </div>
 
-          {/* Hero Image */}
+          {/* Hero Image - extends beyond section (cut off at bottom) */}
           {slice.primary.hero_image?.url && (
-            <div className="w-full max-w-[1139px] mt-10 md:mt-16 lg:mt-20 mb-10 md:mb-16 lg:mb-20 aspect-[1139/674]">
+            <div className="w-full max-w-[1139px] mt-8 md:mt-12 lg:mt-16 pb-[200px]">
               <PrismicNextImage
                 field={slice.primary.hero_image}
-                className="w-full h-full object-cover rounded-[9px] grayscale shadow-[0_2px_9.6px_5px_rgba(0,0,0,0.25)]"
+                className="w-full h-auto rounded-t-[9px] grayscale shadow-[0_2px_9.6px_5px_rgba(0,0,0,0.25)]"
                 priority
                 fallbackAlt=""
               />

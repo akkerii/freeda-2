@@ -1,0 +1,78 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "were",
+				"type": "Text"
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Do cupidatat enim voluptate mollit aliquip veniam culpa sint aliqua ex elit laboris dolor reprehenderit sint. Tempor ullamco eiusmod esse consectetur id quis eu. Ut quis ipsum mollit irure tempor aliqua tempor ullamco voluptate minim sunt commodo irure tempor labore."
+						}
+					}
+				]
+			}
+		},
+		"items": [
+			{
+				"__TYPE__": "GroupItemContent",
+				"value": [
+					[
+						"icon",
+						{
+							"__TYPE__": "ImageContent",
+							"origin": {
+								"id": "main",
+								"url": "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1",
+								"width": 5616,
+								"height": 3744
+							},
+							"url": "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1",
+							"width": 5616,
+							"height": 3744,
+							"edit": {
+								"zoom": 1,
+								"crop": {
+									"x": 0,
+									"y": 0
+								},
+								"background": "transparent"
+							},
+							"alt": "also",
+							"thumbnails": {}
+						}
+					],
+					[
+						"feature_title",
+						{
+							"__TYPE__": "FieldContent",
+							"value": "sound",
+							"type": "Text"
+						}
+					],
+					[
+						"feature_description",
+						{
+							"__TYPE__": "StructuredTextContent",
+							"value": [
+								{
+									"type": "paragraph",
+									"content": {
+										"text": "Aliquip officia occaecat excepteur voluptate deserunt reprehenderit esse nulla excepteur aliqua occaecat qui ad ipsum. Laboris ipsum commodo aliqua ex nulla laborum elit. Ut ullamco occaecat laboris duis occaecat excepteur nostrud consequat."
+									}
+								}
+							]
+						}
+					]
+				]
+			}
+		]
+	}
+]

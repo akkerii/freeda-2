@@ -30,7 +30,8 @@
           "type": "Link",
           "config": {
             "label": "Button Link",
-            "allowTargetBlank": true
+            "allowTargetBlank": true,
+            "select": null
           }
         },
         "image_1": {

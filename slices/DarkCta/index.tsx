@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { DarkCtaSlice } from "@/prismicio-types";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";

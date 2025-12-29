@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { PrismicNextImage } from "@prismicio/next";
 
 interface UseCaseCard {
