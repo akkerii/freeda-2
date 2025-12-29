@@ -1,11 +1,10 @@
 // @ts-nocheck
 import type { FooterSlice } from "@/prismicio-types";
 import { SliceComponentProps } from "@prismicio/react";
-import { PrismicNextImage } from "@prismicio/next";
 
 export type FooterProps = SliceComponentProps<FooterSlice>;
 
-// Social Icons
+// Social Icons - 45% opacity black
 const InstagramIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
@@ -33,15 +32,8 @@ const XIcon = () => (
   </svg>
 );
 
-// Partner Logo Placeholder Component - Figma: 282x92 each
-const PartnerLogo = ({ name }: { name: string }) => (
-  <div className="w-[180px] sm:w-[220px] lg:w-[282px] h-[60px] sm:h-[75px] lg:h-[92px] bg-white flex items-center justify-center">
-    <span className="font-inter text-xs sm:text-sm text-black/30 text-center">{name}</span>
-  </div>
-);
-
 const Footer = ({ slice }: FooterProps) => {
-  // Navigation columns data
+  // Navigation columns data - Updated from Figma
   const columns = [
     {
       header: "Solutions",
@@ -55,7 +47,7 @@ const Footer = ({ slice }: FooterProps) => {
       header: "For Who",
       links: [
         { text: "Owners & Developers", url: "/for-who/owners-developers" },
-        { text: "Technical Teams", url: "/for-who/technical-teams" },
+        { text: "Technical Teams, Certifiers & Inspectors", url: "/for-who/technical-teams" },
       ],
     },
     {
@@ -64,6 +56,7 @@ const Footer = ({ slice }: FooterProps) => {
         { text: "Technical Content", url: "/resources/technical-content" },
         { text: "Case Studies", url: "/resources/case-studies" },
         { text: "Video Series", url: "/resources/video-series" },
+        { text: "Partners & Integrations", url: "/resources/partners" },
       ],
     },
     {
@@ -71,6 +64,7 @@ const Footer = ({ slice }: FooterProps) => {
       links: [
         { text: "About Us", url: "/about" },
         { text: "Careers", url: "/careers" },
+        { text: "Press", url: "/press" },
         { text: "Legal", url: "/legal" },
       ],
     },
@@ -82,103 +76,67 @@ const Footer = ({ slice }: FooterProps) => {
     { href: "https://x.com", icon: <XIcon />, label: "X" },
   ];
 
-  // Partner logos names (placeholders)
-  const partnerNames = [
-    "Partner 1",
-    "Partner 2",
-    "Partner 3",
-    "Partner 4",
-    "Partner 5",
-  ];
-
   return (
     <footer
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
       className="relative w-full bg-white"
     >
-      {/* Partners Section - Figma: PP Mori 20px, 55% opacity, logos with infinite scroll */}
-      <div className="w-full flex flex-col items-center gap-[31px] py-6 md:py-8 overflow-hidden">
-        <p className="font-inter text-center text-base md:text-lg lg:text-xl text-black/55 tracking-[-0.1px] leading-[145%] m-0 px-5">
-          Technical Partners & Investors
+      {/* Partners Section - Figma: PP Mori 20px, 55% opacity */}
+      <div className="w-full flex flex-col items-center gap-8 py-8 md:py-10 overflow-hidden">
+        <p className="font-mori text-center text-base md:text-xl text-black/55 tracking-[-0.1px] leading-[145%] m-0 px-5">
+          Technical Partners &amp; Investors
         </p>
 
-        {/* Logo Row - Infinite horizontal scroll marquee */}
-        <div className="w-full overflow-hidden relative">
-          <div className="flex animate-marquee hover:pause w-max">
-            {/* First set of logos */}
-            <div className="flex items-center gap-10 shrink-0 pr-10">
-              {slice.primary.partners_logos?.url ? (
-                <PrismicNextImage
-                  field={slice.primary.partners_logos}
-                  className="h-[60px] sm:h-[75px] lg:h-[92px] w-auto object-contain"
-                  fallbackAlt=""
-                />
-              ) : (
-                partnerNames.map((name, i) => (
-                  <PartnerLogo key={`first-${i}`} name={name} />
-                ))
-              )}
-            </div>
-            {/* Duplicate set for seamless loop */}
-            <div className="flex items-center gap-10 shrink-0 pr-10">
-              {slice.primary.partners_logos?.url ? (
-                <PrismicNextImage
-                  field={slice.primary.partners_logos}
-                  className="h-[60px] sm:h-[75px] lg:h-[92px] w-auto object-contain"
-                  fallbackAlt=""
-                />
-              ) : (
-                partnerNames.map((name, i) => (
-                  <PartnerLogo key={`second-${i}`} name={name} />
-                ))
-              )}
+        {/* Partner Logos - Static display matching Figma */}
+        <div className="w-full max-w-[1512px] mx-auto px-4">
+          <div className="flex items-center justify-center gap-5">
+            {/* Partner logo placeholders - grayscale */}
+            <div className="w-[180px] md:w-[282px] h-[60px] md:h-[92px] bg-white flex items-center justify-center grayscale">
+              <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/15fedb1f-af9a-4281-9364-5616bc5e95d2" alt="Partners" className="h-full w-auto object-contain" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Footer with Background - Figma: image 72% opacity, positioned behind white box */}
+      {/* Footer with Background Image */}
       <div className="relative w-full">
-        {/* Background Image - Figma: 72% opacity, covers full width */}
-        {slice.primary.background_image?.url && (
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <PrismicNextImage
-              field={slice.primary.background_image}
-              className="w-full h-full object-cover object-top"
-              style={{ opacity: 0.72 }}
-              fallbackAlt=""
-            />
-          </div>
-        )}
+        {/* Background Image - Figma: 72% opacity */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <img
+            src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7265105f-88e4-4d15-a868-ef1c15cdfd53"
+            alt=""
+            className="w-full h-full object-cover object-top opacity-[0.72]"
+          />
+        </div>
 
-        {/* Content Container - White box positioned to overlap background */}
+        {/* Content Container */}
         <div className="relative z-10 w-full max-w-[1512px] mx-auto pt-[200px] sm:pt-[250px] md:pt-[300px] lg:pt-[328px] px-4 sm:px-6 md:px-8 lg:px-[116px]">
           {/* White Footer Box - Figma: 1280px, rounded-t-10px, border-t 10% opacity */}
           <div className="w-full max-w-[1280px] mx-auto bg-white rounded-t-[10px] border-t border-black/10">
-            {/* Inner Container - Figma: px-64, pt-80, pb-120, gap-96 between content sections */}
-            <div className="flex flex-col lg:flex-row items-start justify-center gap-10 lg:gap-[96px] px-5 sm:px-8 md:px-12 lg:px-16 pt-10 sm:pt-14 md:pt-16 lg:pt-20 pb-16 sm:pb-20 md:pb-24 lg:pb-[120px]">
+            {/* Inner Container - Figma: px-64, pt-80, pb-120, gap-120 */}
+            <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-[120px] px-6 sm:px-10 md:px-12 lg:px-16 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-[120px]">
 
-              {/* Left Side - Company Info - Figma: 392px width, gap 56px between text and social */}
-              <div className="flex flex-col gap-10 md:gap-14 w-full lg:w-[392px] lg:flex-shrink-0">
+              {/* Left Side - Company Info - Figma: 392px width, gap 56px */}
+              <div className="flex flex-col gap-14 w-full lg:w-[392px] lg:flex-shrink-0">
                 {/* Text Block - Figma: gap 8px */}
                 <div className="flex flex-col gap-2">
-                  <span className="font-frama text-xl md:text-2xl tracking-[-0.48px] text-black">
-                    {slice.primary.company_name || "Freeda"}
+                  <span className="font-frama text-2xl tracking-[-0.48px] text-black leading-[145%]">
+                    Freeda
                   </span>
-                  <p className="font-inter text-sm md:text-base font-medium text-black/55 m-0 leading-[145%]">
-                    {slice.primary.description || "Descriptive line about what your company does."}
+                  <p className="font-inter text-base font-medium text-black/55 m-0 leading-[145%] tracking-[-0.08px]">
+                    Descriptive line about what your company does.
                   </p>
                 </div>
 
-                {/* Social Links - Figma: gap 24px */}
+                {/* Social Links - Figma: gap 24px, 45% opacity */}
                 <div className="flex items-center gap-6">
                   {socialLinks.map((social, i) => (
                     <a
                       key={i}
                       href={social.href}
                       aria-label={social.label}
-                      className="text-black hover:text-[#F02C2C] transition-colors"
+                      className="text-black/45 hover:text-[#F02C2C] transition-colors"
                     >
                       {social.icon}
                     </a>
@@ -187,22 +145,22 @@ const Footer = ({ slice }: FooterProps) => {
               </div>
 
               {/* Right Side - Nav Columns - Figma: 4 columns, 130px each, gap 40px */}
-              <div className="flex flex-wrap lg:flex-nowrap gap-6 sm:gap-8 lg:gap-10">
+              <div className="flex flex-wrap lg:flex-nowrap gap-8 lg:gap-10">
                 {columns.map((col, i) => (
                   <div
                     key={i}
-                    className="flex flex-col gap-2 w-[calc(50%-12px)] sm:w-auto lg:w-[130px]"
+                    className="flex flex-col gap-2 w-[calc(50%-16px)] sm:w-auto lg:w-[130px]"
                   >
-                    {/* Column Header */}
-                    <span className="font-inter text-sm md:text-base text-black pb-2 md:pb-4">
+                    {/* Column Header - Figma: PP Frama 16px, pb-16 */}
+                    <span className="font-frama text-base text-black pb-4 tracking-[-0.08px] leading-[145%]">
                       {col.header}
                     </span>
-                    {/* Links - Figma: gap 8px */}
+                    {/* Links - Figma: Inter Medium 16px, 55% opacity, gap 8px */}
                     {col.links.map((link, j) => (
                       <a
                         key={j}
                         href={link.url}
-                        className="font-inter text-xs sm:text-sm md:text-base font-medium text-black/55 no-underline hover:text-black transition-colors leading-[145%]"
+                        className="font-inter text-base font-medium text-black/55 no-underline hover:text-black transition-colors leading-[145%] tracking-[-0.08px]"
                       >
                         {link.text}
                       </a>
