@@ -19,7 +19,6 @@ const routes: prismic.ClientConfig["routes"] = [
   { type: "working_page", path: "/working-with-freeda" },
   { type: "resources_page", path: "/resources" },
   { type: "project_page", path: "/project" },
-  { type: "page", path: "/:uid" },
 ];
 
 /**
