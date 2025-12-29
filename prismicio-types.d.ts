@@ -396,15 +396,19 @@ export interface FeaturesSliceDefaultPrimary {
    * Feature Image field in *Features → Default → Primary*
    *
    * - **Field Type**: Image
+   * - **Placeholder**: *None*
    * - **API ID Path**: features.default.primary.feature_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
-  feature_image: prismic.ImageField;
+  feature_image: prismic.ImageField<never>;
 
   /**
    * Main Feature Title field in *Features → Default → Primary*
    *
    * - **Field Type**: Text
+   * - **Placeholder**: Main feature headline
    * - **API ID Path**: features.default.primary.main_feature_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   main_feature_title: prismic.KeyTextField;
 
@@ -412,7 +416,9 @@ export interface FeaturesSliceDefaultPrimary {
    * Main Feature Description field in *Features → Default → Primary*
    *
    * - **Field Type**: Rich Text
+   * - **Placeholder**: Main feature description
    * - **API ID Path**: features.default.primary.main_feature_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   main_feature_description: prismic.RichTextField;
 }
@@ -488,43 +494,23 @@ export type FeaturesSlice = prismic.SharedSlice<
 export interface FooterSliceDefaultPrimary {
   /**
    * Logo field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.logo
+   * - **Documentation**: https://prismic.io/docs/fields/image
    */
   logo: prismic.ImageField<never>;
 
   /**
    * Copyright field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: © 2024 Company. All rights reserved.
+   * - **API ID Path**: footer.default.primary.copyright
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
   copyright: prismic.KeyTextField;
-
-  /**
-   * Background Image field in *Footer → Default → Primary*
-   */
-  background_image: prismic.ImageField;
-
-  /**
-   * Partners Title field in *Footer → Default → Primary*
-   */
-  partners_title: prismic.KeyTextField;
-
-  /**
-   * Partners Logos field in *Footer → Default → Primary*
-   */
-  partners_logos: prismic.ImageField;
-
-  /**
-   * Company Name field in *Footer → Default → Primary*
-   */
-  company_name: prismic.KeyTextField;
-
-  /**
-   * Description field in *Footer → Default → Primary*
-   */
-  description: prismic.KeyTextField;
-
-  /**
-   * Social Icons field in *Footer → Default → Primary*
-   */
-  social_icons: prismic.ImageField;
 }
 
 /**

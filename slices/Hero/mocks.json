@@ -6,13 +6,13 @@
 			"logo_icon": {
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1587613865763-4b8b0d19e8ab",
-					"width": 12288,
-					"height": 16384
+					"url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
+					"width": 100,
+					"height": 100
 				},
-				"url": "https://images.unsplash.com/photo-1587613865763-4b8b0d19e8ab",
-				"width": 12288,
-				"height": 16384,
+				"url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
+				"width": 100,
+				"height": 100,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -21,19 +21,19 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "worse",
+				"alt": "Freeda Logo",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
 			},
 			"logo_text": {
 				"__TYPE__": "FieldContent",
-				"value": "ranch",
+				"value": "Freeda.",
 				"type": "Text"
 			},
 			"heading": {
 				"__TYPE__": "FieldContent",
-				"value": "stretch",
+				"value": "You build.\nWe double-check.",
 				"type": "Text"
 			},
 			"description": {
@@ -42,47 +42,47 @@
 					{
 						"type": "paragraph",
 						"content": {
-							"text": "Minim ipsum ad consequat sint ut aliquip adipisicing et laborum laboris et reprehenderit. Reprehenderit adipisicing velit ad amet adipisicing pariatur fugiat."
+							"text": "AI-powered document verification that catches errors before they become costly problems. Built for construction professionals who demand accuracy."
 						}
 					}
 				]
 			},
 			"primary_button_text": {
 				"__TYPE__": "FieldContent",
-				"value": "honor",
+				"value": "Get Started",
 				"type": "Text"
 			},
 			"primary_button_link": {
-				"key": "eac53f68-f02f-44c2-8c7b-1d5692e6c525",
+				"key": "4a586292-cce3-4290-aca7-b01058187c96",
 				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "ExternalLink",
-					"url": "https://prismic.io"
+					"url": "https://freeda.ai/get-started"
 				}
 			},
 			"secondary_button_text": {
 				"__TYPE__": "FieldContent",
-				"value": "inch",
+				"value": "Learn More",
 				"type": "Text"
 			},
 			"secondary_button_link": {
-				"key": "7617ab13-81ea-401e-b8ec-0484adecb525",
+				"key": "07b282d4-f059-44a8-abe7-ca1023bfee0c",
 				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "ExternalLink",
-					"url": "http://google.com"
+					"url": "https://freeda.ai/about"
 				}
 			},
 			"hero_image": {
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1586952518485-11b180e92764",
-					"width": 4172,
-					"height": 4000
+					"url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+					"width": 1139,
+					"height": 700
 				},
-				"url": "https://images.unsplash.com/photo-1586952518485-11b180e92764",
-				"width": 4172,
-				"height": 4000,
+				"url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+				"width": 1139,
+				"height": 700,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -91,7 +91,7 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "breeze",
+				"alt": "Dashboard screenshot showing document analysis",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
@@ -99,13 +99,13 @@
 			"decorative_image_1": {
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-					"width": 3168,
-					"height": 4752
+					"url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+					"width": 400,
+					"height": 300
 				},
-				"url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-				"width": 3168,
-				"height": 4752,
+				"url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+				"width": 400,
+				"height": 300,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -114,7 +114,7 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "rhyme",
+				"alt": "Construction planning",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
@@ -122,13 +122,13 @@
 			"decorative_image_2": {
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72",
-					"width": 4010,
-					"height": 4010
+					"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+					"width": 400,
+					"height": 300
 				},
-				"url": "https://images.unsplash.com/photo-1607582278038-6bebbd4d7b72",
-				"width": 4010,
-				"height": 4010,
+				"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+				"width": 400,
+				"height": 300,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -137,7 +137,7 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "degree",
+				"alt": "Modern architecture",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
@@ -145,13 +145,13 @@
 			"decorative_image_3": {
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1547082299-de196ea013d6",
-					"width": 4272,
-					"height": 2848
+					"url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e",
+					"width": 400,
+					"height": 300
 				},
-				"url": "https://images.unsplash.com/photo-1547082299-de196ea013d6",
-				"width": 4272,
-				"height": 2848,
+				"url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e",
+				"width": 400,
+				"height": 300,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -160,17 +160,12 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "satisfied",
+				"alt": "Blueprint documents",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
 			}
 		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
+		"items": []
 	}
 ]

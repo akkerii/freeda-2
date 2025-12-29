@@ -156,16 +156,22 @@ const Hero = ({ slice }: HeroProps) => {
           </div>
 
           {/* Hero Image - extends beyond section (cut off at bottom) */}
-          {slice.primary.hero_image?.url && (
-            <div className="w-full max-w-[1139px] mt-8 md:mt-12 lg:mt-16 pb-[200px]">
+          <div className="w-full max-w-[1139px] mt-8 md:mt-12 lg:mt-16 pb-[200px]">
+            {slice.primary.hero_image?.url ? (
               <PrismicNextImage
                 field={slice.primary.hero_image}
                 className="w-full h-auto rounded-t-[9px] grayscale shadow-[0_2px_9.6px_5px_rgba(0,0,0,0.25)]"
                 priority
                 fallbackAlt=""
               />
-            </div>
-          )}
+            ) : (
+              <img
+                src="/images/hero-dashboard.png"
+                alt="Freeda Dashboard"
+                className="w-full h-auto rounded-t-[9px] grayscale shadow-[0_2px_9.6px_5px_rgba(0,0,0,0.25)]"
+              />
+            )}
+          </div>
         </div>
       </div>
     </section>
