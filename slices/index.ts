@@ -9,6 +9,7 @@ export const components = {
   features: dynamic(() => import("./Features")),
   footer: dynamic(() => import("./Footer")),
   hero: dynamic(() => import("./Hero")),
+  how_it_works: dynamic(() => import("./HowItWorks")),
   join_us: dynamic(() => import("./JoinUs")),
   logo_cloud: dynamic(() => import("./LogoCloud")),
   testimonials: dynamic(() => import("./Testimonials")),

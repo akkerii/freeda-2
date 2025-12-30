@@ -42,6 +42,9 @@
             },
             "document_features": {
               "type": "SharedSlice"
+            },
+            "how_it_works": {
+              "type": "SharedSlice"
             }
           }
         }

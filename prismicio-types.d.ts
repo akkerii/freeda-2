@@ -78,7 +78,8 @@ type HomepageDocumentDataSlicesSlice =
   | JoinUsSlice
   | FooterSlice
   | ConstructionRisksSlice
-  | DocumentFeaturesSlice;
+  | DocumentFeaturesSlice
+  | HowItWorksSlice;
 
 /**
  * Content for Homepage documents
@@ -963,6 +964,112 @@ type HeroSliceVariation = HeroSliceDefault;
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
+ * Primary content in *HowItWorks → Default → Primary*
+ */
+export interface HowItWorksSliceDefaultPrimary {
+  /**
+   * Title field in *HowItWorks → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: HOW IT WORKS
+   * - **API ID Path**: how_it_works.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Button Text field in *HowItWorks → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Learn more about the Freeda approach
+   * - **API ID Path**: how_it_works.default.primary.button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_text: prismic.KeyTextField;
+
+  /**
+   * Button Link field in *HowItWorks → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: how_it_works.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+}
+
+/**
+ * Primary content in *HowItWorks → Items*
+ */
+export interface HowItWorksSliceDefaultItem {
+  /**
+   * Icon field in *HowItWorks → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: how_it_works.items[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  icon: prismic.ImageField<never>;
+
+  /**
+   * Step Title field in *HowItWorks → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: 1 - Define use case
+   * - **API ID Path**: how_it_works.items[].step_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_title: prismic.KeyTextField;
+
+  /**
+   * Step Description field in *HowItWorks → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Project type, location, regulations...
+   * - **API ID Path**: how_it_works.items[].step_description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_description: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for HowItWorks Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HowItWorksSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<HowItWorksSliceDefaultPrimary>,
+  Simplify<HowItWorksSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *HowItWorks*
+ */
+type HowItWorksSliceVariation = HowItWorksSliceDefault;
+
+/**
+ * HowItWorks Shared Slice
+ *
+ * - **API ID**: `how_it_works`
+ * - **Description**: How it works section with step cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HowItWorksSlice = prismic.SharedSlice<
+  "how_it_works",
+  HowItWorksSliceVariation
+>;
+
+/**
  * Primary content in *JoinUs → Default → Primary*
  */
 export interface JoinUsSliceDefaultPrimary {
@@ -1284,6 +1391,11 @@ declare module "@prismicio/client" {
       HeroSliceDefaultPrimary,
       HeroSliceVariation,
       HeroSliceDefault,
+      HowItWorksSlice,
+      HowItWorksSliceDefaultPrimary,
+      HowItWorksSliceDefaultItem,
+      HowItWorksSliceVariation,
+      HowItWorksSliceDefault,
       JoinUsSlice,
       JoinUsSliceDefaultPrimary,
       JoinUsSliceVariation,
