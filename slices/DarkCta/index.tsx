@@ -33,9 +33,10 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
           )}
         </div>
 
-        {/* Background Image - Grayscale with white border */}
-        {slice.primary.image?.url && (
-          <div className="relative flex justify-center mb-10 md:mb-14">
+        {/* Main Content Area with Image and Use Cases */}
+        <div className="relative flex justify-center mb-10 md:mb-14">
+          {/* Background Image - Grayscale with white border */}
+          {slice.primary.image?.url && (
             <div className="w-full max-w-[749px] aspect-[749/443] rounded-[10px] overflow-hidden border-[5px] border-white">
               <PrismicNextImage
                 field={slice.primary.image}
@@ -43,8 +44,30 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
                 fallbackAlt=""
               />
             </div>
-          </div>
-        )}
+          )}
+
+          {/* Use Cases List - Right Side */}
+          {slice.items.length > 0 && (
+            <div className="hidden lg:flex absolute right-0 top-0 bottom-0 flex-col items-start justify-center">
+              {/* Vertical Dashed Line */}
+              <div className="absolute left-0 top-0 bottom-0 w-[2px] border-l-2 border-dashed border-[#4A90D9]/50" />
+
+              {/* Use Case Items */}
+              <div className="flex flex-col gap-16 pl-8">
+                {slice.items.map((item, index) => (
+                  <div key={index} className="flex items-center gap-4">
+                    {/* Red Dot */}
+                    <div className="absolute left-[-5px] w-[12px] h-[12px] rounded-full bg-[#F02C2C]" />
+                    {/* Label */}
+                    <span className="text-white text-base font-medium text-center whitespace-pre-line leading-tight">
+                      {item.use_case_label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* CTA Button */}
         {slice.primary.button_text && (

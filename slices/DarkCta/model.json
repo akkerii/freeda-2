@@ -51,7 +51,15 @@
           }
         }
       },
-      "items": {}
+      "items": {
+        "use_case_label": {
+          "type": "Text",
+          "config": {
+            "label": "Use Case Label",
+            "placeholder": "Technical specifications"
+          }
+        }
+      }
     }
   ]
 }

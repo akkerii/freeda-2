@@ -5,7 +5,7 @@
     "primary": {
       "title": {
         "__TYPE__": "FieldContent",
-        "value": "USE CASES & PROJECTS",
+        "value": "Use Cases & Projects",
         "type": "Text"
       },
       "description": {
@@ -54,6 +54,72 @@
         "thumbnails": {}
       }
     },
-    "items": []
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "use_case_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "Technical\nspecifications",
+              "type": "Text"
+            }
+          ]
+        ]
+      },
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "use_case_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "Building codes &\nregulations",
+              "type": "Text"
+            }
+          ]
+        ]
+      },
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "use_case_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "Certifications &\nlabels",
+              "type": "Text"
+            }
+          ]
+        ]
+      },
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "use_case_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "Accessibility &\ndesign compliance",
+              "type": "Text"
+            }
+          ]
+        ]
+      },
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "use_case_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "Project briefs &\nprograms",
+              "type": "Text"
+            }
+          ]
+        ]
+      }
+    ]
   }
 ]
