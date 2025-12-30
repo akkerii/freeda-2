@@ -447,6 +447,21 @@ export interface DarkCtaSliceDefaultPrimary {
 }
 
 /**
+ * Primary content in *DarkCta → Items*
+ */
+export interface DarkCtaSliceDefaultItem {
+  /**
+   * Use Case Label field in *DarkCta → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Technical specifications
+   * - **API ID Path**: dark_cta.items[].use_case_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  use_case_label: prismic.KeyTextField;
+}
+
+/**
  * Default variation for DarkCta Slice
  *
  * - **API ID**: `default`
@@ -456,7 +471,7 @@ export interface DarkCtaSliceDefaultPrimary {
 export type DarkCtaSliceDefault = prismic.SharedSliceVariation<
   "default",
   Simplify<DarkCtaSliceDefaultPrimary>,
-  never
+  Simplify<DarkCtaSliceDefaultItem>
 >;
 
 /**
@@ -1370,6 +1385,7 @@ declare module "@prismicio/client" {
       ConstructionRisksSliceDefault,
       DarkCtaSlice,
       DarkCtaSliceDefaultPrimary,
+      DarkCtaSliceDefaultItem,
       DarkCtaSliceVariation,
       DarkCtaSliceDefault,
       DocumentFeaturesSlice,

@@ -34,7 +34,7 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
         </div>
 
         {/* Main Content Area with Image and Use Cases */}
-        <div className="relative flex justify-center items-center mb-10 md:mb-14">
+        <div className="relative flex flex-col lg:flex-row justify-center items-center gap-8 lg:gap-0 mb-10 md:mb-14">
           {/* Background Image - Grayscale with white border */}
           {slice.primary.image?.url && (
             <div className="w-full max-w-[749px] aspect-[749/443] rounded-[10px] overflow-hidden border-[5px] border-white flex-shrink-0">
@@ -46,17 +46,17 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
             </div>
           )}
 
-          {/* Use Cases List - Right Side */}
+          {/* Use Cases List - Right Side on desktop, below image on mobile */}
           {slice.items && slice.items.length > 0 && (
-            <div className="hidden lg:block absolute right-[5%] xl:right-[10%] top-1/2 -translate-y-1/2">
-              <div className="relative flex flex-col items-start gap-12">
+            <div className="lg:absolute lg:right-[5%] xl:right-[10%] lg:top-1/2 lg:-translate-y-1/2">
+              <div className="flex flex-row flex-wrap lg:flex-col items-start gap-6 lg:gap-10">
                 {/* Use Case Items */}
                 {slice.items.map((item, index) => (
-                  <div key={index} className="relative flex items-center">
+                  <div key={index} className="flex items-center">
                     {/* Red Dot */}
                     <div className="w-[14px] h-[14px] rounded-full bg-[#F02C2C] mr-3 flex-shrink-0" />
                     {/* Label */}
-                    <span className="text-white text-sm font-medium text-center whitespace-pre-line leading-tight">
+                    <span className="text-white text-sm font-medium whitespace-pre-line leading-tight">
                       {item.use_case_label}
                     </span>
                   </div>
