@@ -281,14 +281,17 @@ export const useCasesSlices = [
     variation: "default",
     version: "initial",
     primary: {
-      title: "Construction risks \ndon't exist in isolation.",
-      description:
-        "They emerge from documents, coordination gaps and regulatory complexity. Freeda helps teams address these challenges by analysing technical documents \n— individually and across sets.",
+      title: [{ type: "heading2", text: "Most risk originates in plans\n& documents - not on site.", spans: [] }],
+      description: [{ type: "paragraph", text: "They start in documents: plans, specifications, regulations, guidelines - often unstructured, often inconsistent.", spans: [] }],
       cards_image: {
         url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/4f66c274-d768-42b4-b70e-4dd9493e1c14",
         alt: "Feature Cards",
-        dimensions: { width: 1122, height: 323 },
+        dimensions: { width: 706, height: 525 },
       },
+      feature_title: [{ type: "heading3", text: "From plans & documents\nto decisions", spans: [] }],
+      feature_description: [{ type: "paragraph", text: "Freeda analyses plans and cross-references them with technical, project & regulatory documents to detect errors and inconsistencies.", spans: [] }],
+      feature_2_title: "Built on real projects",
+      feature_3_title: "Human-led AI for the built environment",
     },
     items: [],
   },

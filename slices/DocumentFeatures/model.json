@@ -1,0 +1,71 @@
+{
+  "id": "document_features",
+  "type": "SharedSlice",
+  "name": "DocumentFeatures",
+  "description": "Document features section with two angled images",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default variation",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Section title"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "Section description",
+            "multi": "paragraph"
+          }
+        },
+        "document_image_1": {
+          "type": "Image",
+          "config": {
+            "label": "Document Image 1",
+            "constraint": {}
+          }
+        },
+        "document_image_2": {
+          "type": "Image",
+          "config": {
+            "label": "Document Image 2",
+            "constraint": {}
+          }
+        },
+        "main_feature_title": {
+          "type": "Text",
+          "config": {
+            "label": "Main Feature Title",
+            "placeholder": "Main feature headline"
+          }
+        },
+        "main_feature_description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Main Feature Description",
+            "placeholder": "Main feature description",
+            "multi": "paragraph"
+          }
+        }
+      },
+      "items": {
+        "feature_title": {
+          "type": "Text",
+          "config": {
+            "label": "Feature Title",
+            "placeholder": "Secondary feature title"
+          }
+        }
+      }
+    }
+  ]
+}

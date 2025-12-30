@@ -37,17 +37,17 @@ const Features = ({ slice }: FeaturesProps) => {
 
             {/* Decorative Images */}
             <div className="absolute left-[3%] top-[18%] w-[51%] max-w-[356px] aspect-[356/370] -rotate-[23deg] z-[1]">
-              <img
-                src="/images/document-1.png"
-                alt="Document screenshot 1"
+              <PrismicNextImage
+                field={slice.primary.document_image_1}
                 className="w-full h-full object-cover rounded-lg"
+                fallbackAlt=""
               />
             </div>
             <div className="absolute left-[49%] top-[11%] w-[48%] max-w-[339px] aspect-[339/398] rotate-[14deg] z-[2]">
-              <img
-                src="/images/document-2.png"
-                alt="Document screenshot 2"
+              <PrismicNextImage
+                field={slice.primary.document_image_2}
                 className="w-full h-full object-cover rounded-lg"
+                fallbackAlt=""
               />
             </div>
 

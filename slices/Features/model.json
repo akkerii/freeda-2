@@ -27,10 +27,18 @@
             "multi": "paragraph"
           }
         },
-        "feature_image": {
+        "document_image_1": {
           "type": "Image",
           "config": {
-            "label": "Feature Image",
+            "label": "Document Image 1",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "document_image_2": {
+          "type": "Image",
+          "config": {
+            "label": "Document Image 2",
             "constraint": {},
             "thumbnails": []
           }

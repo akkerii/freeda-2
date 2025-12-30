@@ -1,0 +1,114 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "Most risk originates in plans & documents",
+				"type": "Text"
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "They start in documents: plans, specifications, regulations, guidelines."
+						}
+					}
+				]
+			},
+			"document_image_1": {
+				"__TYPE__": "ImageContent",
+				"url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=356&h=370&fit=crop",
+				"origin": {
+					"id": "main",
+					"url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e",
+					"width": 356,
+					"height": 370
+				},
+				"width": 356,
+				"height": 370,
+				"edit": {
+					"zoom": 1,
+					"crop": {
+						"x": 0,
+						"y": 0
+					},
+					"background": "transparent"
+				},
+				"alt": "Document 1",
+				"credits": null,
+				"thumbnails": {}
+			},
+			"document_image_2": {
+				"__TYPE__": "ImageContent",
+				"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=339&h=398&fit=crop",
+				"origin": {
+					"id": "main",
+					"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+					"width": 339,
+					"height": 398
+				},
+				"width": 339,
+				"height": 398,
+				"edit": {
+					"zoom": 1,
+					"crop": {
+						"x": 0,
+						"y": 0
+					},
+					"background": "transparent"
+				},
+				"alt": "Document 2",
+				"credits": null,
+				"thumbnails": {}
+			},
+			"main_feature_title": {
+				"__TYPE__": "FieldContent",
+				"value": "From plans & documents to decisions",
+				"type": "Text"
+			},
+			"main_feature_description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Freeda analyses plans and cross-references them with technical documents."
+						}
+					}
+				]
+			}
+		},
+		"items": [
+			{
+				"__TYPE__": "GroupItemContent",
+				"value": [
+					[
+						"feature_title",
+						{
+							"__TYPE__": "FieldContent",
+							"value": "Built on real projects",
+							"type": "Text"
+						}
+					]
+				]
+			},
+			{
+				"__TYPE__": "GroupItemContent",
+				"value": [
+					[
+						"feature_title",
+						{
+							"__TYPE__": "FieldContent",
+							"value": "Human-led AI",
+							"type": "Text"
+						}
+					]
+				]
+			}
+		]
+	}
+]

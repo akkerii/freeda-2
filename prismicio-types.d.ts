@@ -76,7 +76,9 @@ type HomepageDocumentDataSlicesSlice =
   | DarkCtaSlice
   | TestimonialsSlice
   | JoinUsSlice
-  | FooterSlice;
+  | FooterSlice
+  | ConstructionRisksSlice
+  | DocumentFeaturesSlice;
 
 /**
  * Content for Homepage documents
@@ -278,6 +280,111 @@ export type AllDocumentTypes =
   | WorkingPageDocument;
 
 /**
+ * Primary content in *ConstructionRisks → Default → Primary*
+ */
+export interface ConstructionRisksSliceDefaultPrimary {
+  /**
+   * Title field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Most risk originates in plans & documents - not on site.
+   * - **API ID Path**: construction_risks.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Description field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: They start in documents: plans, specifications, regulations, guidelines...
+   * - **API ID Path**: construction_risks.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Image field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: construction_risks.default.primary.cards_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  cards_image: prismic.ImageField<never>;
+
+  /**
+   * Feature Title field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: From plans & documents to decisions
+   * - **API ID Path**: construction_risks.default.primary.feature_title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  feature_title: prismic.RichTextField;
+
+  /**
+   * Feature Description field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Freeda analyses plans and cross-references them...
+   * - **API ID Path**: construction_risks.default.primary.feature_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  feature_description: prismic.RichTextField;
+
+  /**
+   * Feature 2 Title (Grayed) field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Built on real projects
+   * - **API ID Path**: construction_risks.default.primary.feature_2_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  feature_2_title: prismic.KeyTextField;
+
+  /**
+   * Feature 3 Title (Grayed) field in *ConstructionRisks → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Human-led AI for the built environment
+   * - **API ID Path**: construction_risks.default.primary.feature_3_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  feature_3_title: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for ConstructionRisks Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation with image left, features right
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ConstructionRisksSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ConstructionRisksSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ConstructionRisks*
+ */
+type ConstructionRisksSliceVariation = ConstructionRisksSliceDefault;
+
+/**
+ * ConstructionRisks Shared Slice
+ *
+ * - **API ID**: `construction_risks`
+ * - **Description**: Section with centered title and description, two-column layout with image and feature list
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ConstructionRisksSlice = prismic.SharedSlice<
+  "construction_risks",
+  ConstructionRisksSliceVariation
+>;
+
+/**
  * Primary content in *DarkCta → Default → Primary*
  */
 export interface DarkCtaSliceDefaultPrimary {
@@ -369,6 +476,116 @@ export type DarkCtaSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *DocumentFeatures → Default → Primary*
+ */
+export interface DocumentFeaturesSliceDefaultPrimary {
+  /**
+   * Title field in *DocumentFeatures → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Section title
+   * - **API ID Path**: document_features.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *DocumentFeatures → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Section description
+   * - **API ID Path**: document_features.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Document Image 1 field in *DocumentFeatures → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: document_features.default.primary.document_image_1
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  document_image_1: prismic.ImageField<never>;
+
+  /**
+   * Document Image 2 field in *DocumentFeatures → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: document_features.default.primary.document_image_2
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  document_image_2: prismic.ImageField<never>;
+
+  /**
+   * Main Feature Title field in *DocumentFeatures → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Main feature headline
+   * - **API ID Path**: document_features.default.primary.main_feature_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  main_feature_title: prismic.KeyTextField;
+
+  /**
+   * Main Feature Description field in *DocumentFeatures → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Main feature description
+   * - **API ID Path**: document_features.default.primary.main_feature_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  main_feature_description: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *DocumentFeatures → Items*
+ */
+export interface DocumentFeaturesSliceDefaultItem {
+  /**
+   * Feature Title field in *DocumentFeatures → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Secondary feature title
+   * - **API ID Path**: document_features.items[].feature_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  feature_title: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for DocumentFeatures Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DocumentFeaturesSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<DocumentFeaturesSliceDefaultPrimary>,
+  Simplify<DocumentFeaturesSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *DocumentFeatures*
+ */
+type DocumentFeaturesSliceVariation = DocumentFeaturesSliceDefault;
+
+/**
+ * DocumentFeatures Shared Slice
+ *
+ * - **API ID**: `document_features`
+ * - **Description**: Document features section with two angled images
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DocumentFeaturesSlice = prismic.SharedSlice<
+  "document_features",
+  DocumentFeaturesSliceVariation
+>;
+
+/**
  * Primary content in *Features → Default → Primary*
  */
 export interface FeaturesSliceDefaultPrimary {
@@ -393,14 +610,24 @@ export interface FeaturesSliceDefaultPrimary {
   description: prismic.RichTextField;
 
   /**
-   * Feature Image field in *Features → Default → Primary*
+   * Document Image 1 field in *Features → Default → Primary*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: features.default.primary.feature_image
+   * - **API ID Path**: features.default.primary.document_image_1
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
-  feature_image: prismic.ImageField<never>;
+  document_image_1: prismic.ImageField<never>;
+
+  /**
+   * Document Image 2 field in *Features → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: features.default.primary.document_image_2
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  document_image_2: prismic.ImageField<never>;
 
   /**
    * Main Feature Title field in *Features → Default → Primary*
@@ -1030,10 +1257,19 @@ declare module "@prismicio/client" {
       WorkingPageDocumentData,
       WorkingPageDocumentDataSlicesSlice,
       AllDocumentTypes,
+      ConstructionRisksSlice,
+      ConstructionRisksSliceDefaultPrimary,
+      ConstructionRisksSliceVariation,
+      ConstructionRisksSliceDefault,
       DarkCtaSlice,
       DarkCtaSliceDefaultPrimary,
       DarkCtaSliceVariation,
       DarkCtaSliceDefault,
+      DocumentFeaturesSlice,
+      DocumentFeaturesSliceDefaultPrimary,
+      DocumentFeaturesSliceDefaultItem,
+      DocumentFeaturesSliceVariation,
+      DocumentFeaturesSliceDefault,
       FeaturesSlice,
       FeaturesSliceDefaultPrimary,
       FeaturesSliceDefaultItem,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { DarkCtaSlice } from "@/prismicio-types";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";
@@ -14,24 +13,6 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
     >
       {/* Vertical Gradient Line - Left side */}
       <div className="hidden lg:block absolute left-[13%] top-0 bottom-0 w-[1.26px] bg-gradient-to-b from-[#EC0606] to-white/10" />
-
-      {/* Right Side Labels */}
-      <div className="hidden xl:flex flex-col gap-8 absolute right-[5%] top-1/2 -translate-y-1/2">
-        {[
-          "Technical specifications",
-          "Building codes & regulations",
-          "Certifications & labels",
-          "Accessibility & design compliance",
-          "Project briefs & programs",
-        ].map((label, index) => (
-          <div key={index} className="flex flex-col items-center gap-2">
-            <div className="w-[19px] h-[19px] rounded-full bg-[#F02C2C]" />
-            <span className="font-inter text-lg text-white text-center max-w-[160px]">
-              {label}
-            </span>
-          </div>
-        ))}
-      </div>
 
       {/* Content Container */}
       <div className="relative z-10 max-w-[1384px] mx-auto px-5 md:px-16 pt-20 md:pt-[120px] pb-16 md:pb-20">

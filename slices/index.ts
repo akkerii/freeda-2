@@ -3,7 +3,9 @@
 import dynamic from "next/dynamic";
 
 export const components = {
+  construction_risks: dynamic(() => import("./ConstructionRisks")),
   dark_cta: dynamic(() => import("./DarkCta")),
+  document_features: dynamic(() => import("./DocumentFeatures")),
   features: dynamic(() => import("./Features")),
   footer: dynamic(() => import("./Footer")),
   hero: dynamic(() => import("./Hero")),

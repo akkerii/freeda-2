@@ -36,6 +36,12 @@
             },
             "footer": {
               "type": "SharedSlice"
+            },
+            "construction_risks": {
+              "type": "SharedSlice"
+            },
+            "document_features": {
+              "type": "SharedSlice"
             }
           }
         }

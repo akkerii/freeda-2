@@ -102,10 +102,15 @@ export const homepageSlices = [
           spans: [],
         },
       ],
-      feature_image: {
-        url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c1f74768-bd31-4a6e-89e1-edb5363777d9",
-        alt: "Freeda Dashboard",
-        dimensions: { width: 706, height: 525 },
+      document_image_1: {
+        url: "/images/document-1.png",
+        alt: "Floor plan document 1",
+        dimensions: { width: 356, height: 370 },
+      },
+      document_image_2: {
+        url: "/images/document-2.png",
+        alt: "Floor plan document 2",
+        dimensions: { width: 339, height: 398 },
       },
       main_feature_title: "From plans & documents\nto decisions",
       main_feature_description: [
