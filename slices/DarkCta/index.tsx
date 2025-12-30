@@ -1,6 +1,6 @@
 import type { DarkCtaSlice } from "@/prismicio-types";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink, PrismicNextImage } from "@prismicio/next";
 
 export type DarkCtaProps = SliceComponentProps<DarkCtaSlice>;
 
@@ -34,15 +34,17 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
         </div>
 
         {/* Background Image - Grayscale with white border */}
-        <div className="relative flex justify-center mb-10 md:mb-14">
-          <div className="w-full max-w-[749px] aspect-[749/443] rounded-[10px] overflow-hidden border-[5px] border-white">
-            <img
-              src={slice.primary.image?.url || "/images/use-cases-bg.png"}
-              alt={slice.primary.image?.alt || "Use cases background"}
-              className="w-full h-full object-cover grayscale"
-            />
+        {slice.primary.image?.url && (
+          <div className="relative flex justify-center mb-10 md:mb-14">
+            <div className="w-full max-w-[749px] aspect-[749/443] rounded-[10px] overflow-hidden border-[5px] border-white">
+              <PrismicNextImage
+                field={slice.primary.image}
+                className="w-full h-full object-cover grayscale"
+                fallbackAlt=""
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* CTA Button */}
         {slice.primary.button_text && (
