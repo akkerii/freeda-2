@@ -3,29 +3,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "default",
 		"primary": {
-			"logo_icon": {
-				"origin": {
-					"id": "main",
-					"url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
-					"width": 100,
-					"height": 100
-				},
-				"url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
-				"width": 100,
-				"height": 100,
-				"edit": {
-					"zoom": 1,
-					"crop": {
-						"x": 0,
-						"y": 0
-					},
-					"background": "transparent"
-				},
-				"alt": "Freeda Logo",
-				"credits": null,
-				"__TYPE__": "ImageContent",
-				"thumbnails": {}
-			},
 			"logo_text": {
 				"__TYPE__": "FieldContent",
 				"value": "Freeda.",
@@ -33,7 +10,7 @@
 			},
 			"heading": {
 				"__TYPE__": "FieldContent",
-				"value": "You build.\nWe double-check.",
+				"value": "You build. We double-check.",
 				"type": "Text"
 			},
 			"description": {
@@ -42,14 +19,14 @@
 					{
 						"type": "paragraph",
 						"content": {
-							"text": "AI-powered document verification that catches errors before they become costly problems. Built for construction professionals who demand accuracy."
+							"text": "Construction risk starts long before the site opens. Freeda analyses plans and technical documents to detect errors early - before they turn into delays, redesigns, or disputes."
 						}
 					}
 				]
 			},
 			"primary_button_text": {
 				"__TYPE__": "FieldContent",
-				"value": "Get Started",
+				"value": "Discuss a project",
 				"type": "Text"
 			},
 			"primary_button_link": {
@@ -57,12 +34,12 @@
 				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "ExternalLink",
-					"url": "https://freeda.ai/get-started"
+					"url": "https://freeda.ai/contact"
 				}
 			},
 			"secondary_button_text": {
 				"__TYPE__": "FieldContent",
-				"value": "Learn More",
+				"value": "Explore use cases",
 				"type": "Text"
 			},
 			"secondary_button_link": {
@@ -70,7 +47,20 @@
 				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "ExternalLink",
-					"url": "https://freeda.ai/about"
+					"url": "https://freeda.ai/use-cases"
+				}
+			},
+			"header_button_text": {
+				"__TYPE__": "FieldContent",
+				"value": "Discuss a project",
+				"type": "Text"
+			},
+			"header_button_link": {
+				"key": "efbfdb70-068e-4b9d-ae3d-7ee163248395",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "https://freeda.ai/contact"
 				}
 			},
 			"hero_image": {
@@ -91,76 +81,7 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "Dashboard screenshot showing document analysis",
-				"credits": null,
-				"__TYPE__": "ImageContent",
-				"thumbnails": {}
-			},
-			"decorative_image_1": {
-				"origin": {
-					"id": "main",
-					"url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
-					"width": 400,
-					"height": 300
-				},
-				"url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
-				"width": 400,
-				"height": 300,
-				"edit": {
-					"zoom": 1,
-					"crop": {
-						"x": 0,
-						"y": 0
-					},
-					"background": "transparent"
-				},
-				"alt": "Construction planning",
-				"credits": null,
-				"__TYPE__": "ImageContent",
-				"thumbnails": {}
-			},
-			"decorative_image_2": {
-				"origin": {
-					"id": "main",
-					"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
-					"width": 400,
-					"height": 300
-				},
-				"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
-				"width": 400,
-				"height": 300,
-				"edit": {
-					"zoom": 1,
-					"crop": {
-						"x": 0,
-						"y": 0
-					},
-					"background": "transparent"
-				},
-				"alt": "Modern architecture",
-				"credits": null,
-				"__TYPE__": "ImageContent",
-				"thumbnails": {}
-			},
-			"decorative_image_3": {
-				"origin": {
-					"id": "main",
-					"url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e",
-					"width": 400,
-					"height": 300
-				},
-				"url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e",
-				"width": 400,
-				"height": 300,
-				"edit": {
-					"zoom": 1,
-					"crop": {
-						"x": 0,
-						"y": 0
-					},
-					"background": "transparent"
-				},
-				"alt": "Blueprint documents",
+				"alt": "Freeda Dashboard - Interactive Report",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}

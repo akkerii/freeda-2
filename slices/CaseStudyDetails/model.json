@@ -1,0 +1,76 @@
+{
+  "id": "case_study_details",
+  "type": "SharedSlice",
+  "name": "CaseStudyDetails",
+  "description": "Detailed case study section with steps and tags",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Case study details with process steps",
+      "imageUrl": "",
+      "primary": {
+        "case_study_title": {
+          "type": "Text",
+          "config": {
+            "label": "Case Study Title",
+            "placeholder": "Accessibility (PMR)"
+          }
+        },
+        "case_study_subtitle": {
+          "type": "Text",
+          "config": {
+            "label": "Subtitle",
+            "placeholder": "Description text"
+          }
+        },
+        "hero_image": {
+          "type": "Image",
+          "config": {
+            "label": "Hero Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Process Steps",
+            "fields": {
+              "step_number": {
+                "type": "Text",
+                "config": {
+                  "label": "Step Number",
+                  "placeholder": "01"
+                }
+              },
+              "step_title": {
+                "type": "Text",
+                "config": {
+                  "label": "Step Title",
+                  "placeholder": "Upload documents"
+                }
+              },
+              "step_description": {
+                "type": "Text",
+                "config": {
+                  "label": "Step Description",
+                  "placeholder": "Description"
+                }
+              },
+              "step_tags": {
+                "type": "Text",
+                "config": {
+                  "label": "Tags (comma separated)",
+                  "placeholder": "Tag1, Tag2, Tag3"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

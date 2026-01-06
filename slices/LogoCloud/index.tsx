@@ -20,34 +20,22 @@ const LogoCloud = ({ slice }: LogoCloudProps) => {
       {/* Marquee - Infinite horizontal scroll */}
       <div className="relative w-full overflow-hidden">
         <div className="flex animate-marquee hover:pause">
-          {/* First set of logos */}
-          <div className="flex items-center gap-10 md:gap-[72px] shrink-0 pr-10 md:pr-[72px]">
-            {slice.items.map((item, index) => (
-              <div key={`first-${index}`} className="shrink-0 flex items-center justify-center h-[60px] md:h-[100px]">
-                {item.logo?.url && (
-                  <PrismicNextImage
-                    field={item.logo}
-                    className="h-10 md:h-[60px] w-auto object-contain grayscale opacity-80"
-                    fallbackAlt=""
-                  />
-                )}
-              </div>
-            ))}
-          </div>
-          {/* Duplicate set for seamless loop */}
-          <div className="flex items-center gap-10 md:gap-[72px] shrink-0 pr-10 md:pr-[72px]">
-            {slice.items.map((item, index) => (
-              <div key={`second-${index}`} className="shrink-0 flex items-center justify-center h-[60px] md:h-[100px]">
-                {item.logo?.url && (
-                  <PrismicNextImage
-                    field={item.logo}
-                    className="h-10 md:h-[60px] w-auto object-contain grayscale opacity-80"
-                    fallbackAlt=""
-                  />
-                )}
-              </div>
-            ))}
-          </div>
+          {/* Repeat logo sets multiple times to ensure full width coverage */}
+          {[0, 1, 2, 3].map((setIndex) => (
+            <div key={`set-${setIndex}`} className="flex items-center gap-12 md:gap-[72px] shrink-0 pr-12 md:pr-[72px]">
+              {slice.items.map((item, index) => (
+                <div key={`${setIndex}-${index}`} className="shrink-0 flex items-center justify-center">
+                  {item.logo?.url && (
+                    <PrismicNextImage
+                      field={item.logo}
+                      className="h-[60px] md:h-[100px] w-auto object-contain grayscale opacity-80"
+                      fallbackAlt=""
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

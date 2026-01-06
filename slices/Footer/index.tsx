@@ -1,178 +1,200 @@
-// @ts-nocheck
-import type { FooterSlice } from "@/prismicio-types";
+"use client";
+
+import type { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
+import { PrismicNextLink } from "@prismicio/next";
 
-export type FooterProps = SliceComponentProps<FooterSlice>;
+export type FooterProps = SliceComponentProps<Content.FooterSlice>;
 
-// Social Icons - 45% opacity black
-const InstagramIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-      fill="currentColor"
-    />
-  </svg>
-);
+// SVG Paths from Figma export
+const svgPaths = {
+  // Freeda X logo
+  logo: "M230.391 41.5113H282.266V0H223.805L141.133 82.6988L58.4614 0H0V41.5113H51.8757C78.2454 41.5113 99.6218 62.8878 99.6218 89.2575V193.009C99.6218 219.379 78.2454 240.755 51.8757 240.755H0V282.266H58.4614L141.133 199.595L223.805 282.266H282.266V240.755H230.391C204.021 240.755 182.644 219.379 182.644 193.009V89.2575C182.644 62.8878 204.021 41.5113 230.391 41.5113Z",
+  // Instagram
+  instagram: "M12 2.163C15.204 2.163 15.584 2.175 16.85 2.233C20.102 2.381 21.621 3.924 21.769 7.152C21.827 8.417 21.838 8.797 21.838 12.001C21.838 15.206 21.826 15.585 21.769 16.85C21.62 20.075 20.105 21.621 16.85 21.769C15.584 21.827 15.206 21.839 12 21.839C8.796 21.839 8.416 21.827 7.151 21.769C3.891 21.62 2.38 20.07 2.232 16.849C2.174 15.584 2.162 15.205 2.162 12C2.162 8.796 2.175 8.417 2.232 7.151C2.381 3.924 3.896 2.38 7.151 2.232C8.417 2.175 8.796 2.163 12 2.163ZM12 0C8.741 0 8.333 0.014 7.053 0.072C2.695 0.272 0.273 2.69 0.073 7.052C0.014 8.333 0 8.741 0 12C0 15.259 0.014 15.668 0.072 16.948C0.272 21.306 2.69 23.728 7.052 23.928C8.333 23.986 8.741 24 12 24C15.259 24 15.668 23.986 16.948 23.928C21.302 23.728 23.73 21.31 23.927 16.948C23.986 15.668 24 15.259 24 12C24 8.741 23.986 8.333 23.928 7.053C23.732 2.699 21.311 0.273 16.949 0.073C15.668 0.014 15.259 0 12 0ZM12 5.838C8.597 5.838 5.838 8.597 5.838 12C5.838 15.403 8.597 18.163 12 18.163C15.403 18.163 18.162 15.404 18.162 12C18.162 8.597 15.403 5.838 12 5.838ZM12 16C9.791 16 8 14.21 8 12C8 9.791 9.791 8 12 8C14.209 8 16 9.791 16 12C16 14.21 14.209 16 12 16ZM18.406 4.155C17.61 4.155 16.965 4.8 16.965 5.595C16.965 6.39 17.61 7.035 18.406 7.035C19.201 7.035 19.845 6.39 19.845 5.595C19.845 4.8 19.201 4.155 18.406 4.155Z",
+  // LinkedIn background
+  linkedinBg: "M24 3C24 1.34423 22.6558 0 21 0H3C1.34423 0 0 1.34423 0 3V21C0 22.6558 1.34423 24 3 24H21C22.6558 24 24 22.6558 24 21V3Z",
+  linkedinRect: "M6.88157 8.37402H2.86157V20.466H6.88157V8.37402Z",
+  linkedinHead: "M4.899 2.54395C3.52364 2.54395 2.625 3.44816 2.625 4.6333C2.625 5.79355 3.49631 6.72271 4.8458 6.72271H4.87177C6.27347 6.72271 7.14595 5.79355 7.14595 4.6333C7.11994 3.44816 6.27356 2.54395 4.899 2.54395Z",
+  linkedinBody: "M16.7475 8.08984C14.6151 8.08984 13.66 9.26252 13.1252 10.0862V8.37419H9.1062C9.1595 9.50842 9.1062 20.4661 9.1062 20.4661H13.1251V13.7131C13.1251 13.3517 13.1511 12.9903 13.2576 12.732C13.5477 12.0101 14.2094 11.2623 15.3198 11.2623C16.7735 11.2623 17.3559 12.3716 17.3559 13.9964V20.4661H21.375V13.5319C21.375 9.81766 19.3919 8.08984 16.7475 8.08984Z",
+  // X (Twitter)
+  x: "M18.9 1.15283H22.582L14.54 10.3418L24 22.8478H16.595L10.791 15.2648L4.157 22.8478H0.469L9.069 13.0168L0 1.15283H7.593L12.834 8.08383L18.9 1.15283ZM17.607 20.6468H19.646L6.482 3.23883H4.292L17.607 20.6468Z",
+};
 
-const LinkedInIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-      fill="currentColor"
-    />
-  </svg>
-);
+function SocialLink({ children }: React.PropsWithChildren<{}>) {
+  return (
+    <button className="block relative shrink-0 w-[24px] h-[24px]">
+      <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+        {children}
+      </svg>
+    </button>
+  );
+}
 
-const XIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-      fill="currentColor"
-    />
-  </svg>
-);
+type HeaderTextProps = {
+  text: string;
+};
+
+function HeaderText({ text }: HeaderTextProps) {
+  return (
+    <div className="content-stretch flex items-start pb-[16px] pt-0 px-0 relative shrink-0 w-full">
+      <div className="flex flex-col font-['Trap:Semi_Bold',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-black text-nowrap tracking-[-0.08px]">
+        <p className="leading-[1.45]">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+// Fallback navigation data
+const fallbackNavData: Record<string, { text: string; url: string }[]> = {
+  Solutions: [
+    { text: "Plan Verification", url: "/solutions/plan-verification" },
+    { text: "Cross Document Analysis", url: "/solutions/cross-document-analysis" },
+    { text: "Plan Analysis & Extraction", url: "/solutions/plan-analysis" },
+  ],
+  "For Who": [
+    { text: "Owners & Developers", url: "/for/owners-developers" },
+    { text: "Technical Teams, Certifiers & Inspectors", url: "/for/technical-teams" },
+  ],
+  Resources: [
+    { text: "Technical Content", url: "/resources/technical-content" },
+    { text: "Case Studies", url: "/resources/case-studies" },
+    { text: "Video Series", url: "/resources/videos" },
+    { text: "Partners & Integrations", url: "/resources/partners" },
+  ],
+  Company: [
+    { text: "About Us", url: "/about" },
+    { text: "Careers", url: "/careers" },
+    { text: "Press", url: "/press" },
+    { text: "Legal", url: "/legal" },
+  ],
+};
 
 const Footer = ({ slice }: FooterProps) => {
-  // Navigation columns data - Updated from Figma
-  const columns = [
-    {
-      header: "Solutions",
-      links: [
-        { text: "Plan Verification", url: "/solutions/plan-verification" },
-        { text: "Cross Document Analysis", url: "/solutions/cross-document-analysis" },
-        { text: "Plan Analysis & Extraction", url: "/solutions/plan-analysis" },
-      ],
+  // Group nav links by column
+  const navLinks = slice.primary.nav_links || [];
+  type NavLinkItem = (typeof navLinks)[number];
+  const groupedLinks = navLinks.reduce<Record<string, NavLinkItem[]>>(
+    (acc, link) => {
+      const column = link.column || "Company";
+      if (!acc[column]) {
+        acc[column] = [];
+      }
+      acc[column].push(link);
+      return acc;
     },
-    {
-      header: "For Who",
-      links: [
-        { text: "Owners & Developers", url: "/for-who/owners-developers" },
-        { text: "Technical Teams, Certifiers & Inspectors", url: "/for-who/technical-teams" },
-      ],
-    },
-    {
-      header: "Resources",
-      links: [
-        { text: "Technical Content", url: "/resources/technical-content" },
-        { text: "Case Studies", url: "/resources/case-studies" },
-        { text: "Video Series", url: "/resources/video-series" },
-        { text: "Partners & Integrations", url: "/resources/partners" },
-      ],
-    },
-    {
-      header: "Company",
-      links: [
-        { text: "About Us", url: "/about" },
-        { text: "Careers", url: "/careers" },
-        { text: "Press", url: "/press" },
-        { text: "Legal", url: "/legal" },
-      ],
-    },
-  ];
+    {}
+  );
 
-  const socialLinks = [
-    { href: "https://instagram.com", icon: <InstagramIcon />, label: "Instagram" },
-    { href: "https://linkedin.com", icon: <LinkedInIcon />, label: "LinkedIn" },
-    { href: "https://x.com", icon: <XIcon />, label: "X" },
-  ];
+  const hasNavData = navLinks.length > 0;
+  const columnOrder = ["Solutions", "For Who", "Resources", "Company"];
 
   return (
-    <footer
+    <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="relative w-full bg-white"
+      className="content-stretch flex flex-col gap-[72px] items-center relative w-full bg-white"
     >
-      {/* Partners Section - Figma: PP Mori 20px, 55% opacity */}
-      <div className="w-full flex flex-col items-center gap-8 py-8 md:py-10 overflow-hidden">
-        <p className="font-mori text-center text-base md:text-xl text-black/55 tracking-[-0.1px] leading-[145%] m-0 px-5">
-          Technical Partners &amp; Investors
-        </p>
-
-        {/* Partner Logos - Static display matching Figma */}
-        <div className="w-full max-w-[1512px] mx-auto px-4">
-          <div className="flex items-center justify-center gap-5">
-            {/* Partner logo placeholders - grayscale */}
-            <div className="w-[180px] md:w-[282px] h-[60px] md:h-[92px] bg-white flex items-center justify-center grayscale">
-              <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/15fedb1f-af9a-4281-9364-5616bc5e95d2" alt="Partners" className="h-full w-auto object-contain" />
-            </div>
+      {/* Footer Section */}
+      <div className="h-[657px] relative shrink-0 w-[1283.64px] max-w-full">
+        <div className="absolute contents left-0 top-0">
+          {/* Freeda X Logo */}
+          <div className="absolute h-[282.266px] left-0 right-[78.01%] top-[26.88px] hidden lg:block">
+            <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 282.266 282.266">
+              <path d={svgPaths.logo} fill="#EDEDED" />
+            </svg>
+          </div>
+          {/* Freeda. Text */}
+          <div className="absolute flex flex-col font-['PP_Frama:Regular',sans-serif] h-[336.031px] justify-center leading-[0] left-[389.8px] not-italic text-[#ededed] text-[270.169px] top-[168.02px] tracking-[-13.5085px] -translate-y-1/2 w-[893.843px] hidden lg:flex">
+            <p className="leading-[normal]">Freeda.</p>
           </div>
         </div>
-      </div>
 
-      {/* Footer with Background Image */}
-      <div className="relative w-full">
-        {/* Background Image - Figma: 72% opacity */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
-            src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7265105f-88e4-4d15-a868-ef1c15cdfd53"
-            alt=""
-            className="w-full h-full object-cover object-top opacity-[0.72]"
-          />
-        </div>
-
-        {/* Content Container */}
-        <div className="relative z-10 w-full max-w-[1512px] mx-auto pt-[200px] sm:pt-[250px] md:pt-[300px] lg:pt-[328px] px-4 sm:px-6 md:px-8 lg:px-[116px]">
-          {/* White Footer Box - Figma: 1280px, rounded-t-10px, border-t 10% opacity */}
-          <div className="w-full max-w-[1280px] mx-auto bg-white rounded-t-[10px] border-t border-black/10">
-            {/* Inner Container - Figma: px-64, pt-80, pb-120, gap-120 */}
-            <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-[120px] px-6 sm:px-10 md:px-12 lg:px-16 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-[120px]">
-
-              {/* Left Side - Company Info - Figma: 392px width, gap 56px */}
-              <div className="flex flex-col gap-14 w-full lg:w-[392px] lg:flex-shrink-0">
-                {/* Text Block - Figma: gap 8px */}
-                <div className="flex flex-col gap-2">
-                  <span className="font-frama text-2xl tracking-[-0.48px] text-black leading-[145%]">
-                    Freeda
-                  </span>
-                  <p className="font-inter text-base font-medium text-black/55 m-0 leading-[145%] tracking-[-0.08px]">
-                    Descriptive line about what your company does.
-                  </p>
-                </div>
-
-                {/* Social Links - Figma: gap 24px, 45% opacity */}
-                <div className="flex items-center gap-6">
-                  {socialLinks.map((social, i) => (
-                    <a
-                      key={i}
-                      href={social.href}
-                      aria-label={social.label}
-                      className="text-black/45 hover:text-[#F02C2C] transition-colors"
-                    >
-                      {social.icon}
-                    </a>
-                  ))}
+        {/* Footer Content Box */}
+        <footer className="absolute bg-[rgba(242,242,242,0.4)] content-stretch flex items-center justify-center left-px overflow-clip pb-[120px] pt-0 px-[64px] rounded-[10px] top-[168px] w-[1280px] max-w-full">
+          <div className="basis-0 content-stretch flex flex-col lg:flex-row gap-[56px] lg:gap-[120px] grow items-start min-h-px min-w-px px-0 py-[80px] relative shrink-0">
+            {/* Left Content */}
+            <div className="basis-0 content-stretch flex flex-col gap-[56px] grow items-start min-h-px min-w-px relative shrink-0">
+              {/* Text */}
+              <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
+                <div className="h-[35px] shrink-0 w-[100px]" />
+                <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[16px] text-[rgba(0,0,0,0.55)] tracking-[-0.08px] w-[min-content]">
+                  <p className="leading-[1.45]">{slice.primary.company_tagline || "Descriptive line about what your company does."}</p>
                 </div>
               </div>
 
-              {/* Right Side - Nav Columns - Figma: 4 columns, 130px each, gap 40px */}
-              <div className="flex flex-wrap lg:flex-nowrap gap-8 lg:gap-10">
-                {columns.map((col, i) => (
-                  <div
-                    key={i}
-                    className="flex flex-col gap-2 w-[calc(50%-16px)] sm:w-auto lg:w-[130px]"
-                  >
-                    {/* Column Header - Figma: PP Frama 16px, pb-16 */}
-                    <span className="font-frama text-base text-black pb-4 tracking-[-0.08px] leading-[145%]">
-                      {col.header}
-                    </span>
-                    {/* Links - Figma: Inter Medium 16px, 55% opacity, gap 8px */}
-                    {col.links.map((link, j) => (
-                      <a
-                        key={j}
-                        href={link.url}
-                        className="font-inter text-base font-medium text-black/55 no-underline hover:text-black transition-colors leading-[145%] tracking-[-0.08px]"
-                      >
-                        {link.text}
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              </div>
+              {/* Social links */}
+              <nav className="content-stretch cursor-pointer flex gap-[24px] items-center p-0 relative shrink-0">
+                <SocialLink>
+                  <g clipPath="url(#clip0_footer_ig)">
+                    <path d={svgPaths.instagram} fill="black" fillOpacity="0.45" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_footer_ig">
+                      <rect fill="white" height="24" width="24" />
+                    </clipPath>
+                  </defs>
+                </SocialLink>
+                <SocialLink>
+                  <g clipPath="url(#clip0_footer_li)">
+                    <path clipRule="evenodd" d={svgPaths.linkedinBg} fill="black" fillOpacity="0.45" fillRule="evenodd" />
+                    <path d={svgPaths.linkedinRect} fill="white" />
+                    <path d={svgPaths.linkedinHead} fill="white" />
+                    <path d={svgPaths.linkedinBody} fill="white" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_footer_li">
+                      <rect fill="white" height="24" width="24" />
+                    </clipPath>
+                  </defs>
+                </SocialLink>
+                <SocialLink>
+                  <path d={svgPaths.x} fill="black" fillOpacity="0.45" />
+                </SocialLink>
+              </nav>
+            </div>
+
+            {/* Navigation Columns */}
+            <div className="content-stretch flex flex-wrap lg:flex-nowrap gap-[40px] items-start relative shrink-0">
+              {columnOrder.map((columnName) => {
+                const prismicLinks = groupedLinks[columnName] || [];
+                const fallbackLinks = fallbackNavData[columnName] || [];
+                const usesFallback = !hasNavData && fallbackLinks.length > 0;
+
+                if (prismicLinks.length === 0 && !usesFallback) return null;
+
+                return (
+                  <nav key={columnName} className="content-stretch flex flex-col gap-[8px] items-start justify-center p-0 relative shrink-0 w-[130px]">
+                    <HeaderText text={columnName} />
+                    {hasNavData ? (
+                      prismicLinks.map((link, j) => (
+                        <PrismicNextLink
+                          key={j}
+                          field={link.link_url}
+                          className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-[rgba(0,0,0,0.55)] tracking-[-0.08px] w-full hover:text-black transition-colors"
+                        >
+                          <p className="leading-[1.45]">{link.link_text}</p>
+                        </PrismicNextLink>
+                      ))
+                    ) : (
+                      fallbackLinks.map((link, j) => (
+                        <a
+                          key={j}
+                          href={link.url}
+                          className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-[rgba(0,0,0,0.55)] tracking-[-0.08px] w-full hover:text-black transition-colors"
+                        >
+                          <p className="leading-[1.45]">{link.text}</p>
+                        </a>
+                      ))
+                    )}
+                  </nav>
+                );
+              })}
             </div>
           </div>
-        </div>
+        </footer>
       </div>
-    </footer>
+    </section>
   );
 };
 

@@ -16,6 +16,9 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "hero": {
+              "type": "SharedSlice"
+            },
             "use_case_hero": {
               "type": "SharedSlice"
             },
@@ -35,6 +38,15 @@
               "type": "SharedSlice"
             },
             "footer": {
+              "type": "SharedSlice"
+            },
+            "use_case_process": {
+              "type": "SharedSlice"
+            },
+            "use_case_carousel": {
+              "type": "SharedSlice"
+            },
+            "key_metrics": {
               "type": "SharedSlice"
             }
           }

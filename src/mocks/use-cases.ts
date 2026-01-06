@@ -36,100 +36,172 @@ export const useCasesSlices = [
     items: [],
   },
 
-  // ============ USE CASE CARDS (Applications / Use Cases) ============
+  // ============ USE CASE CAROUSEL (Interactive Use Cases) ============
   {
-    slice_type: "use_case_cards",
+    slice_type: "use_case_carousel",
     slice_label: null,
-    id: "use_case_cards_1",
+    id: "use_case_carousel_1",
     variation: "default",
     version: "initial",
     primary: {
-      section_title: "APPLICATIONS / USE CASES",
-      button_text: "More Use Case",
-      button_link: { url: "/use-cases" },
+      section_title: "Use cases",
+      use_cases: [
+        {
+          card_title: "Accessibility (PMR)",
+          card_image: {
+            url: "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f?w=524&h=698&fit=crop",
+            alt: "Modern architecture building",
+            dimensions: { width: 524, height: 698 },
+          },
+          application_label: "Application",
+          application_text: "Detect accessibility non-compliances early, before permits or construction.",
+          documents_label: "Documents analysed",
+          documents_text: "Plans (PDF), technical notices, regulations.",
+          coming_soon: false,
+          detail_title: "Accessibility (PMR) Compliance Check",
+          detail_description: [{ type: "paragraph", text: "Ensure that architectural layouts comply with accessibility requirements by automatically checking dimensions, clearances, and circulation rules directly on your drawings.", spans: [] }],
+          step1_title: "Step 1 — Configuration",
+          step1_description: [
+            { type: "paragraph", text: "Our team works with you to understand your exact needs and project context before running any checks.", spans: [] },
+            { type: "paragraph", text: "This setup phase includes:", spans: [] }
+          ],
+          step1_image: {
+            url: "https://images.unsplash.com/photo-1589321578146-4c1ba445cc88?w=523&h=560&fit=crop",
+            alt: "Configuration setup",
+            dimensions: { width: 523, height: 560 },
+          },
+          step1_tags: [
+            { type: "list-item", text: "Applicable accessibility", spans: [] },
+            { type: "list-item", text: "Building type", spans: [] },
+            { type: "list-item", text: "Areas to be checked", spans: [] },
+            { type: "list-item", text: "Specific interpretations", spans: [] },
+            { type: "list-item", text: "Expected level of detail in the results", spans: [] },
+            { type: "list-item", text: "Report format and structure", spans: [] }
+          ],
+          step2_title: "Step 2 — Upload your plans and documents",
+          step2_description: [
+            { type: "paragraph", text: "Upload the documents required for the accessibility review, including:", spans: [] },
+            { type: "paragraph", text: "Freeda analyses plans directly in their native format — no model conversion or manual preparation required.", spans: [] }
+          ],
+          step2_image: {
+            url: "https://images.unsplash.com/photo-1587905069134-008460d7a636?w=523&h=560&fit=crop",
+            alt: "Document upload",
+            dimensions: { width: 523, height: 560 },
+          },
+          step2_tags: [
+            { type: "list-item", text: "Architectural plans", spans: [] },
+            { type: "list-item", text: "Parking and circulation plans", spans: [] },
+            { type: "list-item", text: "Relevant technical notes", spans: [] },
+            { type: "list-item", text: "Applicable regulatory texts", spans: [] }
+          ],
+          step3_title: "Step 3 — Receive your accessibility reports",
+          step3_description: [
+            { type: "paragraph", text: "Freeda delivers structured, traceable, and actionable results, including:", spans: [] },
+            { type: "paragraph", text: "Results are available:", spans: [] }
+          ],
+          step3_image: {
+            url: "https://images.unsplash.com/photo-1537498425277-c283d32ef9db?w=523&h=560&fit=crop",
+            alt: "Results report",
+            dimensions: { width: 523, height: 560 },
+          },
+          step3_tags: [
+            { type: "list-item", text: "Missing accessibility elements", spans: [] },
+            { type: "list-item", text: "Annotated plans highlighting each issue", spans: [] },
+            { type: "list-item", text: "Directly within the platform", spans: [] },
+            { type: "list-item", text: "As exportable PDF reports", spans: [] }
+          ],
+        },
+        {
+          card_title: "Project Brief",
+          card_image: {
+            url: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=343&h=456&fit=crop",
+            alt: "Project brief building",
+            dimensions: { width: 343, height: 456 },
+          },
+          application_label: "Application",
+          application_text: "Ensure design alignment with the project brief from day one",
+          documents_label: "Documents analysed",
+          documents_text: "Verify that architectural plans comply with the project brief by checking areas",
+          coming_soon: false,
+          detail_title: "Project Brief Compliance Check",
+          detail_description: [{ type: "paragraph", text: "Automatically verify that your architectural designs align with project brief requirements from the earliest stages.", spans: [] }],
+          step1_title: "Step 1 — Configuration",
+          step1_description: [{ type: "paragraph", text: "Define the key requirements from your project brief that need to be verified against the architectural plans.", spans: [] }],
+          step1_image: {
+            url: "https://images.unsplash.com/photo-1589321578146-4c1ba445cc88?w=523&h=560&fit=crop",
+            alt: "Configuration",
+            dimensions: { width: 523, height: 560 },
+          },
+          step1_tags: [
+            { type: "list-item", text: "Area requirements", spans: [] },
+            { type: "list-item", text: "Room specifications", spans: [] },
+            { type: "list-item", text: "Functional relationships", spans: [] }
+          ],
+          step2_title: "Step 2 — Upload your documents",
+          step2_description: [{ type: "paragraph", text: "Upload both your project brief and architectural plans for automated comparison.", spans: [] }],
+          step2_image: {
+            url: "https://images.unsplash.com/photo-1587905069134-008460d7a636?w=523&h=560&fit=crop",
+            alt: "Upload",
+            dimensions: { width: 523, height: 560 },
+          },
+          step2_tags: [
+            { type: "list-item", text: "Project brief document", spans: [] },
+            { type: "list-item", text: "Architectural plans", spans: [] }
+          ],
+          step3_title: "Step 3 — Receive compliance report",
+          step3_description: [{ type: "paragraph", text: "Get detailed compliance reports showing alignment between your brief and designs.", spans: [] }],
+          step3_image: {
+            url: "https://images.unsplash.com/photo-1537498425277-c283d32ef9db?w=523&h=560&fit=crop",
+            alt: "Report",
+            dimensions: { width: 523, height: 560 },
+          },
+          step3_tags: [
+            { type: "list-item", text: "Compliance status", spans: [] },
+            { type: "list-item", text: "Detailed findings", spans: [] }
+          ],
+        },
+        {
+          card_title: "CCTP analysis",
+          card_image: {
+            url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=343&h=456&fit=crop",
+            alt: "CCTP analysis building",
+            dimensions: { width: 343, height: 456 },
+          },
+          application_label: "Application",
+          application_text: "Identify contradictions, missing requirements and unclear scopes.",
+          documents_label: "Documents analysed",
+          documents_text: "CCTP, plans, technical notices.",
+          coming_soon: true,
+          detail_title: "CCTP Document Analysis",
+          detail_description: [{ type: "paragraph", text: "Automatically analyze CCTP documents to identify contradictions and missing requirements.", spans: [] }],
+          step1_title: "Step 1 — Configuration",
+          step1_description: [{ type: "paragraph", text: "Coming soon - configure your CCTP analysis parameters.", spans: [] }],
+          step1_image: {
+            url: "https://images.unsplash.com/photo-1589321578146-4c1ba445cc88?w=523&h=560&fit=crop",
+            alt: "Configuration",
+            dimensions: { width: 523, height: 560 },
+          },
+          step1_tags: [{ type: "list-item", text: "Analysis scope", spans: [] }],
+          step2_title: "Step 2 — Upload CCTP",
+          step2_description: [{ type: "paragraph", text: "Coming soon - upload your CCTP documents.", spans: [] }],
+          step2_image: {
+            url: "https://images.unsplash.com/photo-1587905069134-008460d7a636?w=523&h=560&fit=crop",
+            alt: "Upload",
+            dimensions: { width: 523, height: 560 },
+          },
+          step2_tags: [{ type: "list-item", text: "CCTP documents", spans: [] }],
+          step3_title: "Step 3 — Receive analysis",
+          step3_description: [{ type: "paragraph", text: "Coming soon - receive detailed CCTP analysis.", spans: [] }],
+          step3_image: {
+            url: "https://images.unsplash.com/photo-1537498425277-c283d32ef9db?w=523&h=560&fit=crop",
+            alt: "Report",
+            dimensions: { width: 523, height: 560 },
+          },
+          step3_tags: [{ type: "list-item", text: "Contradictions found", spans: [] }],
+        },
+      ],
     },
-    items: [
-      // Row 1
-      {
-        image: {
-          url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/04ad8cb9-0397-4fb3-a736-7e8c0235e1e1",
-          alt: "Accessibility PMR",
-          dimensions: { width: 524, height: 698 },
-        },
-        title: "Accessibility (PMR)",
-        application_label: "Application",
-        application_text: "Detect accessibility non-compliances early, before permits or construction.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans (PDF), technical notices, regulations.",
-        is_featured: true,
-      },
-      {
-        image: {
-          url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c814e9c2-88f5-4c41-810b-d0cbb8bf2123",
-          alt: "Real estate programmes",
-          dimensions: { width: 343, height: 456 },
-        },
-        title: "Real estate programmes",
-        application_label: "Application",
-        application_text: "Ensure consistency and compliance across large, multi-phase developments.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans, CCTP, specifications, internal guidelines.",
-        is_featured: false,
-      },
-      {
-        image: {
-          url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/43f07bcb-8869-46fa-8298-4e1b98786d77",
-          alt: "CCTP analysis",
-          dimensions: { width: 343, height: 456 },
-        },
-        title: "CCTP analysis",
-        application_label: "Application",
-        application_text: "Identify contradictions, missing requirements and unclear scopes.",
-        documents_label: "Documents analysed",
-        documents_text: "CCTP, plans, technical notices.",
-        is_featured: false,
-      },
-      // Row 2
-      {
-        image: {
-          url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/6ea51209-ec2a-48b8-bd1e-dc47770cec4a",
-          alt: "Technical notices",
-          dimensions: { width: 343, height: 456 },
-        },
-        title: "Technical notices",
-        application_label: "Application",
-        application_text: "Check alignment between design intent, execution constraints and regulations.",
-        documents_label: "",
-        documents_text: "",
-        is_featured: false,
-      },
-      {
-        image: {
-          url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/dedbf6ea-fc1f-432d-93b8-718498b56c5e",
-          alt: "Design ratios",
-          dimensions: { width: 343, height: 456 },
-        },
-        title: "Design ratios",
-        application_label: "Application",
-        application_text: "Verify surfaces, distances and regulatory thresholds.",
-        documents_label: "",
-        documents_text: "",
-        is_featured: false,
-      },
-      {
-        image: {
-          url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8e46c844-f4a2-46d7-b43d-e4a4e7dea125",
-          alt: "ERP regulations",
-          dimensions: { width: 524, height: 698 },
-        },
-        title: "ERP regulations",
-        application_label: "Application",
-        application_text: "Anticipate ERP compliance issues before submission.",
-        documents_label: "",
-        documents_text: "",
-        is_featured: true,
-      },
-    ],
+    items: [],
   },
 
   // ============ HOW IT WORKS ============

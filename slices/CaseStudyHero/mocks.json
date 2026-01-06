@@ -1,0 +1,44 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"logo_text": {
+				"__TYPE__": "FieldContent",
+				"value": "Freeda.",
+				"type": "Text"
+			},
+			"heading": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "heading1",
+						"content": {
+							"text": "Real use. Real impact."
+						}
+					}
+				]
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Freeda helps construction teams detect risks before they become problems."
+						}
+					}
+				]
+			},
+			"buttons": {
+				"key": "540ebf3b-4f09-48d7-8033-9ccaa89aaad6",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "#demo"
+				}
+			}
+		},
+		"items": []
+	}
+]

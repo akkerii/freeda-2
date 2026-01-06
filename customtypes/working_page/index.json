@@ -16,7 +16,7 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
-            "working_hero": {
+            "working_with_freeda": {
               "type": "SharedSlice"
             },
             "features_grid": {

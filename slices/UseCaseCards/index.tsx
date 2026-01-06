@@ -1,132 +1,254 @@
-// @ts-nocheck
+"use client";
+
+import { FC, useState } from "react";
+import { isFilled } from "@prismicio/client";
+import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
+import clsx from "clsx";
 
-interface UseCaseCard {
-  image?: { url: string; alt?: string };
-  title: string;
-  application_label: string;
-  application_text: string;
-  documents_label: string;
-  documents_text: string;
-  is_featured?: boolean;
-}
+// Type will be generated after pushing to Prismic
+export type UseCaseCardsProps = SliceComponentProps<any>;
 
-interface UseCaseCardsProps {
-  slice: {
-    slice_type: string;
-    variation: string;
-    primary: {
-      section_title?: string;
-      button_text?: string;
-      button_link?: { url: string };
-    };
-    items: UseCaseCard[];
-  };
-}
+const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
+  const cards = slice.items || [];
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
-// Card Component - Figma specs: featured 524x698, regular 343x456, gap 32px between image/text, 16px between title/desc
-const UseCaseCardComponent = ({ card, isFeatured }: { card: UseCaseCard; isFeatured?: boolean }) => (
-  <div className={`flex flex-col gap-6 md:gap-8 w-full shrink-0 ${isFeatured ? 'lg:col-span-1' : ''}`}>
-    {/* Image Container */}
-    <div
-      className={`w-full ${isFeatured ? 'h-[350px] sm:h-[500px] md:h-[698px]' : 'h-[280px] sm:h-[350px] md:h-[456px]'} rounded-[10px] overflow-hidden bg-[#202020] relative`}
-    >
-      {card.image?.url ? (
-        <PrismicNextImage
-          field={card.image as any}
-          className="w-full h-full object-cover"
-          fallbackAlt=""
-        />
-      ) : (
-        <div className="w-full h-full bg-[#202020]" />
-      )}
+  if (cards.length === 0) return null;
 
-      {/* Featured card corner overlay - Figma: 161x150px, #F2F2F2, rounded-tr */}
-      {isFeatured && (
-        <div className="absolute left-0 bottom-0 w-[100px] md:w-[161px] h-[100px] md:h-[150px] bg-[#F2F2F2] rounded-tr-[10px]" />
-      )}
-    </div>
-
-    {/* Text Content - gap 16px between title and description */}
-    <div className="flex flex-col gap-3 md:gap-4">
-      {/* Title - Trap SemiBold 24px, line-height 120% */}
-      <h3 className="font-trap text-lg sm:text-xl md:text-2xl font-semibold leading-[1.2] text-black m-0">
-        {card.title}
-      </h3>
-
-      {/* Description - Inter 18px, opacity 55%, bold labels */}
-      <div className="font-inter text-sm sm:text-base md:text-lg font-normal leading-[1.21] text-black/55">
-        <p className="m-0">
-          <strong className="font-bold text-black/55">{card.application_label}</strong>{" "}
-          {card.application_text}
-        </p>
-        {card.documents_label && card.documents_text && (
-          <p className="m-0 mt-4">
-            <strong className="font-bold text-black/55">{card.documents_label}</strong>{" "}
-            {card.documents_text}
-          </p>
-        )}
-      </div>
-    </div>
-  </div>
-);
-
-const UseCaseCards = ({ slice }: UseCaseCardsProps) => {
-  // Split items into rows (3 per row for first row, remaining for second)
-  // Figma: Row 1 has featured card on left, Row 2 has featured card on right
-  const firstRow = slice.items.slice(0, 3);
-  const secondRow = slice.items.slice(3, 6);
+  // Reorder cards so selected is always first (left position)
+  const reorderedCards = [
+    cards[selectedIndex],
+    ...cards.filter((_: any, i: number) => i !== selectedIndex)
+  ];
 
   return (
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="w-full bg-white py-16 md:py-24 lg:py-[120px]"
+      className="relative w-full bg-white py-16 md:py-20 lg:py-24 overflow-hidden"
     >
-      {/* Container - Figma: 1250px max-width, vertical gap 40px between rows */}
-      <div className="w-full max-w-[1250px] mx-auto px-5 md:px-10 flex flex-col gap-8 md:gap-10">
-        {/* Section Title - Figma: Trap SemiBold 64px, mixed case styling */}
-        <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.1] text-black m-0">
-          <span className="uppercase">A</span>
-          <span className="lowercase">pplications</span>
-          {" / "}
-          <span className="uppercase">U</span>
-          <span className="lowercase">se cases</span>
-        </h2>
-
-        {/* First Row of Cards - Figma: horizontal gap 20px */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
-          {firstRow.map((card, index) => (
-            <UseCaseCardComponent
-              key={index}
-              card={card}
-              isFeatured={card.is_featured || index === 0}
-            />
-          ))}
-        </div>
-
-        {/* Second Row of Cards - Figma: horizontal gap 20px, featured on right (last item) */}
-        {secondRow.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
-            {secondRow.map((card, index) => (
-              <UseCaseCardComponent
-                key={index}
-                card={card}
-                isFeatured={card.is_featured || index === secondRow.length - 1}
-              />
-            ))}
-          </div>
+      <div className="max-w-[1400px] mx-auto px-5 md:px-10 lg:px-[67px]">
+        {/* Section Title */}
+        {slice.primary.section_title && (
+          <h2 className="font-trap text-3xl md:text-4xl lg:text-[50px] font-semibold text-black mb-10 md:mb-16 leading-[1.1]">
+            {slice.primary.section_title}
+          </h2>
         )}
 
-        {/* More Use Cases Button - Figma: centered, border 2px black/15, rounded 9px */}
-        {slice.primary.button_text && (
-          <div className="flex justify-center mt-6 md:mt-10">
-            <a
-              href={slice.primary.button_link?.url || "#"}
-              className="flex items-center justify-center px-4 py-3 border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg font-normal text-black no-underline bg-transparent hover:bg-black/5 transition-colors"
-            >
-              {slice.primary.button_text}
-            </a>
+        {/* Cards Container - Horizontal layout matching Figma */}
+        <div className="flex flex-col lg:flex-row gap-5 items-start">
+          {reorderedCards.map((card: any, displayIndex: number) => {
+            const isSelected = displayIndex === 0; // First card is always selected
+            const isComingSoon = card.coming_soon;
+            const originalIndex = cards.indexOf(card);
+
+            return (
+              <button
+                key={originalIndex}
+                onClick={() => setSelectedIndex(originalIndex)}
+                className={clsx(
+                  "flex flex-col gap-8 items-start relative rounded-lg shrink-0 transition-all duration-500 ease-in-out text-left cursor-pointer hover:opacity-90",
+                  isSelected
+                    ? "w-full lg:w-[524px]"
+                    : "w-full lg:w-[343px] lg:min-w-[336px] lg:max-w-[388px]"
+                )}
+              >
+                {/* Card Image - Figma specs: selected 524x698, regular 343x456 */}
+                <div
+                  className={clsx(
+                    "relative overflow-hidden rounded-[10px] w-full shrink-0",
+                    isSelected ? "h-[500px] lg:h-[698px]" : "h-[400px] lg:h-[456px]"
+                  )}
+                >
+                  {isFilled.image(card.card_image) ? (
+                    <PrismicNextImage
+                      field={card.card_image}
+                      fill
+                      className="object-cover"
+                      priority={displayIndex === 0}
+                      fallbackAlt=""
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-[#F5F5F5]" />
+                  )}
+
+                  {/* Red dot indicator for selected card - 26x26px, top-right */}
+                  {isSelected && !isComingSoon && (
+                    <div className="absolute top-[22px] right-[22px] w-[26px] h-[26px] rounded-full bg-[#F02C2C]" />
+                  )}
+
+                  {/* Coming Soon overlay - rgba(255,255,255,0.8) */}
+                  {isComingSoon && (
+                    <div className="absolute inset-0 bg-white/80 rounded-[10px]" />
+                  )}
+                </div>
+
+                {/* Coming Soon Badge - 13px red dot + Space Mono text */}
+                {isComingSoon && (
+                  <div className="flex items-center gap-[11px]">
+                    <div className="w-[13px] h-[13px] rounded-full bg-[#F02C2C]" />
+                    <p className="font-mono text-[13px] text-black/50 leading-[1.45] tracking-[-0.065px] m-0">
+                      Coming Soon
+                    </p>
+                  </div>
+                )}
+
+                {/* Card Text Content - gap 16px */}
+                <div className="flex flex-col gap-4 items-start w-full">
+                  {/* Card Title - Trap SemiBold 24px, line-height 120% */}
+                  <h5 className="font-trap text-2xl font-semibold text-black leading-[1.2] m-0">
+                    {card.card_title}
+                  </h5>
+
+                  {/* Card Description - Inter 18px, opacity 55% */}
+                  <div className="flex flex-col text-lg text-black/55 leading-[normal]">
+                    {/* Application */}
+                    <p className="font-inter font-bold m-0">Application</p>
+                    <p className="font-inter font-normal m-0 mb-4">
+                      {card.application_text}
+                    </p>
+
+                    {/* Documents Analysed */}
+                    <p className="font-inter font-bold m-0">Documents analysed</p>
+                    <p className="font-inter font-normal m-0">
+                      {card.documents_text}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Detail View - Dynamic Steps Section */}
+        {cards[selectedIndex] && (
+          <div className="mt-16 md:mt-20 lg:mt-24">
+            {/* Detail Title */}
+            {cards[selectedIndex].detail_title && (
+              <h3 className="font-trap text-2xl md:text-3xl lg:text-[40px] font-semibold text-black mb-12 md:mb-16 leading-[1.1]">
+                {cards[selectedIndex].detail_title}
+              </h3>
+            )}
+
+            {/* Steps Container */}
+            <div className="flex flex-col gap-16 md:gap-20 lg:gap-24">
+              {/* Filter and render steps for the selected card */}
+              {slice.primary.steps
+                ?.filter((step: any) => step.card_id === cards[selectedIndex].card_id)
+                .map((step: any, stepIndex: number) => {
+                  // Skip if step doesn't have a title
+                  if (!step.step_title) return null;
+
+                  // Alternate layout: odd steps (1,3,5) = Image Left, even steps (2,4,6) = Image Right
+                  const stepNum = stepIndex + 1;
+                  const isImageLeft = stepNum % 2 === 1;
+
+                  return (
+                    <div
+                      key={stepIndex}
+                      className={clsx(
+                        "flex flex-col gap-8 lg:gap-12 items-start",
+                        isImageLeft ? "lg:flex-row" : "lg:flex-row-reverse"
+                      )}
+                    >
+                      {/* Image */}
+                      {isFilled.image(step.step_image) && (
+                        <div className="relative w-full lg:w-[523px] h-[400px] lg:h-[560px] shrink-0 rounded-[10px] overflow-hidden">
+                          <PrismicNextImage
+                            field={step.step_image}
+                            fill
+                            className="object-cover grayscale"
+                            fallbackAlt=""
+                          />
+                        </div>
+                      )}
+
+                      {/* Content */}
+                      <div className="flex flex-col gap-6 flex-1">
+                        {/* Icon Badge */}
+                        <div className="w-[76px] h-[76px] rounded-full bg-[#F02C2C] flex items-center justify-center shrink-0">
+                          <span className="font-trap text-white text-2xl font-semibold">{stepNum}</span>
+                        </div>
+
+                        {/* Title */}
+                        <h4 className="font-trap text-xl md:text-2xl font-semibold text-black leading-[1.2]">
+                          {step.step_title}
+                        </h4>
+
+                        {/* Description */}
+                        {isFilled.richText(step.step_description) && (
+                          <div className="prose prose-lg text-black/70 leading-relaxed">
+                            {step.step_description.map((block: any, idx: number) => {
+                              if (block.type === 'paragraph') {
+                                return <p key={idx} className="font-inter text-lg text-black/70 mb-4">{block.text}</p>;
+                              }
+                              if (block.type === 'list-item') {
+                                return <li key={idx} className="font-inter text-lg text-black/70">{block.text}</li>;
+                              }
+                              return null;
+                            })}
+                          </div>
+                        )}
+
+                        {/* Tag Sections */}
+                        <div className="flex flex-col gap-4 mt-2">
+                          {/* Section 1 */}
+                          {step.tags_section1 && (
+                            <div>
+                              {step.tags_section1_title && (
+                                <p className="font-inter text-sm font-semibold text-black/80 mb-2">{step.tags_section1_title}</p>
+                              )}
+                              <div className="flex flex-wrap gap-2">
+                                {step.tags_section1.split(',').map((tag: string, idx: number) => (
+                                  <div key={idx} className="flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] rounded-full">
+                                    <div className="w-[6px] h-[6px] rounded-full bg-[#F02C2C]" />
+                                    <span className="font-inter text-sm text-black/70">{tag.trim()}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Section 2 */}
+                          {step.tags_section2 && (
+                            <div>
+                              {step.tags_section2_title && (
+                                <p className="font-inter text-sm font-semibold text-black/80 mb-2">{step.tags_section2_title}</p>
+                              )}
+                              <div className="flex flex-wrap gap-2">
+                                {step.tags_section2.split(',').map((tag: string, idx: number) => (
+                                  <div key={idx} className="flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] rounded-full">
+                                    <div className="w-[6px] h-[6px] rounded-full bg-[#F02C2C]" />
+                                    <span className="font-inter text-sm text-black/70">{tag.trim()}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Section 3 */}
+                          {step.tags_section3 && (
+                            <div>
+                              {step.tags_section3_title && (
+                                <p className="font-inter text-sm font-semibold text-black/80 mb-2">{step.tags_section3_title}</p>
+                              )}
+                              <div className="flex flex-wrap gap-2">
+                                {step.tags_section3.split(',').map((tag: string, idx: number) => (
+                                  <div key={idx} className="flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] rounded-full">
+                                    <div className="w-[6px] h-[6px] rounded-full bg-[#F02C2C]" />
+                                    <span className="font-inter text-sm text-black/70">{tag.trim()}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </div>
           </div>
         )}
       </div>

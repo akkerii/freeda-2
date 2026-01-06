@@ -45,6 +45,18 @@
             },
             "how_it_works": {
               "type": "SharedSlice"
+            },
+            "global_presence": {
+              "type": "SharedSlice"
+            },
+            "value_proposition": {
+              "type": "SharedSlice"
+            },
+            "key_metrics": {
+              "type": "SharedSlice"
+            },
+            "working_with_freeda": {
+              "type": "SharedSlice"
             }
           }
         }

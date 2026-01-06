@@ -1,0 +1,51 @@
+{
+  "id": "case_study_hero",
+  "type": "SharedSlice",
+  "name": "CaseStudyHero",
+  "description": "Dark themed hero section for case study page",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Dark hero with heading, description and CTAs",
+      "imageUrl": "",
+      "primary": {
+        "logo_text": {
+          "type": "Text",
+          "config": {
+            "label": "Logo Text",
+            "placeholder": "Freeda."
+          }
+        },
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading1",
+            "placeholder": "Real use. Real impact."
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "single": "paragraph",
+            "placeholder": "Description text"
+          }
+        },
+        "buttons": {
+          "type": "Link",
+          "config": {
+            "label": "Buttons",
+            "allowText": true,
+            "repeat": true,
+            "variants": ["Primary", "Secondary"],
+            "select": null
+          }
+        }
+      }
+    }
+  ]
+}

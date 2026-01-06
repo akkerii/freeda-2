@@ -12,14 +12,6 @@
       "description": "Default hero variation",
       "imageUrl": "",
       "primary": {
-        "logo_icon": {
-          "type": "Image",
-          "config": {
-            "label": "Logo Icon",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
         "logo_text": {
           "type": "Text",
           "config": {
@@ -31,7 +23,7 @@
           "type": "Text",
           "config": {
             "label": "Heading",
-            "placeholder": "Main headline text"
+            "placeholder": "You build. We double-check."
           }
         },
         "description": {
@@ -47,7 +39,7 @@
           "type": "Text",
           "config": {
             "label": "Primary Button Text",
-            "placeholder": "Get Started"
+            "placeholder": "Discuss a project"
           }
         },
         "primary_button_link": {
@@ -63,7 +55,7 @@
           "type": "Text",
           "config": {
             "label": "Secondary Button Text",
-            "placeholder": "Learn More"
+            "placeholder": "Explore use cases"
           }
         },
         "secondary_button_link": {
@@ -75,34 +67,26 @@
             "select": null
           }
         },
+        "header_button_text": {
+          "type": "Text",
+          "config": {
+            "label": "Header Button Text",
+            "placeholder": "Discuss a project"
+          }
+        },
+        "header_button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Header Button Link",
+            "placeholder": "Link for header button",
+            "allowTargetBlank": true,
+            "select": null
+          }
+        },
         "hero_image": {
           "type": "Image",
           "config": {
             "label": "Hero Image",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "decorative_image_1": {
-          "type": "Image",
-          "config": {
-            "label": "Decorative Image 1 (Top Left)",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "decorative_image_2": {
-          "type": "Image",
-          "config": {
-            "label": "Decorative Image 2 (Top Right)",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "decorative_image_3": {
-          "type": "Image",
-          "config": {
-            "label": "Decorative Image 3 (Left)",
             "constraint": {},
             "thumbnails": []
           }

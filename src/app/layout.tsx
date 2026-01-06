@@ -39,6 +39,7 @@ export default function RootLayout({
       </head>
       <body
         className={`${inter.variable} ${spaceMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
         <PrismicPreview repositoryName={repositoryName} />

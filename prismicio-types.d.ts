@@ -69,6 +69,44 @@ type ContentRelationshipFieldWithData<
   >;
 }[Exclude<TCustomType[number], string>["id"]];
 
+type CaseStudyPageDocumentDataSlicesSlice =
+  | CaseStudyHeroSlice
+  | CaseStudyCardsSlice
+  | CaseStudyDetailsSlice
+  | FooterSlice;
+
+/**
+ * Content for Case Study Page documents
+ */
+interface CaseStudyPageDocumentData {
+  /**
+   * Slice Zone field in *Case Study Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<CaseStudyPageDocumentDataSlicesSlice>;
+}
+
+/**
+ * Case Study Page document from Prismic
+ *
+ * - **API ID**: `case_study_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CaseStudyPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<CaseStudyPageDocumentData>,
+    "case_study_page",
+    Lang
+  >;
+
 type HomepageDocumentDataSlicesSlice =
   | HeroSlice
   | LogoCloudSlice
@@ -79,7 +117,11 @@ type HomepageDocumentDataSlicesSlice =
   | FooterSlice
   | ConstructionRisksSlice
   | DocumentFeaturesSlice
-  | HowItWorksSlice;
+  | HowItWorksSlice
+  | GlobalPresenceSlice
+  | ValuePropositionSlice
+  | KeyMetricsSlice
+  | WorkingWithFreedaSlice;
 
 /**
  * Content for Homepage documents
@@ -198,7 +240,11 @@ type UseCasesPageDocumentDataSlicesSlice =
   | ProjectsSlice
   | ConstructionRisksSlice
   | GlobalPresenceSlice
-  | FooterSlice;
+  | FooterSlice
+  | UseCaseProcessSlice
+  | UseCaseCaseStudySlice
+  | UseCaseCarouselSlice
+  | KeyMetricsSlice;
 
 /**
  * Content for Use Cases Page documents
@@ -274,11 +320,319 @@ export type WorkingPageDocument<Lang extends string = string> =
   >;
 
 export type AllDocumentTypes =
+  | CaseStudyPageDocument
   | HomepageDocument
   | ProjectPageDocument
   | ResourcesPageDocument
   | UseCasesPageDocument
   | WorkingPageDocument;
+
+/**
+ * Item in *CaseStudyCards → Default → Primary → Cards*
+ */
+export interface CaseStudyCardsSliceDefaultPrimaryCardsItem {
+  /**
+   * Image field in *CaseStudyCards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_cards.default.primary.cards[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Title field in *CaseStudyCards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Card title
+   * - **API ID Path**: case_study_cards.default.primary.cards[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *CaseStudyCards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Card description
+   * - **API ID Path**: case_study_cards.default.primary.cards[].description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Link field in *CaseStudyCards → Default → Primary → Cards*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_cards.default.primary.cards[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *CaseStudyCards → Default → Primary*
+ */
+export interface CaseStudyCardsSliceDefaultPrimary {
+  /**
+   * Section Title field in *CaseStudyCards → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: USE CASES
+   * - **API ID Path**: case_study_cards.default.primary.section_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  section_title: prismic.KeyTextField;
+
+  /**
+   * Cards field in *CaseStudyCards → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_cards.default.primary.cards[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  cards: prismic.GroupField<
+    Simplify<CaseStudyCardsSliceDefaultPrimaryCardsItem>
+  >;
+}
+
+/**
+ * Default variation for CaseStudyCards Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Cards grid for case studies
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CaseStudyCardsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<CaseStudyCardsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *CaseStudyCards*
+ */
+type CaseStudyCardsSliceVariation = CaseStudyCardsSliceDefault;
+
+/**
+ * CaseStudyCards Shared Slice
+ *
+ * - **API ID**: `case_study_cards`
+ * - **Description**: Use cases cards section with dark theme
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CaseStudyCardsSlice = prismic.SharedSlice<
+  "case_study_cards",
+  CaseStudyCardsSliceVariation
+>;
+
+/**
+ * Item in *CaseStudyDetails → Default → Primary → Process Steps*
+ */
+export interface CaseStudyDetailsSliceDefaultPrimaryStepsItem {
+  /**
+   * Step Number field in *CaseStudyDetails → Default → Primary → Process Steps*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: 01
+   * - **API ID Path**: case_study_details.default.primary.steps[].step_number
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_number: prismic.KeyTextField;
+
+  /**
+   * Step Title field in *CaseStudyDetails → Default → Primary → Process Steps*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Upload documents
+   * - **API ID Path**: case_study_details.default.primary.steps[].step_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_title: prismic.KeyTextField;
+
+  /**
+   * Step Description field in *CaseStudyDetails → Default → Primary → Process Steps*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Description
+   * - **API ID Path**: case_study_details.default.primary.steps[].step_description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_description: prismic.KeyTextField;
+
+  /**
+   * Tags (comma separated) field in *CaseStudyDetails → Default → Primary → Process Steps*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Tag1, Tag2, Tag3
+   * - **API ID Path**: case_study_details.default.primary.steps[].step_tags
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_tags: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *CaseStudyDetails → Default → Primary*
+ */
+export interface CaseStudyDetailsSliceDefaultPrimary {
+  /**
+   * Case Study Title field in *CaseStudyDetails → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Accessibility (PMR)
+   * - **API ID Path**: case_study_details.default.primary.case_study_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  case_study_title: prismic.KeyTextField;
+
+  /**
+   * Subtitle field in *CaseStudyDetails → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Description text
+   * - **API ID Path**: case_study_details.default.primary.case_study_subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  case_study_subtitle: prismic.KeyTextField;
+
+  /**
+   * Hero Image field in *CaseStudyDetails → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_details.default.primary.hero_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  hero_image: prismic.ImageField<never>;
+
+  /**
+   * Process Steps field in *CaseStudyDetails → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_details.default.primary.steps[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  steps: prismic.GroupField<
+    Simplify<CaseStudyDetailsSliceDefaultPrimaryStepsItem>
+  >;
+}
+
+/**
+ * Default variation for CaseStudyDetails Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Case study details with process steps
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CaseStudyDetailsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<CaseStudyDetailsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *CaseStudyDetails*
+ */
+type CaseStudyDetailsSliceVariation = CaseStudyDetailsSliceDefault;
+
+/**
+ * CaseStudyDetails Shared Slice
+ *
+ * - **API ID**: `case_study_details`
+ * - **Description**: Detailed case study section with steps and tags
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CaseStudyDetailsSlice = prismic.SharedSlice<
+  "case_study_details",
+  CaseStudyDetailsSliceVariation
+>;
+
+/**
+ * Primary content in *CaseStudyHero → Default → Primary*
+ */
+export interface CaseStudyHeroSliceDefaultPrimary {
+  /**
+   * Logo Text field in *CaseStudyHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Freeda.
+   * - **API ID Path**: case_study_hero.default.primary.logo_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  logo_text: prismic.KeyTextField;
+
+  /**
+   * Heading field in *CaseStudyHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Real use. Real impact.
+   * - **API ID Path**: case_study_hero.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Description field in *CaseStudyHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Description text
+   * - **API ID Path**: case_study_hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Buttons field in *CaseStudyHero → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: case_study_hero.default.primary.buttons
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  buttons: prismic.Repeatable<
+    prismic.LinkField<
+      string,
+      string,
+      unknown,
+      prismic.FieldState,
+      "Primary" | "Secondary"
+    >
+  >;
+}
+
+/**
+ * Default variation for CaseStudyHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Dark hero with heading, description and CTAs
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CaseStudyHeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<CaseStudyHeroSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *CaseStudyHero*
+ */
+type CaseStudyHeroSliceVariation = CaseStudyHeroSliceDefault;
+
+/**
+ * CaseStudyHero Shared Slice
+ *
+ * - **API ID**: `case_study_hero`
+ * - **Description**: Dark themed hero section for case study page
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CaseStudyHeroSlice = prismic.SharedSlice<
+  "case_study_hero",
+  CaseStudyHeroSliceVariation
+>;
 
 /**
  * Primary content in *ConstructionRisks → Default → Primary*
@@ -732,50 +1086,79 @@ export type FeaturesSlice = prismic.SharedSlice<
 >;
 
 /**
- * Primary content in *Footer → Default → Primary*
+ * Item in *Footer → Default → Primary → Partner Logos*
  */
-export interface FooterSliceDefaultPrimary {
+export interface FooterSliceDefaultPrimaryPartnerLogosItem {
   /**
-   * Logo field in *Footer → Default → Primary*
+   * Logo field in *Footer → Default → Primary → Partner Logos*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: footer.default.primary.logo
+   * - **API ID Path**: footer.default.primary.partner_logos[].logo
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
   logo: prismic.ImageField<never>;
-
-  /**
-   * Copyright field in *Footer → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: © 2024 Company. All rights reserved.
-   * - **API ID Path**: footer.default.primary.copyright
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  copyright: prismic.KeyTextField;
 }
 
 /**
- * Primary content in *Footer → Items*
+ * Item in *Footer → Default → Primary → Social Links*
  */
-export interface FooterSliceDefaultItem {
+export interface FooterSliceDefaultPrimarySocialLinksItem {
   /**
-   * Link Text field in *Footer → Items*
+   * Platform field in *Footer → Default → Primary → Social Links*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.social_links[].platform
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  platform: prismic.SelectField<
+    "Instagram" | "LinkedIn" | "X" | "Facebook" | "YouTube"
+  >;
+
+  /**
+   * URL field in *Footer → Default → Primary → Social Links*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.social_links[].url
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Footer → Default → Primary → Navigation Links*
+ */
+export interface FooterSliceDefaultPrimaryNavLinksItem {
+  /**
+   * Column field in *Footer → Default → Primary → Navigation Links*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.nav_links[].column
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  column: prismic.SelectField<
+    "Solutions" | "For Who" | "Resources" | "Company"
+  >;
+
+  /**
+   * Link Text field in *Footer → Default → Primary → Navigation Links*
    *
    * - **Field Type**: Text
    * - **Placeholder**: Link label
-   * - **API ID Path**: footer.items[].link_text
+   * - **API ID Path**: footer.default.primary.nav_links[].link_text
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   link_text: prismic.KeyTextField;
 
   /**
-   * Link URL field in *Footer → Items*
+   * Link URL field in *Footer → Default → Primary → Navigation Links*
    *
    * - **Field Type**: Link
    * - **Placeholder**: *None*
-   * - **API ID Path**: footer.items[].link_url
+   * - **API ID Path**: footer.default.primary.nav_links[].link_url
    * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link_url: prismic.LinkField<
@@ -788,16 +1171,77 @@ export interface FooterSliceDefaultItem {
 }
 
 /**
+ * Primary content in *Footer → Default → Primary*
+ */
+export interface FooterSliceDefaultPrimary {
+  /**
+   * Partners Title field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Technical Partners & Investors
+   * - **API ID Path**: footer.default.primary.partners_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  partners_title: prismic.KeyTextField;
+
+  /**
+   * Partner Logos field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.partner_logos[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  partner_logos: prismic.GroupField<
+    Simplify<FooterSliceDefaultPrimaryPartnerLogosItem>
+  >;
+
+  /**
+   * Company Tagline field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Descriptive line about what your company does.
+   * - **API ID Path**: footer.default.primary.company_tagline
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  company_tagline: prismic.KeyTextField;
+
+  /**
+   * Social Links field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.social_links[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  social_links: prismic.GroupField<
+    Simplify<FooterSliceDefaultPrimarySocialLinksItem>
+  >;
+
+  /**
+   * Navigation Links field in *Footer → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: footer.default.primary.nav_links[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  nav_links: prismic.GroupField<
+    Simplify<FooterSliceDefaultPrimaryNavLinksItem>
+  >;
+}
+
+/**
  * Default variation for Footer Slice
  *
  * - **API ID**: `default`
- * - **Description**: Footer with links
+ * - **Description**: Footer with partner logos, company info, social links and navigation
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type FooterSliceDefault = prismic.SharedSliceVariation<
   "default",
   Simplify<FooterSliceDefaultPrimary>,
-  Simplify<FooterSliceDefaultItem>
+  never
 >;
 
 /**
@@ -809,25 +1253,182 @@ type FooterSliceVariation = FooterSliceDefault;
  * Footer Shared Slice
  *
  * - **API ID**: `footer`
- * - **Description**: Footer section
+ * - **Description**: Footer with partner logos, navigation columns, and social links
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type FooterSlice = prismic.SharedSlice<"footer", FooterSliceVariation>;
 
 /**
- * Primary content in *Hero → Default → Primary*
+ * Primary content in *GlobalPresence → Default → Primary*
  */
-export interface HeroSliceDefaultPrimary {
+export interface GlobalPresenceSliceDefaultPrimary {
   /**
-   * Logo Icon field in *Hero → Default → Primary*
+   * Title field in *GlobalPresence → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Global presence, local context
+   * - **API ID Path**: global_presence.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *GlobalPresence → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Trusted by clients across Europe, North America, and the Middle East
+   * - **API ID Path**: global_presence.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Button Text field in *GlobalPresence → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: View global presence
+   * - **API ID Path**: global_presence.default.primary.button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_text: prismic.KeyTextField;
+
+  /**
+   * Button Link field in *GlobalPresence → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: global_presence.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+}
+
+/**
+ * Primary content in *GlobalPresence → Items*
+ */
+export interface GlobalPresenceSliceDefaultItem {
+  /**
+   * Location Name field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nice / France
+   * - **API ID Path**: global_presence.items[].location_name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  location_name: prismic.KeyTextField;
+
+  /**
+   * Project Title field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Sécuriser une opération de 150 logements
+   * - **API ID Path**: global_presence.items[].project_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  project_title: prismic.KeyTextField;
+
+  /**
+   * Project Description field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Project details...
+   * - **API ID Path**: global_presence.items[].project_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  project_description: prismic.RichTextField;
+
+  /**
+   * Project Image field in *GlobalPresence → Items*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: hero.default.primary.logo_icon
+   * - **API ID Path**: global_presence.items[].project_image
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
-  logo_icon: prismic.ImageField<never>;
+  project_image: prismic.ImageField<never>;
 
+  /**
+   * Client Logo field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: global_presence.items[].client_logo
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  client_logo: prismic.ImageField<never>;
+
+  /**
+   * Position X (%) field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 50
+   * - **API ID Path**: global_presence.items[].position_x
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  position_x: prismic.NumberField;
+
+  /**
+   * Position Y (%) field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 50
+   * - **API ID Path**: global_presence.items[].position_y
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  position_y: prismic.NumberField;
+
+  /**
+   * Has Pulse Effect field in *GlobalPresence → Items*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: global_presence.items[].has_pulse
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  has_pulse: prismic.BooleanField;
+}
+
+/**
+ * Default variation for GlobalPresence Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Global presence map section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GlobalPresenceSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<GlobalPresenceSliceDefaultPrimary>,
+  Simplify<GlobalPresenceSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *GlobalPresence*
+ */
+type GlobalPresenceSliceVariation = GlobalPresenceSliceDefault;
+
+/**
+ * GlobalPresence Shared Slice
+ *
+ * - **API ID**: `global_presence`
+ * - **Description**: World map with interactive location markers
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GlobalPresenceSlice = prismic.SharedSlice<
+  "global_presence",
+  GlobalPresenceSliceVariation
+>;
+
+/**
+ * Primary content in *Hero → Default → Primary*
+ */
+export interface HeroSliceDefaultPrimary {
   /**
    * Logo Text field in *Hero → Default → Primary*
    *
@@ -842,7 +1443,7 @@ export interface HeroSliceDefaultPrimary {
    * Heading field in *Hero → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: Main headline text
+   * - **Placeholder**: You build. We double-check.
    * - **API ID Path**: hero.default.primary.heading
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
@@ -862,7 +1463,7 @@ export interface HeroSliceDefaultPrimary {
    * Primary Button Text field in *Hero → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: Get Started
+   * - **Placeholder**: Discuss a project
    * - **API ID Path**: hero.default.primary.primary_button_text
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
@@ -888,7 +1489,7 @@ export interface HeroSliceDefaultPrimary {
    * Secondary Button Text field in *Hero → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: Learn More
+   * - **Placeholder**: Explore use cases
    * - **API ID Path**: hero.default.primary.secondary_button_text
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
@@ -911,6 +1512,32 @@ export interface HeroSliceDefaultPrimary {
   >;
 
   /**
+   * Header Button Text field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Discuss a project
+   * - **API ID Path**: hero.default.primary.header_button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  header_button_text: prismic.KeyTextField;
+
+  /**
+   * Header Button Link field in *Hero → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: Link for header button
+   * - **API ID Path**: hero.default.primary.header_button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  header_button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
    * Hero Image field in *Hero → Default → Primary*
    *
    * - **Field Type**: Image
@@ -919,36 +1546,6 @@ export interface HeroSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
   hero_image: prismic.ImageField<never>;
-
-  /**
-   * Decorative Image 1 (Top Left) field in *Hero → Default → Primary*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: hero.default.primary.decorative_image_1
-   * - **Documentation**: https://prismic.io/docs/fields/image
-   */
-  decorative_image_1: prismic.ImageField<never>;
-
-  /**
-   * Decorative Image 2 (Top Right) field in *Hero → Default → Primary*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: hero.default.primary.decorative_image_2
-   * - **Documentation**: https://prismic.io/docs/fields/image
-   */
-  decorative_image_2: prismic.ImageField<never>;
-
-  /**
-   * Decorative Image 3 (Left) field in *Hero → Default → Primary*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: hero.default.primary.decorative_image_3
-   * - **Documentation**: https://prismic.io/docs/fields/image
-   */
-  decorative_image_3: prismic.ImageField<never>;
 }
 
 /**
@@ -1173,6 +1770,108 @@ type JoinUsSliceVariation = JoinUsSliceDefault;
 export type JoinUsSlice = prismic.SharedSlice<"join_us", JoinUsSliceVariation>;
 
 /**
+ * Item in *KeyMetrics → Default → Primary → Metrics*
+ */
+export interface KeyMetricsSliceDefaultPrimaryMetricsItem {
+  /**
+   * Metric Value field in *KeyMetrics → Default → Primary → Metrics*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: x200
+   * - **API ID Path**: key_metrics.default.primary.metrics[].metric_value
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  metric_value: prismic.KeyTextField;
+
+  /**
+   * Metric Title field in *KeyMetrics → Default → Primary → Metrics*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Define use case
+   * - **API ID Path**: key_metrics.default.primary.metrics[].metric_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  metric_title: prismic.KeyTextField;
+
+  /**
+   * Metric Description field in *KeyMetrics → Default → Primary → Metrics*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Description of the metric
+   * - **API ID Path**: key_metrics.default.primary.metrics[].metric_description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  metric_description: prismic.KeyTextField;
+
+  /**
+   * Metric Image field in *KeyMetrics → Default → Primary → Metrics*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: key_metrics.default.primary.metrics[].metric_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  metric_image: prismic.ImageField<never>;
+}
+
+/**
+ * Primary content in *KeyMetrics → Default → Primary*
+ */
+export interface KeyMetricsSliceDefaultPrimary {
+  /**
+   * Title field in *KeyMetrics → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Key metrics
+   * - **API ID Path**: key_metrics.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Metrics field in *KeyMetrics → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: key_metrics.default.primary.metrics[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  metrics: prismic.GroupField<
+    Simplify<KeyMetricsSliceDefaultPrimaryMetricsItem>
+  >;
+}
+
+/**
+ * Default variation for KeyMetrics Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Key metrics with cards showing stats
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type KeyMetricsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<KeyMetricsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *KeyMetrics*
+ */
+type KeyMetricsSliceVariation = KeyMetricsSliceDefault;
+
+/**
+ * KeyMetrics Shared Slice
+ *
+ * - **API ID**: `key_metrics`
+ * - **Description**: Key metrics section with title and 3 metric cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type KeyMetricsSlice = prismic.SharedSlice<
+  "key_metrics",
+  KeyMetricsSliceVariation
+>;
+
+/**
  * Primary content in *LogoCloud → Default → Primary*
  */
 export interface LogoCloudSliceDefaultPrimary {
@@ -1342,6 +2041,1025 @@ export type TestimonialsSlice = prismic.SharedSlice<
   TestimonialsSliceVariation
 >;
 
+/**
+ * Item in *UseCaseCards → Default → Primary → Steps (for all cards)*
+ */
+export interface UseCaseCardsSliceDefaultPrimaryStepsItem {
+  /**
+   * Card ID (must match card's ID) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g., accessibility
+   * - **API ID Path**: use_case_cards.default.primary.steps[].card_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_id: prismic.KeyTextField;
+
+  /**
+   * Step Title field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Step 1 — Configuration
+   * - **API ID Path**: use_case_cards.default.primary.steps[].step_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step_title: prismic.KeyTextField;
+
+  /**
+   * Step Description field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_cards.default.primary.steps[].step_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step_description: prismic.RichTextField;
+
+  /**
+   * Step Image field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_cards.default.primary.steps[].step_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  step_image: prismic.ImageField<never>;
+
+  /**
+   * Tag Section 1 Title (optional) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g., Dimensions
+   * - **API ID Path**: use_case_cards.default.primary.steps[].tags_section1_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tags_section1_title: prismic.KeyTextField;
+
+  /**
+   * Tag Section 1 Tags (comma-separated) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Tag1, Tag2, Tag3
+   * - **API ID Path**: use_case_cards.default.primary.steps[].tags_section1
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tags_section1: prismic.KeyTextField;
+
+  /**
+   * Tag Section 2 Title (optional) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g., Requirements
+   * - **API ID Path**: use_case_cards.default.primary.steps[].tags_section2_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tags_section2_title: prismic.KeyTextField;
+
+  /**
+   * Tag Section 2 Tags (comma-separated) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Tag1, Tag2, Tag3
+   * - **API ID Path**: use_case_cards.default.primary.steps[].tags_section2
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tags_section2: prismic.KeyTextField;
+
+  /**
+   * Tag Section 3 Title (optional) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g., Notes
+   * - **API ID Path**: use_case_cards.default.primary.steps[].tags_section3_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tags_section3_title: prismic.KeyTextField;
+
+  /**
+   * Tag Section 3 Tags (comma-separated) field in *UseCaseCards → Default → Primary → Steps (for all cards)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Tag1, Tag2, Tag3
+   * - **API ID Path**: use_case_cards.default.primary.steps[].tags_section3
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tags_section3: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *UseCaseCards → Default → Primary*
+ */
+export interface UseCaseCardsSliceDefaultPrimary {
+  /**
+   * Section Title field in *UseCaseCards → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Use cases
+   * - **API ID Path**: use_case_cards.default.primary.section_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  section_title: prismic.KeyTextField;
+
+  /**
+   * Steps (for all cards) field in *UseCaseCards → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_cards.default.primary.steps[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  steps: prismic.GroupField<Simplify<UseCaseCardsSliceDefaultPrimaryStepsItem>>;
+}
+
+/**
+ * Primary content in *UseCaseCards → Items*
+ */
+export interface UseCaseCardsSliceDefaultItem {
+  /**
+   * Card ID (unique identifier) field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g., accessibility
+   * - **API ID Path**: use_case_cards.items[].card_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_id: prismic.KeyTextField;
+
+  /**
+   * Card Image field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_cards.items[].card_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  card_image: prismic.ImageField<never>;
+
+  /**
+   * Card Title field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Accessibility (PMR)
+   * - **API ID Path**: use_case_cards.items[].card_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_title: prismic.KeyTextField;
+
+  /**
+   * Application Text field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Detect accessibility non-compliances early, before permits or construction.
+   * - **API ID Path**: use_case_cards.items[].application_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  application_text: prismic.KeyTextField;
+
+  /**
+   * Documents Analysed Text field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Plans (PDF), technical notices, regulations.
+   * - **API ID Path**: use_case_cards.items[].documents_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  documents_text: prismic.KeyTextField;
+
+  /**
+   * Is Selected (First Card) field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: use_case_cards.items[].is_selected
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  is_selected: prismic.BooleanField;
+
+  /**
+   * Coming Soon Badge field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: use_case_cards.items[].coming_soon
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  coming_soon: prismic.BooleanField;
+
+  /**
+   * Detail Section Title field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Accessibility (PMR) Compliance Check
+   * - **API ID Path**: use_case_cards.items[].detail_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  detail_title: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for UseCaseCards Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Three use case cards in horizontal layout
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseCardsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<UseCaseCardsSliceDefaultPrimary>,
+  Simplify<UseCaseCardsSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *UseCaseCards*
+ */
+type UseCaseCardsSliceVariation = UseCaseCardsSliceDefault;
+
+/**
+ * UseCaseCards Shared Slice
+ *
+ * - **API ID**: `use_case_cards`
+ * - **Description**: Three-card use case showcase with interactive selection
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseCardsSlice = prismic.SharedSlice<
+  "use_case_cards",
+  UseCaseCardsSliceVariation
+>;
+
+/**
+ * Item in *UseCaseCarousel → Default → Primary → Use Cases*
+ */
+export interface UseCaseCarouselSliceDefaultPrimaryUseCasesItem {
+  /**
+   * Card Title field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Accessibility (PMR)
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].card_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_title: prismic.KeyTextField;
+
+  /**
+   * Card Image field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].card_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  card_image: prismic.ImageField<never>;
+
+  /**
+   * Application Label field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Application
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].application_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  application_label: prismic.KeyTextField;
+
+  /**
+   * Application Description field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Detect accessibility non-compliances early...
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].application_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  application_text: prismic.KeyTextField;
+
+  /**
+   * Documents Label field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Documents analysed
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].documents_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  documents_label: prismic.KeyTextField;
+
+  /**
+   * Documents Description field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Plans (PDF), technical notices...
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].documents_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  documents_text: prismic.KeyTextField;
+
+  /**
+   * Coming Soon Badge field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].coming_soon
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  coming_soon: prismic.BooleanField;
+
+  /**
+   * Detail Title field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Accessibility (PMR) Compliance Check
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].detail_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  detail_title: prismic.KeyTextField;
+
+  /**
+   * Detail Description field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].detail_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  detail_description: prismic.RichTextField;
+
+  /**
+   * Step 1 Title field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Step 1 — Configuration
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step1_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step1_title: prismic.KeyTextField;
+
+  /**
+   * Step 1 Description field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step1_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step1_description: prismic.RichTextField;
+
+  /**
+   * Step 1 Image field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step1_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  step1_image: prismic.ImageField<never>;
+
+  /**
+   * Step 1 Tags field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step1_tags
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step1_tags: prismic.RichTextField;
+
+  /**
+   * Step 2 Title field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Step 2 — Upload your plans
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step2_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step2_title: prismic.KeyTextField;
+
+  /**
+   * Step 2 Description field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step2_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step2_description: prismic.RichTextField;
+
+  /**
+   * Step 2 Image field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step2_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  step2_image: prismic.ImageField<never>;
+
+  /**
+   * Step 2 Tags field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step2_tags
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step2_tags: prismic.RichTextField;
+
+  /**
+   * Step 3 Title field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Step 3 — Receive your reports
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step3_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step3_title: prismic.KeyTextField;
+
+  /**
+   * Step 3 Description field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step3_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step3_description: prismic.RichTextField;
+
+  /**
+   * Step 3 Image field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step3_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  step3_image: prismic.ImageField<never>;
+
+  /**
+   * Step 3 Tags field in *UseCaseCarousel → Default → Primary → Use Cases*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[].step3_tags
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  step3_tags: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *UseCaseCarousel → Default → Primary*
+ */
+export interface UseCaseCarouselSliceDefaultPrimary {
+  /**
+   * Section Title field in *UseCaseCarousel → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Use cases
+   * - **API ID Path**: use_case_carousel.default.primary.section_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  section_title: prismic.KeyTextField;
+
+  /**
+   * Use Cases field in *UseCaseCarousel → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_carousel.default.primary.use_cases[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  use_cases: prismic.GroupField<
+    Simplify<UseCaseCarouselSliceDefaultPrimaryUseCasesItem>
+  >;
+}
+
+/**
+ * Default variation for UseCaseCarousel Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation with carousel cards and step details
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseCarouselSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<UseCaseCarouselSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *UseCaseCarousel*
+ */
+type UseCaseCarouselSliceVariation = UseCaseCarouselSliceDefault;
+
+/**
+ * UseCaseCarousel Shared Slice
+ *
+ * - **API ID**: `use_case_carousel`
+ * - **Description**: Interactive carousel showcasing use cases with detailed process steps
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseCarouselSlice = prismic.SharedSlice<
+  "use_case_carousel",
+  UseCaseCarouselSliceVariation
+>;
+
+/**
+ * Primary content in *UseCaseCaseStudy → Default → Primary*
+ */
+export interface UseCaseCaseStudySliceDefaultPrimary {
+  /**
+   * Title field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Last Case Study
+   * - **API ID Path**: use_case_case_study.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Subtitle field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_case_study.default.primary.subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  subtitle: prismic.RichTextField;
+
+  /**
+   * Main Image field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_case_study.default.primary.main_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  main_image: prismic.ImageField<never>;
+
+  /**
+   * Secondary Image field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_case_study.default.primary.secondary_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  secondary_image: prismic.ImageField<never>;
+
+  /**
+   * Tertiary Image field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_case_study.default.primary.tertiary_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  tertiary_image: prismic.ImageField<never>;
+
+  /**
+   * Location Label 1 field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Cohabs, Global
+   * - **API ID Path**: use_case_case_study.default.primary.location_label_1
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  location_label_1: prismic.KeyTextField;
+
+  /**
+   * Location Label 2 field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Coming soon
+   * - **API ID Path**: use_case_case_study.default.primary.location_label_2
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  location_label_2: prismic.KeyTextField;
+
+  /**
+   * Case Study Title field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Project title
+   * - **API ID Path**: use_case_case_study.default.primary.case_study_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  case_study_title: prismic.KeyTextField;
+
+  /**
+   * Case Study Description field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_case_study.default.primary.case_study_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  case_study_description: prismic.RichTextField;
+
+  /**
+   * Button Text field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: View case study
+   * - **API ID Path**: use_case_case_study.default.primary.button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_text: prismic.KeyTextField;
+
+  /**
+   * Button Link field in *UseCaseCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_case_study.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+}
+
+/**
+ * Default variation for UseCaseCaseStudy Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Case study with images grid and location labels
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseCaseStudySliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<UseCaseCaseStudySliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *UseCaseCaseStudy*
+ */
+type UseCaseCaseStudySliceVariation = UseCaseCaseStudySliceDefault;
+
+/**
+ * UseCaseCaseStudy Shared Slice
+ *
+ * - **API ID**: `use_case_case_study`
+ * - **Description**: Case study section showing project examples with images and location labels
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseCaseStudySlice = prismic.SharedSlice<
+  "use_case_case_study",
+  UseCaseCaseStudySliceVariation
+>;
+
+/**
+ * Primary content in *UseCaseHero → Default → Primary*
+ */
+export interface UseCaseHeroSliceDefaultPrimary {
+  /**
+   * Title field in *UseCaseHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Use cases & Applications
+   * - **API ID Path**: use_case_hero.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *UseCaseHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Freeda is not used in theory. It is applied on real projects, under real regulatory and operational constraints.
+   * - **API ID Path**: use_case_hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Hero Image (Main Screenshot) field in *UseCaseHero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_hero.default.primary.hero_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  hero_image: prismic.ImageField<never>;
+
+  /**
+   * Secondary Image (Floating Photo) field in *UseCaseHero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_hero.default.primary.secondary_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  secondary_image: prismic.ImageField<never>;
+
+  /**
+   * Contact Button Text field in *UseCaseHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Contact Us
+   * - **API ID Path**: use_case_hero.default.primary.secondary_button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  secondary_button_text: prismic.KeyTextField;
+
+  /**
+   * Contact Button Link field in *UseCaseHero → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: use_case_hero.default.primary.secondary_button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  secondary_button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+}
+
+/**
+ * Default variation for UseCaseHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Use case hero with navigation, two images, title and description
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseHeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<UseCaseHeroSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *UseCaseHero*
+ */
+type UseCaseHeroSliceVariation = UseCaseHeroSliceDefault;
+
+/**
+ * UseCaseHero Shared Slice
+ *
+ * - **API ID**: `use_case_hero`
+ * - **Description**: Hero section for use case pages with title, description, and two overlapping images
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseHeroSlice = prismic.SharedSlice<
+  "use_case_hero",
+  UseCaseHeroSliceVariation
+>;
+
+/**
+ * Primary content in *UseCaseProcess → Default → Primary*
+ */
+export interface UseCaseProcessSliceDefaultPrimary {
+  /**
+   * Title field in *UseCaseProcess → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Verify accessibility compliance early — directly from your plans
+   * - **API ID Path**: use_case_process.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Subtitle field in *UseCaseProcess → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Description text
+   * - **API ID Path**: use_case_process.default.primary.subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  subtitle: prismic.RichTextField;
+}
+
+/**
+ * Default variation for UseCaseProcess Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default process section with 3 steps
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseProcessSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<UseCaseProcessSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *UseCaseProcess*
+ */
+type UseCaseProcessSliceVariation = UseCaseProcessSliceDefault;
+
+/**
+ * UseCaseProcess Shared Slice
+ *
+ * - **API ID**: `use_case_process`
+ * - **Description**: Process section with tabs showing step-by-step workflow for use cases
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UseCaseProcessSlice = prismic.SharedSlice<
+  "use_case_process",
+  UseCaseProcessSliceVariation
+>;
+
+/**
+ * Item in *ValueProposition → Default → Primary → Cards*
+ */
+export interface ValuePropositionSliceDefaultPrimaryCardsItem {
+  /**
+   * Card Title field in *ValueProposition → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: From plans & documents to decisions
+   * - **API ID Path**: value_proposition.default.primary.cards[].card_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_title: prismic.KeyTextField;
+
+  /**
+   * Card Description field in *ValueProposition → Default → Primary → Cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Description of this value proposition
+   * - **API ID Path**: value_proposition.default.primary.cards[].card_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  card_description: prismic.RichTextField;
+
+  /**
+   * Card Image field in *ValueProposition → Default → Primary → Cards*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: value_proposition.default.primary.cards[].card_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  card_image: prismic.ImageField<never>;
+}
+
+/**
+ * Primary content in *ValueProposition → Default → Primary*
+ */
+export interface ValuePropositionSliceDefaultPrimary {
+  /**
+   * Section Heading field in *ValueProposition → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: From plans & documents to decisions
+   * - **API ID Path**: value_proposition.default.primary.section_heading
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  section_heading: prismic.KeyTextField;
+
+  /**
+   * Section Description field in *ValueProposition → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: Section description text
+   * - **API ID Path**: value_proposition.default.primary.section_description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  section_description: prismic.RichTextField;
+
+  /**
+   * Cards field in *ValueProposition → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: value_proposition.default.primary.cards[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  cards: prismic.GroupField<
+    Simplify<ValuePropositionSliceDefaultPrimaryCardsItem>
+  >;
+}
+
+/**
+ * Default variation for ValueProposition Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation with interactive cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ValuePropositionSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ValuePropositionSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ValueProposition*
+ */
+type ValuePropositionSliceVariation = ValuePropositionSliceDefault;
+
+/**
+ * ValueProposition Shared Slice
+ *
+ * - **API ID**: `value_proposition`
+ * - **Description**: Interactive tabbed cards section showing value propositions with images
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ValuePropositionSlice = prismic.SharedSlice<
+  "value_proposition",
+  ValuePropositionSliceVariation
+>;
+
+/**
+ * Primary content in *WorkingWithFreeda → Default → Primary*
+ */
+export interface WorkingWithFreedaSliceDefaultPrimary {
+  /**
+   * Background Image field in *WorkingWithFreeda → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: working_with_freeda.default.primary.background_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  background_image: prismic.ImageField<never>;
+
+  /**
+   * Title field in *WorkingWithFreeda → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Working with Freeda
+   * - **API ID Path**: working_with_freeda.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *WorkingWithFreeda → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Description text
+   * - **API ID Path**: working_with_freeda.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Button Text field in *WorkingWithFreeda → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Read More
+   * - **API ID Path**: working_with_freeda.default.primary.button_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_text: prismic.KeyTextField;
+
+  /**
+   * Button Link field in *WorkingWithFreeda → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: working_with_freeda.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+}
+
+/**
+ * Default variation for WorkingWithFreeda Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Working with Freeda hero section
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type WorkingWithFreedaSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<WorkingWithFreedaSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *WorkingWithFreeda*
+ */
+type WorkingWithFreedaSliceVariation = WorkingWithFreedaSliceDefault;
+
+/**
+ * WorkingWithFreeda Shared Slice
+ *
+ * - **API ID**: `working_with_freeda`
+ * - **Description**: Hero section with background image and dark content card
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type WorkingWithFreedaSlice = prismic.SharedSlice<
+  "working_with_freeda",
+  WorkingWithFreedaSliceVariation
+>;
+
 declare module "@prismicio/client" {
   interface CreateClient {
     (
@@ -1363,6 +3081,9 @@ declare module "@prismicio/client" {
 
   namespace Content {
     export type {
+      CaseStudyPageDocument,
+      CaseStudyPageDocumentData,
+      CaseStudyPageDocumentDataSlicesSlice,
       HomepageDocument,
       HomepageDocumentData,
       HomepageDocumentDataSlicesSlice,
@@ -1379,6 +3100,20 @@ declare module "@prismicio/client" {
       WorkingPageDocumentData,
       WorkingPageDocumentDataSlicesSlice,
       AllDocumentTypes,
+      CaseStudyCardsSlice,
+      CaseStudyCardsSliceDefaultPrimaryCardsItem,
+      CaseStudyCardsSliceDefaultPrimary,
+      CaseStudyCardsSliceVariation,
+      CaseStudyCardsSliceDefault,
+      CaseStudyDetailsSlice,
+      CaseStudyDetailsSliceDefaultPrimaryStepsItem,
+      CaseStudyDetailsSliceDefaultPrimary,
+      CaseStudyDetailsSliceVariation,
+      CaseStudyDetailsSliceDefault,
+      CaseStudyHeroSlice,
+      CaseStudyHeroSliceDefaultPrimary,
+      CaseStudyHeroSliceVariation,
+      CaseStudyHeroSliceDefault,
       ConstructionRisksSlice,
       ConstructionRisksSliceDefaultPrimary,
       ConstructionRisksSliceVariation,
@@ -1399,10 +3134,17 @@ declare module "@prismicio/client" {
       FeaturesSliceVariation,
       FeaturesSliceDefault,
       FooterSlice,
+      FooterSliceDefaultPrimaryPartnerLogosItem,
+      FooterSliceDefaultPrimarySocialLinksItem,
+      FooterSliceDefaultPrimaryNavLinksItem,
       FooterSliceDefaultPrimary,
-      FooterSliceDefaultItem,
       FooterSliceVariation,
       FooterSliceDefault,
+      GlobalPresenceSlice,
+      GlobalPresenceSliceDefaultPrimary,
+      GlobalPresenceSliceDefaultItem,
+      GlobalPresenceSliceVariation,
+      GlobalPresenceSliceDefault,
       HeroSlice,
       HeroSliceDefaultPrimary,
       HeroSliceVariation,
@@ -1416,6 +3158,11 @@ declare module "@prismicio/client" {
       JoinUsSliceDefaultPrimary,
       JoinUsSliceVariation,
       JoinUsSliceDefault,
+      KeyMetricsSlice,
+      KeyMetricsSliceDefaultPrimaryMetricsItem,
+      KeyMetricsSliceDefaultPrimary,
+      KeyMetricsSliceVariation,
+      KeyMetricsSliceDefault,
       LogoCloudSlice,
       LogoCloudSliceDefaultPrimary,
       LogoCloudSliceDefaultItem,
@@ -1426,6 +3173,38 @@ declare module "@prismicio/client" {
       TestimonialsSliceDefaultItem,
       TestimonialsSliceVariation,
       TestimonialsSliceDefault,
+      UseCaseCardsSlice,
+      UseCaseCardsSliceDefaultPrimaryStepsItem,
+      UseCaseCardsSliceDefaultPrimary,
+      UseCaseCardsSliceDefaultItem,
+      UseCaseCardsSliceVariation,
+      UseCaseCardsSliceDefault,
+      UseCaseCarouselSlice,
+      UseCaseCarouselSliceDefaultPrimaryUseCasesItem,
+      UseCaseCarouselSliceDefaultPrimary,
+      UseCaseCarouselSliceVariation,
+      UseCaseCarouselSliceDefault,
+      UseCaseCaseStudySlice,
+      UseCaseCaseStudySliceDefaultPrimary,
+      UseCaseCaseStudySliceVariation,
+      UseCaseCaseStudySliceDefault,
+      UseCaseHeroSlice,
+      UseCaseHeroSliceDefaultPrimary,
+      UseCaseHeroSliceVariation,
+      UseCaseHeroSliceDefault,
+      UseCaseProcessSlice,
+      UseCaseProcessSliceDefaultPrimary,
+      UseCaseProcessSliceVariation,
+      UseCaseProcessSliceDefault,
+      ValuePropositionSlice,
+      ValuePropositionSliceDefaultPrimaryCardsItem,
+      ValuePropositionSliceDefaultPrimary,
+      ValuePropositionSliceVariation,
+      ValuePropositionSliceDefault,
+      WorkingWithFreedaSlice,
+      WorkingWithFreedaSliceDefaultPrimary,
+      WorkingWithFreedaSliceVariation,
+      WorkingWithFreedaSliceDefault,
     };
   }
 }

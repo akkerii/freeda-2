@@ -3,14 +3,26 @@
 import dynamic from "next/dynamic";
 
 export const components = {
+  case_study_cards: dynamic(() => import("./CaseStudyCards")),
+  case_study_details: dynamic(() => import("./CaseStudyDetails")),
+  case_study_hero: dynamic(() => import("./CaseStudyHero")),
   construction_risks: dynamic(() => import("./ConstructionRisks")),
   dark_cta: dynamic(() => import("./DarkCta")),
   document_features: dynamic(() => import("./DocumentFeatures")),
   features: dynamic(() => import("./Features")),
   footer: dynamic(() => import("./Footer")),
+  global_presence: dynamic(() => import("./GlobalPresence")),
   hero: dynamic(() => import("./Hero")),
   how_it_works: dynamic(() => import("./HowItWorks")),
   join_us: dynamic(() => import("./JoinUs")),
+  key_metrics: dynamic(() => import("./KeyMetrics")),
   logo_cloud: dynamic(() => import("./LogoCloud")),
   testimonials: dynamic(() => import("./Testimonials")),
+  use_case_carousel: dynamic(() => import("./UseCaseCarousel")),
+  use_case_cards: dynamic(() => import("./UseCaseCards")),
+  use_case_case_study: dynamic(() => import("./UseCaseCaseStudy")),
+  use_case_hero: dynamic(() => import("./UseCaseHero")),
+  use_case_process: dynamic(() => import("./UseCaseProcess")),
+  value_proposition: dynamic(() => import("./ValueProposition")),
+  working_with_freeda: dynamic(() => import("./WorkingWithFreeda")),
 };

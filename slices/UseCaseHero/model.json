@@ -1,0 +1,66 @@
+{
+  "id": "use_case_hero",
+  "type": "SharedSlice",
+  "name": "UseCaseHero",
+  "description": "Hero section for use case pages with title, description, and two overlapping images",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Use case hero with navigation, two images, title and description",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Use cases & Applications"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "Freeda is not used in theory. It is applied on real projects, under real regulatory and operational constraints.",
+            "allowTargetBlank": true,
+            "single": "paragraph,strong,em"
+          }
+        },
+        "hero_image": {
+          "type": "Image",
+          "config": {
+            "label": "Hero Image (Main Screenshot)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "secondary_image": {
+          "type": "Image",
+          "config": {
+            "label": "Secondary Image (Floating Photo)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "secondary_button_text": {
+          "type": "Text",
+          "config": {
+            "label": "Contact Button Text",
+            "placeholder": "Contact Us"
+          }
+        },
+        "secondary_button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Contact Button Link",
+            "allowTargetBlank": true,
+            "select": null
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

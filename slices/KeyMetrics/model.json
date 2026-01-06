@@ -1,0 +1,62 @@
+{
+  "id": "key_metrics",
+  "type": "SharedSlice",
+  "name": "KeyMetrics",
+  "description": "Key metrics section with title and 3 metric cards",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Key metrics with cards showing stats",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Key metrics"
+          }
+        },
+        "metrics": {
+          "type": "Group",
+          "config": {
+            "label": "Metrics",
+            "fields": {
+              "metric_value": {
+                "type": "Text",
+                "config": {
+                  "label": "Metric Value",
+                  "placeholder": "x200"
+                }
+              },
+              "metric_title": {
+                "type": "Text",
+                "config": {
+                  "label": "Metric Title",
+                  "placeholder": "Define use case"
+                }
+              },
+              "metric_description": {
+                "type": "Text",
+                "config": {
+                  "label": "Metric Description",
+                  "placeholder": "Description of the metric"
+                }
+              },
+              "metric_image": {
+                "type": "Image",
+                "config": {
+                  "label": "Metric Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
