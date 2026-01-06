@@ -1,7 +1,9 @@
-import { FC } from "react";
-import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+"use client";
+
+import { FC, useState } from "react";
+import { Content, isFilled } from "@prismicio/client";
+import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
+import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `CaseStudyCards`.
@@ -9,103 +11,514 @@ import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 export type CaseStudyCardsProps =
   SliceComponentProps<Content.CaseStudyCardsSlice>;
 
-// Fallback data
-const fallbackCards = [
-  {
-    image: {
-      url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=524&h=698&fit=crop",
-      alt: "Accessibility PMR",
-      dimensions: { width: 524, height: 698 },
-    },
-    title: "Accessibility (PMR)",
-    description: "Detect accessibility non-compliances early, before permits or construction.",
-    link: { url: "/case-study/accessibility-pmr" },
-  },
-  {
-    image: {
-      url: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=343&h=456&fit=crop",
-      alt: "Project Brief",
-      dimensions: { width: 343, height: 456 },
-    },
-    title: "Project Brief",
-    description: "Ensure consistency and compliance across large, multi-phase developments.",
-    link: { url: "/case-study/project-brief" },
-  },
-  {
-    image: {
-      url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=343&h=456&fit=crop",
-      alt: "CCTP analysis",
-      dimensions: { width: 343, height: 456 },
-    },
-    title: "CCTP analysis",
-    description: "Identify contradictions, missing requirements and unclear scopes.",
-    link: { url: "/case-study/cctp-analysis" },
-  },
-];
+// Icon components
+const EditIcon = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M16.8619 2.86191C17.6434 2.08045 18.9097 2.08045 19.6911 2.86191L21.1381 4.30896C21.9196 5.09042 21.9196 6.35675 21.1381 7.13821L9.41417 18.8621L4.58582 14.0338L16.3098 2.30991C16.3098 2.30991 16.8619 2.86191 16.8619 2.86191Z"
+      fill="#F02C2C"
+    />
+    <path
+      d="M2 22H8.49995L2 15.5V22Z"
+      fill="#F02C2C"
+    />
+  </svg>
+);
+
+const LockIcon = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
+    <path
+      d="M7 10V8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8V10"
+      fill="#F02C2C"
+    />
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M5 10H19C20.1046 10 21 10.8954 21 12V20C21 21.1046 20.1046 22 19 22H5C3.89543 22 3 21.1046 3 20V12C3 10.8954 3.89543 10 5 10ZM12 17C13.1046 17 14 16.1046 14 15C14 13.8954 13.1046 13 12 13C10.8954 13 10 13.8954 10 15C10 16.1046 10.8954 17 12 17Z"
+      fill="#F02C2C"
+    />
+  </svg>
+);
+
+const FileIcon = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M4 4C4 2.89543 4.89543 2 6 2H14L20 8V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V4Z"
+      fill="#F02C2C"
+    />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z"
+      fill="#F02C2C"
+    />
+  </svg>
+);
+
+const getIcon = (iconType: string) => {
+  switch (iconType) {
+    case "lock":
+      return <LockIcon />;
+    case "file":
+      return <FileIcon />;
+    case "check":
+      return <CheckIcon />;
+    case "edit":
+    default:
+      return <EditIcon />;
+  }
+};
 
 /**
  * Component for "CaseStudyCards" Slices.
  */
 const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
-  const cards = slice.primary.cards && slice.primary.cards.length > 0
-    ? slice.primary.cards
-    : fallbackCards;
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+  const cards = slice.primary.cards || [];
+
+  if (cards.length === 0) return null;
+
+  const selectedCard = cards[selectedIndex];
+  const cardsPerView = 2;
+  const maxSlide = Math.max(0, cards.length - cardsPerView);
+
+  const handleCardClick = (index: number) => {
+    setSelectedIndex(index);
+    // If card is not in current view, scroll to it
+    if (index >= currentSlide + cardsPerView) {
+      setCurrentSlide(Math.min(maxSlide, index - cardsPerView + 1));
+    } else if (index < currentSlide) {
+      setCurrentSlide(index);
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setStartX(e.pageX);
+    setScrollLeft(currentSlide);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    e.preventDefault();
+  };
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    const x = e.pageX;
+    const diff = startX - x;
+
+    // If dragged more than 50px, slide to next/prev
+    if (diff > 50 && currentSlide < maxSlide) {
+      setCurrentSlide(currentSlide + 1);
+    } else if (diff < -50 && currentSlide > 0) {
+      setCurrentSlide(currentSlide - 1);
+    }
+
+    setIsDragging(false);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setStartX(e.touches[0].pageX);
+    setScrollLeft(currentSlide);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const x = e.changedTouches[0].pageX;
+    const diff = startX - x;
+
+    // If swiped more than 50px, slide to next/prev
+    if (diff > 50 && currentSlide < maxSlide) {
+      setCurrentSlide(currentSlide + 1);
+    } else if (diff < -50 && currentSlide > 0) {
+      setCurrentSlide(currentSlide - 1);
+    }
+  };
 
   return (
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="w-full bg-[#202020] py-16 md:py-24"
+      className="w-full py-16"
     >
-      <div className="max-w-[1512px] mx-auto px-5 md:px-10 lg:px-14">
+      <div className="flex flex-col gap-16 items-start mx-auto max-w-[1280px] px-8">
         {/* Section Title */}
-        <h2 className="font-mono text-[14px] md:text-[16px] font-bold text-white/50 tracking-[0.1em] uppercase mb-8 md:mb-12">
-          {slice.primary.section_title || "USE CASES"}
-        </h2>
+        {slice.primary.section_title && (
+          <h1 className="font-heading text-[54px] font-semibold leading-[1.1] text-black m-0">
+            {slice.primary.section_title}
+          </h1>
+        )}
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {cards.map((card: any, index: number) => (
-            <a
-              key={index}
-              href={card.link?.url || "#"}
-              className="group relative overflow-hidden rounded-[10px] bg-[#2a2a2a] hover:bg-[#333] transition-colors no-underline"
+        {/* Carousel Container */}
+        <div className="relative w-full">
+          {/* Cards Container */}
+          <div
+            className="overflow-hidden max-w-[1200px]"
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div
+              className="flex gap-5 transition-transform duration-300 ease-out select-none"
+              style={{
+                transform: `translateX(-${currentSlide * (524 + 20)}px)`,
+                cursor: isDragging ? 'grabbing' : 'grab',
+              }}
             >
-              {/* Card Image */}
-              <div className="relative h-[300px] md:h-[350px] lg:h-[400px] overflow-hidden">
-                {card.image?.url ? (
-                  <img
-                    src={card.image.url}
-                    alt={card.image.alt || card.title || ""}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#3a3a3a]" />
+              {cards.map((card: any, index: number) => {
+                const isSelected = index === selectedIndex;
+
+                return (
+                  <button
+                    key={index}
+                    onClick={() => handleCardClick(index)}
+                    className="flex flex-col items-start shrink-0 w-[524px] cursor-pointer hover:opacity-90 transition-opacity"
+                  >
+                <div className="h-[698px] relative shrink-0 w-full overflow-hidden">
+                  {/* Main Card Container */}
+                  <div className="absolute h-[698px] left-0 overflow-hidden rounded-[10px] top-0 w-[524px]">
+                    {/* Card Image */}
+                    {isFilled.image(card.image) && (
+                      <div className="absolute inset-0">
+                        <PrismicNextImage
+                          field={card.image}
+                          fill
+                          className="object-cover"
+                          fallbackAlt=""
+                        />
+                      </div>
+                    )}
+
+                    {/* Label Section (top-right overlay) */}
+                    <div className="absolute bg-[#f2f2f2] h-[118px] left-[293px] overflow-hidden rounded-bl-[10px] rounded-tr-[10px] top-0 w-[231px]">
+                      {/* Red Dot - only show on selected card */}
+                      {isSelected && (
+                        <div className="absolute left-[106px] w-[19px] h-[19px] top-[26px]">
+                          <svg
+                            className="block size-full"
+                            fill="none"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 19 19"
+                          >
+                            <circle cx="9.5" cy="9.5" fill="#F02C2C" r="9.5" />
+                          </svg>
+                        </div>
+                      )}
+
+                      {/* Label Text */}
+                      <div className="absolute flex flex-col font-mono justify-center leading-[1.2] left-[115.5px] text-[24px] text-black text-center top-[73.5px] -translate-x-1/2 -translate-y-1/2 w-[209px]">
+                        <p className="m-0">{card.label}</p>
+                      </div>
+                    </div>
+
+                    {/* Application Section (bottom overlay) - only show on selected card with details */}
+                    {isSelected && card.show_details && (
+                      <div className="absolute bottom-0 left-0 w-full bg-[#f2f2f2] rounded-b-[10px] overflow-hidden">
+                        <div className="flex flex-col gap-4 p-8">
+                          {/* Application Text */}
+                          {card.application_description && (
+                            <div className="flex flex-col font-inter text-[18px] text-[rgba(0,0,0,0.55)]">
+                              <p className="font-bold mb-2 text-black">Application</p>
+                              <p className="font-normal mb-0 leading-[1.6]">
+                                {card.application_description}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Document Tags */}
+                          {card.document_tags && card.document_tags.length > 0 && (
+                            <div className="flex flex-col gap-3">
+                              <p className="font-inter font-bold text-[18px] text-black m-0">Document analysed</p>
+                              <div className="flex flex-wrap gap-3">
+                                {card.document_tags.map((tag: any, tagIndex: number) => (
+                                  <div
+                                    key={tagIndex}
+                                    className="bg-white flex gap-[10px] items-center px-4 py-2 rounded-[5px]"
+                                  >
+                                    <div className="shrink-0 w-6 h-6">
+                                      {getIcon(tag.icon_type)}
+                                    </div>
+                                    <p className="font-mono text-[18px] text-[rgba(0,0,0,0.55)] m-0 whitespace-nowrap leading-normal">
+                                      {tag.tag_text}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+            </div>
+          </div>
+        </div>
+
+        {/* Details Section - Hero and Content sections shown below cards for selected card */}
+        {selectedCard && selectedCard.show_details && (
+          <div className="w-full flex flex-col gap-16">
+
+            {/* Hero Section (sec1) */}
+            <div className="w-full bg-white py-16 rounded-[10px]">
+              <div className="content-stretch flex flex-col gap-[40px] items-center relative w-full px-5">
+                {/* Logo */}
+                {isFilled.image(selectedCard.logo) && (
+                  <div className="h-[36px] relative shrink-0 w-[137.25px]">
+                    <PrismicNextImage
+                      field={selectedCard.logo}
+                      className="object-contain"
+                      fallbackAlt=""
+                    />
+                  </div>
                 )}
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#202020] via-transparent to-transparent" />
-              </div>
 
-              {/* Card Content */}
-              <div className="p-5 md:p-6">
-                <h3 className="font-trap text-xl md:text-2xl lg:text-[28px] font-semibold text-white leading-[1.2] tracking-[-0.5px] mb-3">
-                  {card.title || "Card Title"}
-                </h3>
-                <p className="font-inter text-sm md:text-base text-white/65 leading-[145%]">
-                  {card.description || "Card description"}
-                </p>
+                <div className="content-stretch flex flex-col gap-[40px] items-center relative shrink-0 w-full">
+                  {/* Title and Description */}
+                  <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full">
+                    {/* Heading */}
+                    {isFilled.richText(selectedCard.hero_heading) && (
+                      <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
+                        <div className="flex flex-col font-trap font-semibold justify-center leading-[1.1] not-italic relative shrink-0 text-[50px] text-black text-center max-w-[1064px]">
+                          <PrismicRichText
+                            field={selectedCard.hero_heading}
+                            components={{
+                              heading1: ({ children }) => (
+                                <h1 className="block mb-0">{children}</h1>
+                              ),
+                            }}
+                          />
+                        </div>
+                      </div>
+                    )}
 
-                {/* Arrow Icon */}
-                <div className="mt-4 flex items-center gap-2 text-[#F02C2C] font-mono text-sm">
-                  <span>Learn more</span>
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
+                    {/* Description */}
+                    {isFilled.richText(selectedCard.hero_description) && (
+                      <div className="flex flex-col font-inter font-normal justify-center leading-[0] not-italic relative shrink-0 text-[18px] text-[rgba(0,0,0,0.65)] text-center tracking-[-0.09px] max-w-[705px]">
+                        <PrismicRichText
+                          field={selectedCard.hero_description}
+                          components={{
+                            paragraph: ({ children }) => (
+                              <p className="leading-[1.45] m-0">{children}</p>
+                            ),
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Images Composition */}
+                  <div className="h-[656px] relative shrink-0 w-full max-w-[977px]">
+                    {/* Background image - right side */}
+                    {isFilled.image(selectedCard.background_image) && (
+                      <div className="absolute h-[656px] left-[453px] rounded-[10px] top-0 w-[524px]">
+                        <PrismicNextImage
+                          field={selectedCard.background_image}
+                          fill
+                          className="object-cover rounded-[10px]"
+                          fallbackAlt=""
+                        />
+                      </div>
+                    )}
+
+                    {/* Foreground image - center */}
+                    {isFilled.image(selectedCard.foreground_image) && (
+                      <div className="absolute h-[528px] left-[177px] rounded-[10px] top-[73px] w-[425px]">
+                        <PrismicNextImage
+                          field={selectedCard.foreground_image}
+                          fill
+                          className="object-cover rounded-[10px]"
+                          fallbackAlt=""
+                        />
+                      </div>
+                    )}
+
+                    {/* Metrics Card */}
+                    {selectedCard.show_metrics && (
+                      <article className="absolute bg-[#ededed] content-stretch flex flex-col h-[184px] items-start left-0 overflow-clip p-0 rounded-[10px] top-[273px] w-[353px]">
+                        <div className="relative shrink-0 w-full">
+                          <div className="content-stretch flex flex-col font-mono gap-[8px] items-start leading-[0] not-italic p-[32px] relative text-[18px] text-[rgba(0,0,0,0.55)] tracking-[-0.09px] w-full">
+                            {/* Annual ROI */}
+                            {selectedCard.annual_roi && (
+                              <div className="flex flex-col justify-center relative shrink-0 w-full">
+                                <p className="leading-[1.45] m-0">
+                                  <span className="font-trap font-semibold not-italic">Annual ROI:</span>
+                                  <span>{` ${selectedCard.annual_roi}`}</span>
+                                </p>
+                              </div>
+                            )}
+
+                            {/* Productivity gains */}
+                            {selectedCard.productivity_gains && (
+                              <div className="flex flex-col justify-center relative shrink-0 w-full">
+                                <p className="leading-[1.45] m-0">
+                                  <span className="font-trap font-semibold not-italic">Productivity gains:</span>
+                                  <span>{` ${selectedCard.productivity_gains}`}</span>
+                                </p>
+                              </div>
+                            )}
+
+                            {/* Cities */}
+                            {selectedCard.cities && (
+                              <div className="flex flex-col justify-center relative shrink-0 w-full">
+                                <p className="leading-[1.45] m-0">
+                                  <span className="font-trap font-semibold not-italic">Cities:</span>
+                                  <span>{` ${selectedCard.cities}`}</span>
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Red dot indicator */}
+                        <div className="absolute left-[321px] size-[17px] top-[17px]">
+                          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 17 17">
+                            <circle cx="8.5" cy="8.5" fill="#F02C2C" r="8.5" />
+                          </svg>
+                        </div>
+                      </article>
+                    )}
+                  </div>
                 </div>
               </div>
-            </a>
-          ))}
-        </div>
+            </div>
+
+            {/* Details Section (sec2) */}
+            <div className="w-full bg-white py-16 rounded-[10px]">
+              <div className="content-stretch flex flex-col gap-[72px] items-center relative w-full px-5">
+                {/* Title Section */}
+                <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full max-w-[1087px]">
+                  {/* Content Title */}
+                  {isFilled.richText(selectedCard.content_title) && (
+                    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
+                      <div className="flex flex-col font-trap font-semibold justify-center leading-[1.1] not-italic relative shrink-0 text-[50px] text-black text-center tracking-[-1.25px] max-w-[1064px]">
+                        <PrismicRichText
+                          field={selectedCard.content_title}
+                          components={{
+                            heading1: ({ children }) => (
+                              <h1 className="block mb-0">{children}</h1>
+                            ),
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Content Description */}
+                  {isFilled.richText(selectedCard.content_description) && (
+                    <div className="flex flex-col font-inter font-normal justify-center leading-[0] not-italic relative shrink-0 text-[18px] text-[rgba(0,0,0,0.65)] text-center tracking-[-0.09px] max-w-[705px]">
+                      <PrismicRichText
+                        field={selectedCard.content_description}
+                        components={{
+                          paragraph: ({ children }) => (
+                            <p className="leading-[1.45] m-0">{children}</p>
+                          ),
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Content Sections - Alternating layout */}
+                {selectedCard.content_sections?.map((section: any, index: number) => {
+                  const isImageLeft = section.image_position === "left";
+
+                  return (
+                    <div
+                      key={index}
+                      className="content-stretch flex flex-col lg:flex-row h-auto lg:h-[560px] items-center justify-between gap-10 lg:gap-0 relative shrink-0 w-full max-w-[1200px]"
+                    >
+                      {/* Image Container */}
+                      <div
+                        className={`h-[400px] lg:h-[560px] overflow-clip relative rounded-[10px] shrink-0 w-full lg:w-[523px] ${
+                          isImageLeft ? "order-1" : "order-1 lg:order-2"
+                        }`}
+                      >
+                        {isFilled.image(section.image) ? (
+                          <PrismicNextImage
+                            field={section.image}
+                            fill
+                            className="object-cover rounded-[10px]"
+                            fallbackAlt=""
+                          />
+                        ) : (
+                          <div
+                            aria-label="Product detail"
+                            className="absolute bg-[#ededed] inset-0 rounded-[10px]"
+                          />
+                        )}
+                      </div>
+
+                      {/* Text Container */}
+                      <div
+                        className={`content-stretch flex flex-col items-start relative shrink-0 w-full lg:w-[614px] ${
+                          isImageLeft ? "order-2" : "order-2 lg:order-1"
+                        }`}
+                      >
+                        <div className="content-stretch flex flex-col gap-[24px] items-start leading-[0] not-italic relative shrink-0 w-full">
+                          {/* Section Heading */}
+                          {isFilled.richText(section.heading) && (
+                            <div className="flex flex-col font-trap font-semibold justify-center leading-[1.2] relative shrink-0 text-[36px] text-black w-full">
+                              <PrismicRichText
+                                field={section.heading}
+                                components={{
+                                  heading2: ({ children }) => (
+                                    <h2 className="block mb-0">{children}</h2>
+                                  ),
+                                }}
+                              />
+                            </div>
+                          )}
+
+                          {/* Body Text */}
+                          {isFilled.richText(section.body_text) && (
+                            <div className="flex flex-col font-inter font-normal justify-center leading-[normal] relative shrink-0 text-[24px] text-[rgba(0,0,0,0.55)] tracking-[-0.12px] w-full">
+                              <PrismicRichText
+                                field={section.body_text}
+                                components={{
+                                  paragraph: ({ children }) => (
+                                    <p className="mb-0 not-italic">{children}</p>
+                                  ),
+                                  strong: ({ children }) => (
+                                    <span className="font-inter font-bold">
+                                      {children}
+                                    </span>
+                                  ),
+                                  em: ({ children }) => (
+                                    <span className="font-inter italic">{children}</span>
+                                  ),
+                                }}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

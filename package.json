@@ -19,7 +19,7 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
-    "@slicemachine/adapter-next": "^0.3.92",
+    "@slicemachine/adapter-next": "^0.3.93",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

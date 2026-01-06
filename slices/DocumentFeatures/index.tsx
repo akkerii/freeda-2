@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { DocumentFeaturesSlice } from "@/prismicio-types";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
@@ -5,8 +8,25 @@ import { PrismicNextImage } from "@prismicio/next";
 export type DocumentFeaturesProps = SliceComponentProps<DocumentFeaturesSlice>;
 
 const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
-  const hasImage1 = slice.primary.document_image_1?.url;
-  const hasImage2 = slice.primary.document_image_2?.url;
+  // Track the selected feature index (null means show the main feature)
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  // Calculate total number of features (main + items)
+  const totalFeatures = 1 + slice.items.length;
+  // Calculate the actual index (0 for main, 1+ for items)
+  const actualIndex = selectedIndex === null ? 0 : selectedIndex + 1;
+
+  // Calculate gradient position based on selected index
+  const gradientPosition = (actualIndex / (totalFeatures - 1)) * 100;
+
+  // Get the currently active feature data
+  const activeFeature = selectedIndex !== null
+    ? slice.items[selectedIndex]
+    : {
+        feature_title: slice.primary.main_feature_title,
+        feature_description: slice.primary.main_feature_description,
+        feature_image: slice.primary.left_section_image,
+      };
 
   return (
     <section
@@ -32,63 +52,67 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
         {/* Two Column Layout */}
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 xl:gap-[111px]">
           {/* Left - Image Section */}
-          <div className="relative w-full max-w-[706px] h-[300px] sm:h-[400px] lg:h-[525px] rounded-[10px] overflow-visible shrink-0">
-            {/* Background */}
-            <div className="absolute inset-0 bg-[#F2F2F2] rounded-[10px]" />
-
-            {/* Document Image 1 */}
-            {hasImage1 && (
-              <div className="absolute left-[3%] top-[18%] w-[51%] max-w-[356px] aspect-[356/370] -rotate-[23deg] z-[1]">
-                <PrismicNextImage
-                  field={slice.primary.document_image_1}
-                  className="w-full h-full object-cover rounded-lg"
-                  fallbackAlt=""
-                />
-              </div>
+          <div className="relative w-full max-w-[706px] h-[300px] sm:h-[400px] lg:h-[525px] shrink-0">
+            {activeFeature.feature_image?.url && (
+              <PrismicNextImage
+                field={activeFeature.feature_image}
+                className="w-full h-full object-cover rounded-[10px]"
+                fallbackAlt=""
+              />
             )}
-
-            {/* Document Image 2 */}
-            {hasImage2 && (
-              <div className="absolute left-[49%] top-[11%] w-[48%] max-w-[339px] aspect-[339/398] rotate-[14deg] z-[2]">
-                <PrismicNextImage
-                  field={slice.primary.document_image_2}
-                  className="w-full h-full object-cover rounded-lg"
-                  fallbackAlt=""
-                />
-              </div>
-            )}
-
-            {/* Red Circle */}
-            <div className="absolute left-[45%] top-[53%] w-[40px] sm:w-[50px] lg:w-[65px] aspect-square rounded-full bg-[#F02C2C] z-[3]" />
           </div>
 
-          {/* Vertical Red Line */}
-          <div className="w-[2px] h-[200px] lg:h-[278px] bg-gradient-to-b from-[#EC0606] to-[#EC0606]/10 shrink-0" />
+          {/* Vertical Red Line with Dynamic Gradient */}
+          <div className="relative w-[2px] h-[200px] lg:h-[278px] shrink-0">
+            <div
+              className="absolute inset-0 transition-all duration-500 ease-in-out"
+              style={{
+                background: `linear-gradient(to bottom,
+                  rgba(236, 6, 6, 0.1) 0%,
+                  rgba(236, 6, 6, 1) ${gradientPosition}%,
+                  rgba(236, 6, 6, 0.1) 100%)`
+              }}
+            />
+          </div>
 
           {/* Right - Content */}
           <div className="w-full lg:w-[433px] flex flex-col gap-8 lg:gap-10 shrink-0">
-            {/* Main Feature */}
+            {/* Main Feature - Clickable */}
             <div className="flex flex-col gap-4 md:gap-6">
               {slice.primary.main_feature_title && (
-                <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] text-black m-0 whitespace-pre-line">
+                <button
+                  onClick={() => setSelectedIndex(null)}
+                  className={`text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 whitespace-pre-line transition-colors cursor-pointer hover:text-black ${
+                    selectedIndex === null ? "text-black" : "text-[#8B9187]"
+                  }`}
+                >
                   {slice.primary.main_feature_title}
-                </h3>
+                </button>
               )}
-              {slice.primary.main_feature_description && (
+              {selectedIndex === null && slice.primary.main_feature_description && (
                 <div className="text-base sm:text-lg md:text-xl lg:text-2xl text-black/55 tracking-[-0.12px] [&_p]:m-0">
                   <PrismicRichText field={slice.primary.main_feature_description} />
                 </div>
               )}
             </div>
 
-            {/* Secondary Features */}
+            {/* Secondary Features - Clickable */}
             {slice.items.map((item, index) => (
-              <h4
-                key={index}
-                className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] text-[#8B9187] m-0"
-              >
-                {item.feature_title}
-              </h4>
+              <div key={index} className="flex flex-col gap-4 md:gap-6">
+                <button
+                  onClick={() => setSelectedIndex(index)}
+                  className={`text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 transition-colors cursor-pointer hover:text-black ${
+                    selectedIndex === index ? "text-black" : "text-[#8B9187]"
+                  }`}
+                >
+                  {item.feature_title}
+                </button>
+                {selectedIndex === index && item.feature_description && (
+                  <div className="text-base sm:text-lg md:text-xl lg:text-2xl text-black/55 tracking-[-0.12px] [&_p]:m-0">
+                    <PrismicRichText field={item.feature_description} />
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>

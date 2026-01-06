@@ -9,27 +9,35 @@ export const useCasesSlices = [
     variation: "default",
     version: "initial",
     primary: {
-      logo_icon: {
-        url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/098e09c9-feba-4960-922e-ff84e4380148",
-        alt: "Freeda Logo",
-        dimensions: { width: 191, height: 50 },
+      badge_text: "Uses cases",
+      counter_number: "1345",
+      heading: [
+        {
+          type: "heading1",
+          text: "Real use. Real impact.",
+          spans: [],
+        },
+      ],
+      description: [
+        {
+          type: "paragraph",
+          text: "Freeda is not used in theory. It is applied on real projects, under real regulatory and operational constraints.",
+          spans: [],
+        },
+      ],
+      image_left: {
+        url: "/images/6c7c028e74db5ea2c485a653344802bd08faf5a5.png",
+        alt: "",
+        dimensions: { width: 712, height: 712 },
       },
-      logo_text: "Freeda.",
-      heading: "Use cases & Applications",
-      description:
-        "Freeda is not used in theory. It is applied on real projects, under real regulatory and operational constraints.",
-      primary_button_text: "Discuss a project",
-      primary_button_link: { url: "#demo" },
-      secondary_button_text: "Explore use cases",
-      secondary_button_link: { url: "#use-cases" },
-      hero_image_1: {
-        url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87d3fb0a-fddc-4fcb-99d5-e9ee703ecfba",
-        alt: "Freeda Report Interactive",
+      image_center: {
+        url: "/images/6478d52c5db017fb5e4c6a867bd0123e67f6bc69.png",
+        alt: "",
         dimensions: { width: 1139, height: 674 },
       },
-      hero_image_2: {
-        url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/57661f39-f4bb-42a4-beee-b3a3b6f39a7d",
-        alt: "Freeda Screenshot",
+      image_right: {
+        url: "/images/67b9bbfe06c9bbfdd83967f7ba2e655e69ba1480.png",
+        alt: "",
         dimensions: { width: 407, height: 553 },
       },
     },

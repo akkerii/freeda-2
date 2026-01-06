@@ -26,7 +26,7 @@ const Hero = ({ slice }: HeroProps) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="relative w-full h-[700px] sm:h-[800px] md:h-[900px] xl:h-[982px] bg-black overflow-hidden"
+      className="relative w-full h-[700px] sm:h-[800px] md:h-[900px] xl:h-[982px] bg-[#F2F2F2] overflow-hidden"
     >
       {/* Vector 5 - Left Vertical Line (animated LED effect going up) */}
       <div className="absolute left-[28%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-20 hero-line-left" />
@@ -84,7 +84,7 @@ const Hero = ({ slice }: HeroProps) => {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="font-mono text-[16px] leading-[145%] text-white no-underline hover:opacity-70 transition-opacity flex items-center gap-1"
+              className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity flex items-center gap-1"
             >
               Applications
               <svg className={`w-4 h-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,19 +94,19 @@ const Hero = ({ slice }: HeroProps) => {
             {/* Dropdown Menu */}
             {isDropdownOpen && (
               <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50">
-                <a href="/case-study" className="block px-4 py-3 font-mono text-[14px] text-white no-underline hover:bg-gray-100 rounded-t-lg transition-colors">
+                <a href="/case-study" className="block px-4 py-3 font-mono text-[14px] text-black no-underline hover:bg-gray-100 rounded-t-lg transition-colors">
                   Case Study
                 </a>
-                <a href="/use-cases" className="block px-4 py-3 font-mono text-[14px] text-white no-underline hover:bg-gray-100 rounded-b-lg transition-colors">
+                <a href="/use-cases" className="block px-4 py-3 font-mono text-[14px] text-black no-underline hover:bg-gray-100 rounded-b-lg transition-colors">
                   Use Cases
                 </a>
               </div>
             )}
           </div>
-          <a href="/working-with-freeda" className="font-mono text-[16px] leading-[145%] text-white no-underline hover:opacity-70 transition-opacity">
+          <a href="/working-with-freeda" className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity">
             Working with Freeda
           </a>
-          <a href="/resources" className="font-mono text-[16px] leading-[145%] text-white no-underline hover:opacity-70 transition-opacity">
+          <a href="/resources" className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity">
             Resources
           </a>
         </nav>
@@ -126,7 +126,7 @@ const Hero = ({ slice }: HeroProps) => {
               fill="#F02C2C"
             />
           </svg>
-          <span className="font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-white whitespace-nowrap">
+          <span className="font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-[#0E0E0E] whitespace-nowrap">
             {slice.primary.logo_text || "Freeda."}
           </span>
         </a>
@@ -134,7 +134,7 @@ const Hero = ({ slice }: HeroProps) => {
         {/* Right: Contact Button */}
         <PrismicNextLink
           field={slice.primary.header_button_link}
-          className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-white no-underline hover:bg-black/5 transition-colors"
+          className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-black no-underline hover:bg-black/5 transition-colors"
         >
           {slice.primary.header_button_text || "Discuss a project"}
         </PrismicNextLink>
@@ -145,12 +145,12 @@ const Hero = ({ slice }: HeroProps) => {
         {/* Hero Content */}
         <div className="flex flex-col items-center text-center pt-8 md:pt-12 lg:pt-16 xl:pt-20">
           {/* Title */}
-          <h1 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-semibold leading-[1.1] tracking-[-1.6px] text-white max-w-[1152px] whitespace-pre-line">
+          <h1 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-semibold leading-[1.1] tracking-[-1.6px] text-black max-w-[1152px] whitespace-pre-line">
             {slice.primary.heading || "You build. We double-check."}
           </h1>
 
           {/* Description */}
-          <div className="mt-4 md:mt-6 max-w-[705px] font-inter text-sm sm:text-base md:text-lg xl:text-[18px] font-normal leading-[145%] tracking-[-0.09px] text-white/65 [&_p]:m-0">
+          <div className="mt-4 md:mt-6 max-w-[705px] font-inter text-sm sm:text-base md:text-lg xl:text-[18px] font-normal leading-[145%] tracking-[-0.09px] text-black/65 [&_p]:m-0">
             {slice.primary.description && slice.primary.description.length > 0 ? (
               <PrismicRichText field={slice.primary.description} />
             ) : (
@@ -168,7 +168,7 @@ const Hero = ({ slice }: HeroProps) => {
             </PrismicNextLink>
             <PrismicNextLink
               field={slice.primary.secondary_button_link}
-              className="inline-flex items-center justify-center h-[50px] px-4 bg-[#EDEDED] border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg xl:text-[18px] leading-[145%] text-white no-underline hover:border-black/30 transition-colors"
+              className="inline-flex items-center justify-center h-[50px] px-4 border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg xl:text-[18px] leading-[145%] text-black no-underline hover:border-black/30 transition-colors"
             >
               {slice.primary.secondary_button_text || "Explore use cases"}
             </PrismicNextLink>

@@ -2,14 +2,14 @@
   "id": "key_metrics",
   "type": "SharedSlice",
   "name": "KeyMetrics",
-  "description": "Key metrics section with title and 3 metric cards",
+  "description": "Key metrics section with text-based icon boxes",
   "variations": [
     {
       "id": "default",
       "name": "Default",
       "docURL": "...",
       "version": "initial",
-      "description": "Key metrics with cards showing stats",
+      "description": "Default variation",
       "imageUrl": "",
       "primary": {
         "title": {
@@ -18,42 +18,28 @@
             "label": "Title",
             "placeholder": "Key metrics"
           }
-        },
-        "metrics": {
-          "type": "Group",
+        }
+      },
+      "items": {
+        "icon_text": {
+          "type": "Text",
           "config": {
-            "label": "Metrics",
-            "fields": {
-              "metric_value": {
-                "type": "Text",
-                "config": {
-                  "label": "Metric Value",
-                  "placeholder": "x200"
-                }
-              },
-              "metric_title": {
-                "type": "Text",
-                "config": {
-                  "label": "Metric Title",
-                  "placeholder": "Define use case"
-                }
-              },
-              "metric_description": {
-                "type": "Text",
-                "config": {
-                  "label": "Metric Description",
-                  "placeholder": "Description of the metric"
-                }
-              },
-              "metric_image": {
-                "type": "Image",
-                "config": {
-                  "label": "Metric Image",
-                  "constraint": {},
-                  "thumbnails": []
-                }
-              }
-            }
+            "label": "Icon Text",
+            "placeholder": "x200"
+          }
+        },
+        "step_title": {
+          "type": "Text",
+          "config": {
+            "label": "Step Title",
+            "placeholder": "Define use case"
+          }
+        },
+        "step_description": {
+          "type": "Text",
+          "config": {
+            "label": "Step Description",
+            "placeholder": "Description text"
           }
         }
       }

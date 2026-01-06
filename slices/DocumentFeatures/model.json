@@ -2,7 +2,7 @@
   "id": "document_features",
   "type": "SharedSlice",
   "name": "DocumentFeatures",
-  "description": "Document features section with two angled images",
+  "description": "Document features section with left image and content",
   "variations": [
     {
       "id": "default",
@@ -27,17 +27,10 @@
             "multi": "paragraph"
           }
         },
-        "document_image_1": {
+        "left_section_image": {
           "type": "Image",
           "config": {
-            "label": "Document Image 1",
-            "constraint": {}
-          }
-        },
-        "document_image_2": {
-          "type": "Image",
-          "config": {
-            "label": "Document Image 2",
+            "label": "Left Section Image",
             "constraint": {}
           }
         },
@@ -63,6 +56,21 @@
           "config": {
             "label": "Feature Title",
             "placeholder": "Secondary feature title"
+          }
+        },
+        "feature_image": {
+          "type": "Image",
+          "config": {
+            "label": "Feature Image",
+            "constraint": {}
+          }
+        },
+        "feature_description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Feature Description",
+            "placeholder": "Feature description text",
+            "multi": "paragraph"
           }
         }
       }

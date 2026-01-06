@@ -2,69 +2,69 @@
   "id": "case_study_details",
   "type": "SharedSlice",
   "name": "CaseStudyDetails",
-  "description": "Detailed case study section with steps and tags",
+  "description": "Alternating content sections with images and text",
   "variations": [
     {
       "id": "default",
       "name": "Default",
       "docURL": "...",
       "version": "initial",
-      "description": "Case study details with process steps",
+      "description": "Alternating image/text sections for case study details",
       "imageUrl": "",
       "primary": {
-        "case_study_title": {
-          "type": "Text",
+        "section_title": {
+          "type": "StructuredText",
           "config": {
-            "label": "Case Study Title",
-            "placeholder": "Accessibility (PMR)"
+            "label": "Section Title",
+            "single": "heading1",
+            "placeholder": "Automating Plan Verification"
           }
         },
-        "case_study_subtitle": {
-          "type": "Text",
+        "section_description": {
+          "type": "StructuredText",
           "config": {
-            "label": "Subtitle",
-            "placeholder": "Description text"
+            "label": "Section Description",
+            "single": "paragraph",
+            "placeholder": "Ensure that architectural layouts comply..."
           }
         },
-        "hero_image": {
-          "type": "Image",
-          "config": {
-            "label": "Hero Image",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "steps": {
+        "sections": {
           "type": "Group",
           "config": {
-            "label": "Process Steps",
+            "label": "Content Sections",
             "fields": {
-              "step_number": {
-                "type": "Text",
+              "heading": {
+                "type": "StructuredText",
                 "config": {
-                  "label": "Step Number",
-                  "placeholder": "01"
+                  "label": "Section Heading",
+                  "single": "heading2",
+                  "placeholder": "Understanding Cohabs' challenges"
                 }
               },
-              "step_title": {
-                "type": "Text",
+              "body_text": {
+                "type": "StructuredText",
                 "config": {
-                  "label": "Step Title",
-                  "placeholder": "Upload documents"
+                  "label": "Body Text",
+                  "multi": "paragraph, strong, em, hyperlink",
+                  "placeholder": "Freeda worked closely with..."
                 }
               },
-              "step_description": {
-                "type": "Text",
+              "image": {
+                "type": "Image",
                 "config": {
-                  "label": "Step Description",
-                  "placeholder": "Description"
+                  "label": "Section Image",
+                  "constraint": {
+                    "width": 523,
+                    "height": 560
+                  }
                 }
               },
-              "step_tags": {
-                "type": "Text",
+              "image_position": {
+                "type": "Select",
                 "config": {
-                  "label": "Tags (comma separated)",
-                  "placeholder": "Tag1, Tag2, Tag3"
+                  "label": "Image Position",
+                  "options": ["left", "right"],
+                  "default_value": "left"
                 }
               }
             }

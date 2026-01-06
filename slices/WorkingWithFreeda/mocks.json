@@ -6,13 +6,13 @@
 			"background_image": {
 				"origin": {
 					"id": "main",
-					"url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5",
+					"url": "https://s3-alpha-sig.figma.com/img/97d4/1875/267f39073dc9a881fe4b87cefa2cdabe",
 					"width": 1512,
-					"height": 732
+					"height": 982
 				},
-				"url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5",
+				"url": "https://s3-alpha-sig.figma.com/img/97d4/1875/267f39073dc9a881fe4b87cefa2cdabe",
 				"width": 1512,
-				"height": 732,
+				"height": 982,
 				"edit": {
 					"zoom": 1,
 					"crop": {
@@ -21,7 +21,7 @@
 					},
 					"background": "transparent"
 				},
-				"alt": "Construction site",
+				"alt": "Working with Freeda background",
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}

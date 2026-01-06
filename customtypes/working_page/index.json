@@ -36,6 +36,27 @@
             },
             "footer": {
               "type": "SharedSlice"
+            },
+            "how_it_works": {
+              "type": "SharedSlice"
+            },
+            "technology_cards": {
+              "type": "SharedSlice"
+            },
+            "technology_details": {
+              "type": "SharedSlice"
+            },
+            "ecosystem_partners": {
+              "type": "SharedSlice"
+            },
+            "client_steps": {
+              "type": "SharedSlice"
+            },
+            "construction_expertise": {
+              "type": "SharedSlice"
+            },
+            "latest_use_cases": {
+              "type": "SharedSlice"
             }
           }
         }

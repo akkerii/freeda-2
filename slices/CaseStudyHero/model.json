@@ -2,21 +2,38 @@
   "id": "case_study_hero",
   "type": "SharedSlice",
   "name": "CaseStudyHero",
-  "description": "Dark themed hero section for case study page",
+  "description": "Case study hero section with logo, title, images and metrics",
   "variations": [
     {
       "id": "default",
       "name": "Default",
       "docURL": "...",
       "version": "initial",
-      "description": "Dark hero with heading, description and CTAs",
+      "description": "Hero with overlapping images and metrics card",
       "imageUrl": "",
       "primary": {
-        "logo_text": {
+        "badge_text": {
           "type": "Text",
           "config": {
-            "label": "Logo Text",
-            "placeholder": "Freeda."
+            "label": "Badge Text",
+            "placeholder": "Uses cases"
+          }
+        },
+        "counter_number": {
+          "type": "Text",
+          "config": {
+            "label": "Counter Number",
+            "placeholder": "1345"
+          }
+        },
+        "logo": {
+          "type": "Image",
+          "config": {
+            "label": "Logo Image",
+            "constraint": {
+              "width": 200,
+              "height": 100
+            }
           }
         },
         "heading": {
@@ -24,7 +41,7 @@
           "config": {
             "label": "Heading",
             "single": "heading1",
-            "placeholder": "Real use. Real impact."
+            "placeholder": "Automating Plan Verification with Cohabs"
           }
         },
         "description": {
@@ -32,17 +49,57 @@
           "config": {
             "label": "Description",
             "single": "paragraph",
-            "placeholder": "Description text"
+            "placeholder": "Ensure that architectural layouts comply..."
           }
         },
-        "buttons": {
-          "type": "Link",
+        "background_image": {
+          "type": "Image",
           "config": {
-            "label": "Buttons",
-            "allowText": true,
-            "repeat": true,
-            "variants": ["Primary", "Secondary"],
-            "select": null
+            "label": "Background Image",
+            "constraint": {
+              "width": 524,
+              "height": 656
+            }
+          }
+        },
+        "foreground_image": {
+          "type": "Image",
+          "config": {
+            "label": "Foreground Image",
+            "constraint": {
+              "width": 425,
+              "height": 528
+            }
+          }
+        },
+        "show_metrics": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Metrics Card",
+            "default_value": false,
+            "placeholder_false": "Hide metrics",
+            "placeholder_true": "Show metrics"
+          }
+        },
+        "annual_roi": {
+          "type": "Text",
+          "config": {
+            "label": "Annual ROI",
+            "placeholder": "×37"
+          }
+        },
+        "productivity_gains": {
+          "type": "Text",
+          "config": {
+            "label": "Productivity Gains",
+            "placeholder": "23 hours saved per month"
+          }
+        },
+        "cities": {
+          "type": "Text",
+          "config": {
+            "label": "Cities",
+            "placeholder": "5"
           }
         }
       }
