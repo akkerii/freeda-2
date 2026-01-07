@@ -71,28 +71,31 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
         {/* Layout Container */}
         <div className="flex flex-col lg:flex-row gap-5 items-stretch">
           {/* Featured Testimonial Card - Left */}
-          <article className="relative w-full lg:w-[380px] h-auto lg:min-h-[426px] bg-[#F2F2F2] rounded-[10px] p-6 flex flex-col gap-4 flex-shrink-0">
-            {/* Company Logo */}
-            {isFilled.image(activeTestimonial.logo) && (
-              <div className="h-[31px] w-full max-w-[153px]">
-                <PrismicNextImage
-                  field={activeTestimonial.logo}
-                  className="h-full w-auto object-contain object-left"
-                  fallbackAlt=""
-                />
-              </div>
-            )}
+          <article className="relative w-full lg:w-[343px] h-auto lg:h-[427px] bg-[#F2F2F2] rounded-[10px] p-[33px] flex flex-col flex-shrink-0 overflow-hidden">
+            {/* Logo and Quote Section */}
+            <div className="flex flex-col gap-6 flex-1 min-h-0">
+              {/* Company Logo */}
+              {isFilled.image(activeTestimonial.logo) && (
+                <div className="h-[31px] w-full max-w-[153px] flex-shrink-0">
+                  <PrismicNextImage
+                    field={activeTestimonial.logo}
+                    className="h-full w-auto object-contain object-left"
+                    fallbackAlt=""
+                  />
+                </div>
+              )}
 
-            {/* Quote */}
-            {isFilled.richText(activeTestimonial.quote) && (
-              <div className="font-inter text-[16px] text-black leading-[1.45] [&_p]:m-0">
-                <span className="text-[28px] leading-none">"</span>
-                <PrismicRichText field={activeTestimonial.quote} />
-              </div>
-            )}
+              {/* Quote */}
+              {isFilled.richText(activeTestimonial.quote) && (
+                <div className="font-inter text-[16px] text-black leading-normal [&_p]:m-0 overflow-y-auto flex-1">
+                  <span className="block text-[36px] leading-none mb-1">"</span>
+                  <PrismicRichText field={activeTestimonial.quote} />
+                </div>
+              )}
+            </div>
 
             {/* Author Info */}
-            <div className="flex flex-col gap-3 mt-auto">
+            <div className="flex flex-col gap-[14px] mt-4 flex-shrink-0">
               {/* Author Image */}
               {isFilled.image(activeTestimonial.authorImage) && (
                 <div className="w-[49px] h-[49px] rounded-full overflow-hidden">
@@ -115,7 +118,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
           </article>
 
           {/* Video - Center */}
-          <article className="relative w-full lg:flex-1 h-[250px] md:h-[350px] lg:min-h-[426px] bg-[#F2F2F2] rounded-[10px] overflow-hidden">
+          <article className="relative w-full lg:flex-1 h-[250px] md:h-[350px] lg:h-[427px] bg-[#F2F2F2] rounded-[10px] overflow-hidden">
             {/* YouTube Video Embed */}
             {primary.youtube_url && getYouTubeEmbedUrl(primary.youtube_url) ? (
               <div className="absolute inset-0">
@@ -137,47 +140,50 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
             )}
           </article>
 
-          {/* Side Cards - Right Column - Clickable */}
-          <div className="flex flex-col gap-5 w-full lg:w-[280px] flex-shrink-0">
-            {/* All Testimonial Cards */}
-            {items.map((item: any, index: number) => (
-              <button
-                key={index}
-                onClick={() => setSelectedIndex(index)}
-                className={`relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all cursor-pointer hover:bg-[#E0E0E0] ${
-                  selectedIndex === index ? "bg-[#E0E0E0]" : "bg-[#EDEDED]"
-                }`}
-              >
-                {/* Company Logo */}
-                <div className="h-[48px] w-[110px]">
-                  {isFilled.image(item.company_logo) ? (
-                    <PrismicNextImage
-                      field={item.company_logo}
-                      className="h-full w-auto object-contain object-left"
-                      fallbackAlt=""
-                    />
-                  ) : (
-                    <span className="text-sm text-black/50">No logo</span>
-                  )}
-                </div>
+          {/* Side Cards - Right Column - Clickable (hide selected one) */}
+          <div className="flex flex-col gap-5 w-full lg:w-[280px] flex-shrink-0 lg:pt-[210px]">
+            {/* Only show non-selected testimonial cards */}
+            {items.map((item: any, index: number) => {
+              // Skip the currently selected item
+              if (index === selectedIndex) return null;
 
-                {/* Red Dot */}
-                <div className="absolute right-[29px] top-[15px] w-[17px] h-[17px]">
-                  <svg className="block size-full" fill="none" viewBox="0 0 17 17">
-                    <circle cx="8.5" cy="8.5" fill="#F02C2C" r="8.5" />
-                  </svg>
-                </div>
-
-                {/* Coming Soon Text */}
-                {item.is_coming_soon && (
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 translate-x-[38px]">
-                    <p className="font-inter text-[13px] text-black/30 leading-[1.45] tracking-[-0.065px] text-center m-0">
-                      coming soon
-                    </p>
+              return (
+                <button
+                  key={index}
+                  onClick={() => setSelectedIndex(index)}
+                  className="relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all cursor-pointer bg-[#EDEDED] hover:bg-[#E0E0E0]"
+                >
+                  {/* Company Logo */}
+                  <div className="h-[48px] w-[110px]">
+                    {isFilled.image(item.company_logo) ? (
+                      <PrismicNextImage
+                        field={item.company_logo}
+                        className="h-full w-auto object-contain object-left"
+                        fallbackAlt=""
+                      />
+                    ) : (
+                      <span className="text-sm text-black/50">No logo</span>
+                    )}
                   </div>
-                )}
-              </button>
-            ))}
+
+                  {/* Red Dot */}
+                  <div className="absolute right-[29px] top-[15px] w-[17px] h-[17px]">
+                    <svg className="block size-full" fill="none" viewBox="0 0 17 17">
+                      <circle cx="8.5" cy="8.5" fill="#F02C2C" r="8.5" />
+                    </svg>
+                  </div>
+
+                  {/* Coming Soon Text */}
+                  {item.is_coming_soon && (
+                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 translate-x-[38px]">
+                      <p className="font-inter text-[13px] text-black/30 leading-[1.45] tracking-[-0.065px] text-center m-0">
+                        coming soon
+                      </p>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

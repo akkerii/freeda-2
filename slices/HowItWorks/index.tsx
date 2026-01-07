@@ -15,12 +15,12 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
       data-slice-variation={slice.variation}
       className={isHorizontalLayout ? "bg-[#F2F2F2] w-full py-12 md:py-16 lg:py-20" : "bg-white w-full py-12 md:py-16 lg:py-20"}
     >
-      <div className="max-w-[1250px] mx-auto px-5 md:px-10 flex flex-col items-center gap-10 md:gap-12 lg:gap-16">
+      <div className={`max-w-[1250px] mx-auto px-5 md:px-10 flex flex-col items-center ${isHorizontalLayout ? "gap-[56px]" : "gap-10 md:gap-12 lg:gap-16"}`}>
         {/* Header */}
         <div className="flex flex-col items-center gap-6 max-w-[900px]">
           {/* Title */}
           {slice.primary.title && (
-            <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-semibold leading-[110%] tracking-[0] text-black text-center m-0">
+            <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-semibold leading-[110%] text-black text-center m-0">
               {slice.primary.title}
             </h2>
           )}
@@ -33,7 +33,7 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
             {slice.items.map((item, index) => (
               <article
                 key={index}
-                className="flex flex-col items-center gap-6 w-full max-w-[343px] h-auto lg:h-[264px]"
+                className="flex flex-col items-center gap-8 w-full max-w-[343px]"
               >
                 {/* Icon Image */}
                 {item.icon?.url && (
@@ -44,19 +44,22 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
                   />
                 )}
 
-                {/* Step Title */}
-                {item.step_title && (
-                  <h3 className="font-trap text-[24px] font-semibold leading-[120%] text-black text-center m-0">
-                    {item.step_title}
-                  </h3>
-                )}
+                {/* Text Content */}
+                <div className="flex flex-col items-center gap-4">
+                  {/* Step Title */}
+                  {item.step_title && (
+                    <h3 className="font-trap text-[24px] font-semibold leading-[120%] text-black text-center m-0">
+                      {item.step_title}
+                    </h3>
+                  )}
 
-                {/* Description */}
-                {item.step_description && (
-                  <p className="font-inter text-[18px] text-black/55 leading-normal text-center m-0">
-                    {item.step_description}
-                  </p>
-                )}
+                  {/* Description */}
+                  {item.step_description && (
+                    <p className="font-inter text-[18px] text-black/55 leading-normal text-center m-0">
+                      {item.step_description}
+                    </p>
+                  )}
+                </div>
               </article>
             ))}
           </div>

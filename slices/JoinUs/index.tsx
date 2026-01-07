@@ -15,7 +15,7 @@ const JoinUs = ({ slice }: JoinUsProps) => {
       <div className="max-w-[1056px] mx-auto px-5 md:px-10 flex flex-col items-center">
         {/* Title */}
         {slice.primary.title && (
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-semibold leading-[1.2] tracking-[-0.96px] text-black text-center m-0 mb-4 md:mb-6">
+          <h2 className="font-trap text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-semibold leading-[1.2] tracking-[-0.96px] text-black text-center m-0 mb-4 md:mb-6">
             {slice.primary.title}
           </h2>
         )}

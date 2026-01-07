@@ -40,7 +40,7 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
         {/* Header */}
         <div className="flex flex-col items-center gap-6 md:gap-8 mb-10 md:mb-14">
           {primary.title && (
-            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold leading-[1.1] text-black text-center max-w-[884px] m-0 whitespace-pre-line">
+            <h2 className="font-trap text-2xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold leading-[1.1] text-black text-center max-w-[884px] m-0 whitespace-pre-line">
               {primary.title}
             </h2>
           )}
@@ -84,7 +84,7 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
               {primary.main_feature_title && (
                 <button
                   onClick={() => setSelectedIndex(null)}
-                  className={`text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 whitespace-pre-line transition-colors cursor-pointer hover:text-black ${
+                  className={`font-trap text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 whitespace-pre-line transition-colors cursor-pointer hover:text-black ${
                     selectedIndex === null ? "text-black" : "text-[#8B9187]"
                   }`}
                 >
@@ -103,7 +103,7 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
               <div key={index} className="flex flex-col gap-4 md:gap-6">
                 <button
                   onClick={() => setSelectedIndex(index)}
-                  className={`text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 transition-colors cursor-pointer hover:text-black ${
+                  className={`font-trap text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 transition-colors cursor-pointer hover:text-black ${
                     selectedIndex === index ? "text-black" : "text-[#8B9187]"
                   }`}
                 >
