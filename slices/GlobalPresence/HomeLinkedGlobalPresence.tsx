@@ -1,5 +1,6 @@
 import { createClient } from "@/prismicio";
 import GlobalPresence from "./index";
+import type { Content } from "@prismicio/client";
 
 /**
  * HomeLinkedGlobalPresence
@@ -16,8 +17,8 @@ export default async function HomeLinkedGlobalPresence() {
 
     // Find the GlobalPresence slice in the homepage
     const globalPresenceSlice = homepage.data.slices?.find(
-      (slice: any) => slice.slice_type === "global_presence"
-    );
+      (slice) => slice.slice_type === "global_presence"
+    ) as Content.GlobalPresenceSlice | undefined;
 
     if (globalPresenceSlice) {
       // Render the GlobalPresence component with homepage data

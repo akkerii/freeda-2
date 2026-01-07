@@ -28,8 +28,8 @@ const fallbackMetrics = [
 ];
 
 const KeyMetrics = ({ slice }: KeyMetricsProps) => {
-  const metrics = slice.primary.metrics?.length
-    ? slice.primary.metrics
+  const metrics = slice.items?.length
+    ? slice.items
     : fallbackMetrics;
 
   return (
@@ -54,7 +54,7 @@ const KeyMetrics = ({ slice }: KeyMetricsProps) => {
               {/* Metric Box - 143x143px, dark bg, rounded 5px */}
               <div className="w-[143px] h-[143px] bg-[#202020] rounded-[5px] flex items-center justify-center">
                 <span className="font-heading text-[45px] font-semibold text-white leading-[120%]">
-                  {metric.metric_value || "x200"}
+                  {'icon_text' in metric ? metric.icon_text : metric.metric_value || "x200"}
                 </span>
               </div>
 
@@ -62,11 +62,11 @@ const KeyMetrics = ({ slice }: KeyMetricsProps) => {
               <div className="flex flex-col items-center gap-4 w-full">
                 {/* Title - Trap SemiBold 24px, black, centered */}
                 <h3 className="font-heading text-[24px] font-semibold text-black text-center leading-[120%]">
-                  {metric.metric_title}
+                  {'step_title' in metric ? metric.step_title : metric.metric_title}
                 </h3>
                 {/* Description - Inter Regular 18px, 55% opacity, centered */}
                 <p className="font-sans text-[18px] font-normal text-black/55 text-center leading-normal">
-                  {metric.metric_description}
+                  {'step_description' in metric ? metric.step_description : metric.metric_description}
                 </p>
               </div>
             </div>
