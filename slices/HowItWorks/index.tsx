@@ -20,7 +20,7 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
         <div className="flex flex-col items-center gap-6 max-w-[900px]">
           {/* Title */}
           {slice.primary.title && (
-            <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.1] tracking-[0] text-black text-center m-0">
+            <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-semibold leading-[110%] tracking-[0] text-black text-center m-0">
               {slice.primary.title}
             </h2>
           )}
@@ -46,14 +46,14 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
 
                 {/* Step Title */}
                 {item.step_title && (
-                  <h3 className="font-trap text-2xl font-semibold leading-[1.2] text-black text-center m-0">
+                  <h3 className="font-trap text-[24px] font-semibold leading-[120%] text-black text-center m-0">
                     {item.step_title}
                   </h3>
                 )}
 
                 {/* Description */}
                 {item.step_description && (
-                  <p className="font-inter text-lg text-black/55 leading-[145%] text-center m-0">
+                  <p className="font-inter text-[18px] text-black/55 leading-normal text-center m-0">
                     {item.step_description}
                   </p>
                 )}
@@ -112,7 +112,7 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
         {slice.primary.button_text && (
           <PrismicNextLink
             field={slice.primary.button_link}
-            className="inline-flex items-center justify-center px-6 py-3 border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg text-black hover:border-black/30 transition-colors"
+            className="inline-flex items-center justify-center px-4 py-3 border-2 border-black/15 rounded-[9px] font-mono text-[18px] leading-[145%] text-black hover:border-black/30 transition-colors"
           >
             {slice.primary.button_text}
           </PrismicNextLink>

@@ -12,15 +12,15 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
       className="relative bg-[#202020] overflow-hidden"
     >
       {/* Vertical Gradient Line - Left side */}
-      <div className="hidden lg:block absolute left-[64px] top-0 bottom-0 w-[1.26px] bg-gradient-to-b from-[#EC0606] to-white/10" />
+      <div className="hidden lg:block absolute left-[200px] top-0 bottom-0 w-[1.26px] bg-gradient-to-b from-[#EC0606] to-white/10" />
 
       {/* Content Container */}
-      <div className="relative z-10 max-w-[1512px] mx-auto px-5 md:px-[64px] pt-[60px] md:pt-[120px] pb-[60px] md:pb-[108px]">
+      <div className="relative z-10 max-w-[1512px] mx-auto px-5 md:px-[64px] pt-[30px] md:pt-[60px] pb-[30px] md:pb-[60px]">
         {/* Header Section */}
         <div className="flex flex-col items-center gap-[16px] mb-[56px]">
           {/* Title */}
           {slice.primary.title && (
-            <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[110%] tracking-[-1.28px] text-white text-center m-0">
+            <h2 className="font-trap text-3xl sm:text-4xl md:text-[50px] font-semibold leading-[110%] tracking-[-0.02em] text-white text-center m-0 whitespace-pre-line">
               {slice.primary.title}
             </h2>
           )}
@@ -50,13 +50,13 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
 
           {/* Use Cases List - Desktop: absolutely positioned to the right */}
           {slice.items && slice.items.length > 0 && (
-            <div className="hidden xl:flex flex-col justify-between h-[600px] absolute right-[64px] top-[-80px]">
+            <div className="hidden xl:flex flex-col justify-between h-[600px] absolute right-[64px] top-[-120px]">
               {slice.items.map((item, index) => (
                 <div key={index} className="flex flex-col items-center w-[160px]">
                   {/* Red Dot - above text */}
                   <div className="w-[19px] h-[19px] rounded-full bg-[#F02C2C] flex-shrink-0 mb-4" />
                   {/* Label - center aligned */}
-                  <span className="font-inter text-[18px] font-normal leading-[145%] text-white text-center whitespace-pre-line">
+                  <span className="font-mono text-[18px] font-normal leading-[145%] text-white text-center whitespace-pre-line">
                     {item.use_case_label}
                   </span>
                 </div>
@@ -70,7 +70,7 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
               {slice.items.map((item, index) => (
                 <div key={index} className="flex flex-col items-center">
                   <div className="w-[14px] h-[14px] rounded-full bg-[#F02C2C] flex-shrink-0 mb-2" />
-                  <span className="font-inter text-sm font-normal text-white text-center max-w-[120px]">
+                  <span className="font-mono text-sm font-normal leading-[145%] text-white text-center max-w-[120px]">
                     {item.use_case_label}
                   </span>
                 </div>

@@ -85,7 +85,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
 
             {/* Quote */}
             {isFilled.richText(activeTestimonial.quote) && (
-              <div className="font-inter text-sm text-black leading-[1.45] [&_p]:m-0">
+              <div className="font-inter text-[16px] text-black leading-[1.45] [&_p]:m-0">
                 <span className="text-[28px] leading-none">"</span>
                 <PrismicRichText field={activeTestimonial.quote} />
               </div>
@@ -106,7 +106,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
 
               {/* Author Name and Title */}
               {activeTestimonial.authorName && (
-                <p className="font-trap text-sm font-semibold uppercase text-black m-0">
+                <p className="font-trap text-[16px] font-semibold uppercase text-black m-0">
                   {activeTestimonial.authorName}
                   {activeTestimonial.authorTitle && ` - ${activeTestimonial.authorTitle}`}
                 </p>
