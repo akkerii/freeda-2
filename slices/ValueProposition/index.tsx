@@ -20,10 +20,10 @@ const ValueProposition = ({ slice }: ValuePropositionProps) => {
       <div className="max-w-[1250px] mx-auto px-5 md:px-10">
         {/* Section Header */}
         <div className="text-center mb-10 md:mb-16 lg:mb-20">
-          <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[54px] font-semibold leading-[110%] text-black max-w-[900px] mx-auto">
+          <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-semibold leading-[110%] text-black max-w-[900px] mx-auto">
             {slice.primary.section_heading || "From plans & documents to decisions"}
           </h2>
-          <div className="mt-6 md:mt-8 font-inter text-base md:text-lg lg:text-xl text-black/65 leading-[145%] max-w-[750px] mx-auto [&_p]:m-0">
+          <div className="mt-6 md:mt-8 font-inter text-base md:text-[18px] text-black/65 leading-[145%] tracking-[-0.09px] max-w-[705px] mx-auto [&_p]:m-0">
             {slice.primary.section_description && slice.primary.section_description.length > 0 ? (
               <PrismicRichText field={slice.primary.section_description} />
             ) : (
@@ -36,12 +36,12 @@ const ValueProposition = ({ slice }: ValuePropositionProps) => {
         <div className="w-full overflow-hidden">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
             {/* Image - Left Side */}
-            <div className="w-full lg:w-1/2 flex-shrink-0">
-              <div className="w-full h-[280px] sm:h-[350px] md:h-[420px] lg:h-[480px] xl:h-[525px]">
+            <div className="w-full lg:w-[702px] flex-shrink-0">
+              <div className="w-full aspect-[702/525]">
                 {cards[activeIndex]?.card_image?.url ? (
                   <PrismicNextImage
                     field={cards[activeIndex].card_image}
-                    className="w-full h-full object-cover rounded-[10px]"
+                    className="w-full h-full object-contain rounded-[10px]"
                     fallbackAlt=""
                   />
                 ) : (
@@ -62,7 +62,7 @@ const ValueProposition = ({ slice }: ValuePropositionProps) => {
                   >
                     {/* Card Title */}
                     <h3
-                      className={`font-trap text-xl sm:text-2xl md:text-3xl lg:text-xl xl:text-2xl 2xl:text-[26px] font-semibold leading-[120%] transition-colors duration-300 ${
+                      className={`font-trap text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[120%] transition-colors duration-300 ${
                         activeIndex === index ? "text-black" : "text-[#8B9187]"
                       }`}
                       style={{
@@ -84,7 +84,7 @@ const ValueProposition = ({ slice }: ValuePropositionProps) => {
                       }`}
                     >
                       <div
-                        className="font-inter text-base md:text-lg lg:text-base xl:text-base 2xl:text-lg text-black/55 leading-[145%] [&_p]:m-0"
+                        className="font-inter text-base md:text-lg lg:text-[24px] text-black/55 leading-[145%] tracking-[-0.12px] [&_p]:m-0"
                         style={{
                           wordBreak: "break-word",
                           overflowWrap: "break-word",

@@ -54,11 +54,11 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
         {/* Two Column Layout */}
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-10">
           {/* Left - Image Section */}
-          <div className="w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[525px] rounded-[10px] overflow-hidden bg-[#F2F2F2] flex-shrink-0">
+          <div className="w-full lg:w-[702px] flex-shrink-0">
             {activeFeature.feature_image?.url && (
               <PrismicNextImage
                 field={activeFeature.feature_image}
-                className="w-full h-full object-cover"
+                className="w-full h-auto rounded-[10px]"
                 fallbackAlt=""
               />
             )}

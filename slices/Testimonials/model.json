@@ -54,6 +54,13 @@
             "label": "Author Title",
             "placeholder": "Head of Design"
           }
+        },
+        "youtube_url": {
+          "type": "Text",
+          "config": {
+            "label": "YouTube Video URL",
+            "placeholder": "https://www.youtube.com/watch?v=..."
+          }
         }
       },
       "items": {
@@ -93,11 +100,11 @@
             "placeholder": "CEO"
           }
         },
-        "video_url": {
-          "type": "Link",
+        "youtube_url": {
+          "type": "Text",
           "config": {
-            "label": "Video (optional)",
-            "select": "media"
+            "label": "YouTube Video URL",
+            "placeholder": "https://www.youtube.com/watch?v=..."
           }
         },
         "is_coming_soon": {

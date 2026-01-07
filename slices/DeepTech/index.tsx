@@ -49,20 +49,22 @@ const DeepTech = ({ slice }: DeepTechProps) => {
         {/* Content Row - Flexbox with proper constraints */}
         <div className="w-full flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-10 relative">
           {/* Left - Image */}
-          <div className="w-full lg:w-1/2 h-[280px] sm:h-[400px] lg:h-[525px] rounded-[10px] overflow-hidden bg-[#F2F2F2] flex-shrink-0">
+          <div className="w-full lg:w-[702px] flex-shrink-0">
             {slice.primary.image?.url ? (
               <PrismicNextImage
                 field={slice.primary.image as any}
-                className="w-full h-full object-cover"
+                className="w-full h-auto rounded-[10px]"
                 fallbackAlt=""
               />
             ) : (
-              <Image
-                src="/images/deep-tech-illustration.png"
-                alt="Document plans illustration"
-                fill
-                className="object-contain"
-              />
+              <div className="w-full aspect-[702/525] bg-[#F2F2F2] rounded-[10px] relative">
+                <Image
+                  src="/images/deep-tech-illustration.png"
+                  alt="Document plans illustration"
+                  fill
+                  className="object-contain"
+                />
+              </div>
             )}
           </div>
 

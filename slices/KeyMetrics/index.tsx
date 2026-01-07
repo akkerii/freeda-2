@@ -39,10 +39,12 @@ const KeyMetrics = ({ slice }: KeyMetricsProps) => {
       className="w-full bg-[#F2F2F2] py-[72px]"
     >
       <div className="max-w-[1250px] mx-auto px-5 md:px-10">
-        {/* Title - Trap SemiBold 50px, centered, title case */}
-        <h2 className="font-heading text-[32px] sm:text-[40px] lg:text-[50px] font-semibold text-black text-center leading-[110%] capitalize">
-          {slice.primary.title || "Key metrics"}
-        </h2>
+        {/* Title - Montserrat 50px, leading 1.1, centered */}
+        <div className="flex flex-col justify-center leading-[1.1] not-italic text-[50px] text-black text-center">
+          <h1 className="block mb-0 font-['Montserrat',sans-serif]">
+            {slice.primary.title || "Key metrics"}
+          </h1>
+        </div>
 
         {/* Cards Row - 3 cards, 20px gap */}
         <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-5 mt-[56px]">
@@ -60,14 +62,18 @@ const KeyMetrics = ({ slice }: KeyMetricsProps) => {
 
               {/* Text Content */}
               <div className="flex flex-col items-center gap-4 w-full">
-                {/* Title - Trap SemiBold 24px, black, centered */}
-                <h3 className="font-heading text-[24px] font-semibold text-black text-center leading-[120%]">
-                  {'step_title' in metric ? metric.step_title : metric.metric_title}
-                </h3>
-                {/* Description - Inter Regular 18px, 55% opacity, centered */}
-                <p className="font-sans text-[18px] font-normal text-black/55 text-center leading-normal">
-                  {'step_description' in metric ? metric.step_description : metric.metric_description}
-                </p>
+                {/* Title - Montserrat 36px, leading 1.2 */}
+                <div className="flex flex-col font-['Montserrat',sans-serif] justify-center leading-[1.2] not-italic text-[36px] text-black w-full">
+                  <h2 className="block text-center mb-0">
+                    {'step_title' in metric ? metric.step_title : metric.metric_title}
+                  </h2>
+                </div>
+                {/* Description - Inter Regular 18px, 55% opacity, tracking -0.12px */}
+                <div className="flex flex-col font-['Inter',sans-serif] font-normal justify-center leading-[0] not-italic text-[18px] text-[rgba(0,0,0,0.55)] tracking-[-0.12px] w-full">
+                  <p className="leading-normal text-center">
+                    {'step_description' in metric ? metric.step_description : metric.metric_description}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

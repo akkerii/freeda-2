@@ -8,6 +8,24 @@ import { PrismicNextImage } from "@prismicio/next";
 
 export type TestimonialsProps = SliceComponentProps<Content.TestimonialsSlice>;
 
+// Helper function to convert YouTube URL to embed URL
+function getYouTubeEmbedUrl(url: string): string | null {
+  if (!url) return null;
+
+  // Match various YouTube URL formats
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+  const match = url.match(regExp);
+  const videoId = match && match[2].length === 11 ? match[2] : null;
+
+  if (!videoId) return null;
+
+  // Check for timestamp parameter (t= or start=)
+  const timeMatch = url.match(/[?&](t|start)=(\d+)/);
+  const startTime = timeMatch ? timeMatch[2] : null;
+
+  return `https://www.youtube.com/embed/${videoId}${startTime ? `?start=${startTime}` : ''}`;
+}
+
 const Testimonials = ({ slice }: TestimonialsProps) => {
   // Track which testimonial is selected (0 = first card by default)
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -42,7 +60,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
       data-slice-variation={slice.variation}
       className="relative bg-white py-12 md:py-16"
     >
-      <div className="max-w-[1250px] mx-auto px-5 md:px-10">
+      <div className="w-full mx-auto px-5 md:px-10 lg:px-16 xl:px-24">
         {/* Title */}
         {primary.title && (
           <h2 className="font-trap text-3xl md:text-[38px] font-semibold leading-[1.16] text-black text-center mb-10 md:mb-14">
@@ -51,9 +69,9 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
         )}
 
         {/* Layout Container */}
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
-          {/* Main Featured Testimonial - Left */}
-          <article className="relative w-full lg:w-[28%] h-auto lg:h-[427px] bg-[#F2F2F2] rounded-[10px] p-8 flex flex-col gap-4 flex-shrink-0">
+        <div className="flex flex-col lg:flex-row gap-5 items-stretch">
+          {/* Featured Testimonial Card - Left */}
+          <article className="relative w-full lg:w-[380px] h-auto lg:min-h-[426px] bg-[#F2F2F2] rounded-[10px] p-6 flex flex-col gap-4 flex-shrink-0">
             {/* Company Logo */}
             {isFilled.image(activeTestimonial.logo) && (
               <div className="h-[31px] w-full max-w-[153px]">
@@ -67,7 +85,8 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
 
             {/* Quote */}
             {isFilled.richText(activeTestimonial.quote) && (
-              <div className="font-inter text-base text-black leading-[1.45] [&_p]:m-0 [&_p]:before:content-['\\201C'] [&_p]:before:text-[36px] [&_p]:before:leading-none">
+              <div className="font-inter text-sm text-black leading-[1.45] [&_p]:m-0">
+                <span className="text-[28px] leading-none">"</span>
                 <PrismicRichText field={activeTestimonial.quote} />
               </div>
             )}
@@ -87,7 +106,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
 
               {/* Author Name and Title */}
               {activeTestimonial.authorName && (
-                <p className="font-trap text-base font-semibold uppercase text-black m-0">
+                <p className="font-trap text-sm font-semibold uppercase text-black m-0">
                   {activeTestimonial.authorName}
                   {activeTestimonial.authorTitle && ` - ${activeTestimonial.authorTitle}`}
                 </p>
@@ -95,90 +114,33 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
             </div>
           </article>
 
-          {/* Center Card - Video or Image */}
-          <article className="relative w-full lg:flex-1 h-[200px] lg:h-[426px] bg-[#F2F2F2] rounded-[10px] overflow-hidden flex-shrink-0">
-            {/* Red Triangle Accent */}
-            <svg
-              className="absolute right-0 top-0 w-[100px] h-[100px] z-10"
-              viewBox="0 0 100 100"
-              fill="none"
-              preserveAspectRatio="none"
-            >
-              <path d="M100 0L100 100L0 0L100 0Z" fill="#F02C2C" />
-            </svg>
-
-            {/* Video or Placeholder */}
-            {isFilled.link(activeTestimonial.videoUrl) ? (
+          {/* Video - Center */}
+          <article className="relative w-full lg:flex-1 h-[250px] md:h-[350px] lg:min-h-[426px] bg-[#F2F2F2] rounded-[10px] overflow-hidden">
+            {/* YouTube Video Embed */}
+            {primary.youtube_url && getYouTubeEmbedUrl(primary.youtube_url) ? (
               <div className="absolute inset-0">
-                <video
-                  src={activeTestimonial.videoUrl.url}
-                  className="w-full h-full object-cover"
-                  controls
-                  preload="metadata"
+                <iframe
+                  src={getYouTubeEmbedUrl(primary.youtube_url)!}
+                  title="Testimonial Video"
+                  className="w-full h-full"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
                 />
               </div>
             ) : (
-              /* Placeholder with Play Icon */
               <div className="absolute inset-0 flex items-center justify-center">
                 <svg className="w-20 h-20 text-[#F02C2C]" viewBox="0 0 100 100" fill="currentColor">
                   <polygon points="30,20 30,80 80,50" />
                 </svg>
               </div>
             )}
-
-            {/* Company Logo */}
-            {isFilled.image(activeTestimonial.logo) && (
-              <div className="absolute right-[5%] bottom-8 h-[31px] w-[153px] z-10">
-                <PrismicNextImage
-                  field={activeTestimonial.logo}
-                  className="h-full w-auto object-contain object-right"
-                  fallbackAlt=""
-                />
-              </div>
-            )}
           </article>
 
           {/* Side Cards - Right Column - Clickable */}
-          <div className="flex flex-col gap-6 w-full lg:w-[28%] flex-shrink-0">
-            {/* First Card - Featured */}
-            <button
-              onClick={() => setSelectedIndex(0)}
-              className={`relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all cursor-pointer hover:bg-[#E0E0E0] ${
-                selectedIndex === 0 ? "bg-[#E0E0E0]" : "bg-[#EDEDED]"
-              }`}
-            >
-              {/* Company Logo */}
-              {items[0] && isFilled.image(items[0].company_logo) && (
-                <div className="h-[48px] w-[110px]">
-                  <PrismicNextImage
-                    field={items[0].company_logo}
-                    className="h-full w-auto object-contain object-left"
-                    fallbackAlt=""
-                  />
-                </div>
-              )}
-
-              {/* Red Dot */}
-              <div className="absolute right-[29px] top-[15px] w-[17px] h-[17px]">
-                <svg className="block size-full" fill="none" viewBox="0 0 17 17">
-                  <circle cx="8.5" cy="8.5" fill="#F02C2C" r="8.5" />
-                </svg>
-              </div>
-
-              {/* Coming Soon Text */}
-              {items[0]?.is_coming_soon && (
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 translate-x-[38px]">
-                  <p className="font-inter text-[13px] text-black/30 leading-[1.45] tracking-[-0.065px] text-center m-0">
-                    coming soon
-                  </p>
-                </div>
-              )}
-            </button>
-
-            {/* Other Testimonial Cards */}
-            {items.slice(1).map((item: any, idx: number) => {
-              const index = idx + 1;
-              return (
+          <div className="flex flex-col gap-5 w-full lg:w-[280px] flex-shrink-0">
+            {/* All Testimonial Cards */}
+            {items.map((item: any, index: number) => (
               <button
                 key={index}
                 onClick={() => setSelectedIndex(index)}
@@ -187,15 +149,17 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
                 }`}
               >
                 {/* Company Logo */}
-                {isFilled.image(item.company_logo) && (
-                  <div className="h-[48px] w-[110px]">
+                <div className="h-[48px] w-[110px]">
+                  {isFilled.image(item.company_logo) ? (
                     <PrismicNextImage
                       field={item.company_logo}
                       className="h-full w-auto object-contain object-left"
                       fallbackAlt=""
                     />
-                  </div>
-                )}
+                  ) : (
+                    <span className="text-sm text-black/50">No logo</span>
+                  )}
+                </div>
 
                 {/* Red Dot */}
                 <div className="absolute right-[29px] top-[15px] w-[17px] h-[17px]">
@@ -213,8 +177,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
                   </div>
                 )}
               </button>
-              );
-            })}
+            ))}
           </div>
         </div>
       </div>

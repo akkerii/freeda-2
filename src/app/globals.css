@@ -122,6 +122,10 @@ body {
   font-family: 'PP Frama', system-ui, -apple-system, sans-serif;
 }
 
+.font-mori {
+  font-family: 'PP Mori', system-ui, -apple-system, sans-serif;
+}
+
 /* Custom utility for hero heading */
 .hero-heading {
   font-family: var(--font-trap);
