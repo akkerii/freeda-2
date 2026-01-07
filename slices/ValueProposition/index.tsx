@@ -15,15 +15,15 @@ const ValueProposition = ({ slice }: ValuePropositionProps) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="w-full bg-white py-16 md:py-24 lg:py-32"
+      className="w-full bg-white py-12 md:py-20 lg:py-28"
     >
       <div className="max-w-[1250px] mx-auto px-5 md:px-10">
         {/* Section Header */}
-        <div className="text-center mb-14 md:mb-20">
-          <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-semibold leading-[110%] text-black max-w-[884px] mx-auto whitespace-pre-line">
+        <div className="text-center mb-10 md:mb-16 lg:mb-20">
+          <h2 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[54px] font-semibold leading-[110%] text-black max-w-[900px] mx-auto">
             {slice.primary.section_heading || "From plans & documents to decisions"}
           </h2>
-          <div className="mt-8 font-inter text-base md:text-lg text-black/65 leading-[145%] tracking-[-0.09px] max-w-[705px] mx-auto [&_p]:m-0">
+          <div className="mt-6 md:mt-8 font-inter text-base md:text-lg lg:text-xl text-black/65 leading-[145%] max-w-[750px] mx-auto [&_p]:m-0">
             {slice.primary.section_description && slice.primary.section_description.length > 0 ? (
               <PrismicRichText field={slice.primary.section_description} />
             ) : (
@@ -33,61 +33,70 @@ const ValueProposition = ({ slice }: ValuePropositionProps) => {
         </div>
 
         {/* Cards Section */}
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-0 items-center lg:items-stretch">
-          {/* Image - Left Side */}
-          <div className="w-full lg:w-[706px] h-[300px] sm:h-[400px] lg:h-[525px] flex-shrink-0">
-            {cards[activeIndex]?.card_image?.url ? (
-              <PrismicNextImage
-                field={cards[activeIndex].card_image}
-                className="w-full h-full object-cover rounded-[10px]"
-                fallbackAlt=""
-              />
-            ) : (
-              <div className="w-full h-full bg-[#F2F2F2] rounded-[10px]" />
-            )}
-          </div>
+        <div className="w-full overflow-hidden">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
+            {/* Image - Left Side */}
+            <div className="w-full lg:w-1/2 flex-shrink-0">
+              <div className="w-full h-[280px] sm:h-[350px] md:h-[420px] lg:h-[480px] xl:h-[525px]">
+                {cards[activeIndex]?.card_image?.url ? (
+                  <PrismicNextImage
+                    field={cards[activeIndex].card_image}
+                    className="w-full h-full object-cover rounded-[10px]"
+                    fallbackAlt=""
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#F2F2F2] rounded-[10px]" />
+                )}
+              </div>
+            </div>
 
-          {/* Cards - Right Side */}
-          <div className="w-full lg:flex-1 relative lg:pl-[111px]">
-            {/* Vertical Gradient Line */}
-            <div
-              className="hidden lg:block absolute left-[46px] top-0 w-[2px] h-[278px]"
-              style={{
-                background: "linear-gradient(to bottom, #EC0606 0%, rgba(255,255,255,0.1) 100%)"
-              }}
-            />
-
-            {/* Card List */}
-            <div className="flex flex-col gap-10">
-              {cards.map((card, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveIndex(index)}
-                  className="text-left w-full transition-all duration-300"
-                >
-                  {/* Card Title */}
-                  <h3
-                    className={`font-trap text-2xl sm:text-3xl lg:text-[36px] font-semibold leading-[120%] transition-colors duration-300 ${
-                      activeIndex === index ? "text-black" : "text-[#8B9187]"
-                    }`}
-                  >
-                    {card.card_title}
-                  </h3>
-
-                  {/* Card Description - Only show for active card */}
+            {/* Cards - Right Side */}
+            <div className="w-full lg:w-1/2 flex-shrink-0 overflow-hidden">
+              {/* Card List */}
+              <div className="flex flex-col gap-6 md:gap-8 lg:gap-10">
+                {cards.map((card, index) => (
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      activeIndex === index
-                        ? "max-h-[200px] opacity-100 mt-6"
-                        : "max-h-0 opacity-0 mt-0"
-                    }`}
+                    key={index}
+                    onClick={() => setActiveIndex(index)}
+                    className="text-left w-full transition-all duration-300 cursor-pointer"
                   >
-                    <div className="font-inter text-lg md:text-xl lg:text-2xl text-black/55 leading-[121%] tracking-[-0.12px] [&_p]:m-0">
-                      <PrismicRichText field={card.card_description} />
+                    {/* Card Title */}
+                    <h3
+                      className={`font-trap text-xl sm:text-2xl md:text-3xl lg:text-xl xl:text-2xl 2xl:text-[26px] font-semibold leading-[120%] transition-colors duration-300 ${
+                        activeIndex === index ? "text-black" : "text-[#8B9187]"
+                      }`}
+                      style={{
+                        wordBreak: "break-word",
+                        overflowWrap: "break-word",
+                        hyphens: "auto",
+                        maxWidth: "100%"
+                      }}
+                    >
+                      {card.card_title}
+                    </h3>
+
+                    {/* Card Description - Only show for active card */}
+                    <div
+                      className={`overflow-hidden transition-all duration-300 ${
+                        activeIndex === index
+                          ? "max-h-[300px] opacity-100 mt-4 md:mt-6"
+                          : "max-h-0 opacity-0 mt-0"
+                      }`}
+                    >
+                      <div
+                        className="font-inter text-base md:text-lg lg:text-base xl:text-base 2xl:text-lg text-black/55 leading-[145%] [&_p]:m-0"
+                        style={{
+                          wordBreak: "break-word",
+                          overflowWrap: "break-word",
+                          maxWidth: "100%"
+                        }}
+                      >
+                        <PrismicRichText field={card.card_description} />
+                      </div>
                     </div>
                   </div>
-                </button>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>

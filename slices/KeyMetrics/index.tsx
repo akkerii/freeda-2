@@ -38,18 +38,18 @@ const KeyMetrics = ({ slice }: KeyMetricsProps) => {
       data-slice-variation={slice.variation}
       className="w-full bg-[#F2F2F2] py-[72px]"
     >
-      <div className="max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-0">
+      <div className="max-w-[1250px] mx-auto px-5 md:px-10">
         {/* Title - Trap SemiBold 50px, centered, title case */}
         <h2 className="font-heading text-[32px] sm:text-[40px] lg:text-[50px] font-semibold text-black text-center leading-[110%] capitalize">
           {slice.primary.title || "Key metrics"}
         </h2>
 
         {/* Cards Row - 3 cards, 20px gap */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-5 mt-[56px]">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-5 mt-[56px]">
           {metrics.map((metric, index) => (
             <div
               key={index}
-              className="flex flex-col items-center gap-8 w-full md:w-[343px] md:min-w-[336px] md:max-w-[388px]"
+              className="flex flex-col items-center gap-8 w-full md:flex-1 md:max-w-[343px]"
             >
               {/* Metric Box - 143x143px, dark bg, rounded 5px */}
               <div className="w-[143px] h-[143px] bg-[#202020] rounded-[5px] flex items-center justify-center">

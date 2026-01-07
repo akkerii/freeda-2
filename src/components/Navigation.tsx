@@ -75,7 +75,7 @@ export default function Navigation({ theme = "light" }: NavigationProps) {
             fill="#F02C2C"
           />
         </svg>
-        <span className={`font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] ${logoTextColor} whitespace-nowrap`}>
+        <span className={`hidden xl:block font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] ${logoTextColor} whitespace-nowrap`}>
           Freeda.
         </span>
       </a>

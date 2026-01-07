@@ -37,11 +37,9 @@ type HeaderTextProps = {
 
 function HeaderText({ text }: HeaderTextProps) {
   return (
-    <div className="content-stretch flex items-start pb-[16px] pt-0 px-0 relative shrink-0 w-full">
-      <div className="flex flex-col font-['Trap:Semi_Bold',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-black text-nowrap tracking-[-0.08px]">
-        <p className="leading-[1.45]">{text}</p>
-      </div>
-    </div>
+    <h3 className="font-heading text-sm md:text-base font-semibold text-black leading-[1.45] tracking-[-0.08px] mb-2">
+      {text}
+    </h3>
   );
 }
 
@@ -93,38 +91,39 @@ const Footer = ({ slice }: FooterProps) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="content-stretch flex flex-col gap-[72px] items-center relative w-full bg-white"
+      className="content-stretch flex flex-col items-center relative w-full bg-white px-5 md:px-10 py-12 md:py-16 lg:py-0"
     >
       {/* Footer Section */}
-      <div className="h-[657px] relative shrink-0 w-[1283.64px] max-w-full">
-        <div className="absolute contents left-0 top-0">
+      <div className="relative w-full max-w-[1250px] overflow-hidden min-h-[400px] lg:min-h-[657px]">
+        {/* Background Decorative Elements - Desktop Only */}
+        <div className="absolute left-0 top-0 w-full h-full pointer-events-none">
           {/* Freeda X Logo */}
-          <div className="absolute h-[282.266px] left-0 right-[78.01%] top-[26.88px] hidden lg:block">
+          <div className="absolute h-[282.266px] left-0 right-[78.01%] top-[26.88px] hidden xl:block">
             <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 282.266 282.266">
               <path d={svgPaths.logo} fill="#EDEDED" />
             </svg>
           </div>
           {/* Freeda. Text */}
-          <div className="absolute flex flex-col font-['PP_Frama:Regular',sans-serif] h-[336.031px] justify-center leading-[0] left-[389.8px] not-italic text-[#ededed] text-[270.169px] top-[168.02px] tracking-[-13.5085px] -translate-y-1/2 w-[893.843px] hidden lg:flex">
-            <p className="leading-[normal]">Freeda.</p>
+          <div className="absolute flex flex-col font-['PP_Frama:Regular',sans-serif] justify-center leading-[0] not-italic text-[#ededed] tracking-[-0.05em] -translate-y-1/2 hidden xl:flex xl:text-[220px] xl:left-[30%] 2xl:text-[270px] 2xl:left-[389.8px] top-[168.02px]">
+            <p className="leading-[normal] whitespace-nowrap">Freeda.</p>
           </div>
         </div>
 
         {/* Footer Content Box */}
-        <footer className="absolute bg-[rgba(242,242,242,0.4)] content-stretch flex items-center justify-center left-px overflow-clip pb-[120px] pt-0 px-[64px] rounded-[10px] top-[168px] w-[1280px] max-w-full">
-          <div className="basis-0 content-stretch flex flex-col lg:flex-row gap-[56px] lg:gap-[120px] grow items-start min-h-px min-w-px px-0 py-[80px] relative shrink-0">
+        <footer className="relative lg:absolute bg-[rgba(242,242,242,0.4)] w-full lg:left-0 lg:top-[168px] rounded-[10px] px-6 md:px-8 lg:px-12 py-12 md:py-16 lg:pb-[120px] lg:pt-[80px]">
+          <div className="flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[120px] items-start w-full">
             {/* Left Content */}
-            <div className="basis-0 content-stretch flex flex-col gap-[56px] grow items-start min-h-px min-w-px relative shrink-0">
-              {/* Text */}
-              <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
-                <div className="h-[35px] shrink-0 w-[100px]" />
-                <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[16px] text-[rgba(0,0,0,0.55)] tracking-[-0.08px] w-[min-content]">
-                  <p className="leading-[1.45]">{slice.primary.company_tagline || "Descriptive line about what your company does."}</p>
-                </div>
+            <div className="flex flex-col gap-8 md:gap-10 lg:gap-[56px] w-full lg:flex-1">
+              {/* Logo placeholder and tagline */}
+              <div className="flex flex-col gap-2">
+                <div className="h-[35px] w-[100px]" />
+                <p className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px]">
+                  {slice.primary.company_tagline || "Descriptive line about what your company does."}
+                </p>
               </div>
 
               {/* Social links */}
-              <nav className="content-stretch cursor-pointer flex gap-[24px] items-center p-0 relative shrink-0">
+              <nav className="flex gap-6 items-center">
                 <SocialLink>
                   <g clipPath="url(#clip0_footer_ig)">
                     <path d={svgPaths.instagram} fill="black" fillOpacity="0.45" />
@@ -155,7 +154,7 @@ const Footer = ({ slice }: FooterProps) => {
             </div>
 
             {/* Navigation Columns */}
-            <div className="content-stretch flex flex-wrap lg:flex-nowrap gap-[40px] items-start relative shrink-0">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 w-full lg:w-auto">
               {columnOrder.map((columnName) => {
                 const prismicLinks = groupedLinks[columnName] || [];
                 const fallbackLinks = fallbackNavData[columnName] || [];
@@ -164,16 +163,16 @@ const Footer = ({ slice }: FooterProps) => {
                 if (prismicLinks.length === 0 && !usesFallback) return null;
 
                 return (
-                  <nav key={columnName} className="content-stretch flex flex-col gap-[8px] items-start justify-center p-0 relative shrink-0 w-[130px]">
+                  <nav key={columnName} className="flex flex-col gap-2">
                     <HeaderText text={columnName} />
                     {hasNavData ? (
                       prismicLinks.map((link, j) => (
                         <PrismicNextLink
                           key={j}
                           field={link.link_url}
-                          className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-[rgba(0,0,0,0.55)] tracking-[-0.08px] w-full hover:text-black transition-colors"
+                          className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px] hover:text-black transition-colors"
                         >
-                          <p className="leading-[1.45]">{link.link_text}</p>
+                          {link.link_text}
                         </PrismicNextLink>
                       ))
                     ) : (
@@ -181,9 +180,9 @@ const Footer = ({ slice }: FooterProps) => {
                         <a
                           key={j}
                           href={link.url}
-                          className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-[rgba(0,0,0,0.55)] tracking-[-0.08px] w-full hover:text-black transition-colors"
+                          className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px] hover:text-black transition-colors"
                         >
-                          <p className="leading-[1.45]">{link.text}</p>
+                          {link.text}
                         </a>
                       ))
                     )}

@@ -46,10 +46,10 @@ const DeepTech = ({ slice }: DeepTechProps) => {
           </p>
         </div>
 
-        {/* Content Row - Figma: flex, gap 111px, space-between */}
-        <div className="w-full flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 lg:gap-0 relative">
-          {/* Left - Image - Figma: 706x525, rounded-10px */}
-          <div className="w-full lg:w-[706px] h-[280px] sm:h-[400px] lg:h-[525px] rounded-[10px] overflow-hidden bg-[#F2F2F2] shrink-0 relative">
+        {/* Content Row - Flexbox with proper constraints */}
+        <div className="w-full flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-10 relative">
+          {/* Left - Image */}
+          <div className="w-full lg:w-1/2 h-[280px] sm:h-[400px] lg:h-[525px] rounded-[10px] overflow-hidden bg-[#F2F2F2] flex-shrink-0">
             {slice.primary.image?.url ? (
               <PrismicNextImage
                 field={slice.primary.image as any}
@@ -66,13 +66,13 @@ const DeepTech = ({ slice }: DeepTechProps) => {
             )}
           </div>
 
-          {/* Vertical Gradient Line - Figma: red gradient, positioned between columns */}
-          <div className="hidden lg:block absolute left-[706px] xl:left-[730px] top-0 h-[278px] w-[2px]">
+          {/* Vertical Gradient Line */}
+          <div className="hidden lg:block flex-shrink-0 h-[278px] w-[2px] relative">
             <div className="w-full h-full bg-gradient-to-b from-[#EC0606] to-white/10" />
           </div>
 
-          {/* Right - Content - Figma: 433px width, gap 40px */}
-          <div className="w-full lg:w-[433px] flex flex-col gap-8 lg:gap-10 lg:pl-12 xl:pl-16">
+          {/* Right - Content */}
+          <div className="w-full lg:flex-1 flex flex-col gap-8 lg:gap-10 overflow-hidden">
             {/* Main Content Block - Figma: gap 24px */}
             <div className="flex flex-col gap-5 md:gap-6">
               {/* Content Title - Figma: Trap 36px, semibold */}

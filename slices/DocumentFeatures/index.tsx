@@ -52,20 +52,20 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
         </div>
 
         {/* Two Column Layout */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 xl:gap-[111px]">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-10">
           {/* Left - Image Section */}
-          <div className="relative w-full max-w-[706px] h-[300px] sm:h-[400px] lg:h-[525px] shrink-0">
+          <div className="w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[525px] rounded-[10px] overflow-hidden bg-[#F2F2F2] flex-shrink-0">
             {activeFeature.feature_image?.url && (
               <PrismicNextImage
                 field={activeFeature.feature_image}
-                className="w-full h-full object-cover rounded-[10px]"
+                className="w-full h-full object-cover"
                 fallbackAlt=""
               />
             )}
           </div>
 
           {/* Vertical Red Line with Dynamic Gradient */}
-          <div className="relative w-[2px] h-[200px] lg:h-[278px] shrink-0">
+          <div className="hidden lg:block flex-shrink-0 w-[2px] h-[278px] relative">
             <div
               className="absolute inset-0 transition-all duration-500 ease-in-out"
               style={{
@@ -78,7 +78,7 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
           </div>
 
           {/* Right - Content */}
-          <div className="w-full lg:w-[433px] flex flex-col gap-8 lg:gap-10 shrink-0">
+          <div className="w-full lg:flex-1 flex flex-col gap-8 lg:gap-10 overflow-hidden">
             {/* Main Feature - Clickable */}
             <div className="flex flex-col gap-4 md:gap-6">
               {primary.main_feature_title && (

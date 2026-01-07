@@ -42,7 +42,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
       data-slice-variation={slice.variation}
       className="relative bg-white py-12 md:py-16"
     >
-      <div className="max-w-[1432px] mx-auto px-5 md:px-6">
+      <div className="max-w-[1250px] mx-auto px-5 md:px-10">
         {/* Title */}
         {primary.title && (
           <h2 className="font-trap text-3xl md:text-[38px] font-semibold leading-[1.16] text-black text-center mb-10 md:mb-14">
@@ -51,9 +51,9 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
         )}
 
         {/* Layout Container */}
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start justify-center">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
           {/* Main Featured Testimonial - Left */}
-          <article className="relative w-full lg:w-[343px] h-auto lg:h-[427px] bg-[#F2F2F2] rounded-[10px] p-8 flex flex-col gap-4 shrink-0">
+          <article className="relative w-full lg:w-[28%] h-auto lg:h-[427px] bg-[#F2F2F2] rounded-[10px] p-8 flex flex-col gap-4 flex-shrink-0">
             {/* Company Logo */}
             {isFilled.image(activeTestimonial.logo) && (
               <div className="h-[31px] w-full max-w-[153px]">
@@ -96,7 +96,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
           </article>
 
           {/* Center Card - Video or Image */}
-          <article className="relative w-full lg:w-[706px] h-[200px] lg:h-[426px] bg-[#F2F2F2] rounded-[10px] overflow-hidden shrink-0">
+          <article className="relative w-full lg:flex-1 h-[200px] lg:h-[426px] bg-[#F2F2F2] rounded-[10px] overflow-hidden flex-shrink-0">
             {/* Red Triangle Accent */}
             <svg
               className="absolute right-0 top-0 w-[100px] h-[100px] z-10"
@@ -139,7 +139,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
           </article>
 
           {/* Side Cards - Right Column - Clickable */}
-          <div className="flex flex-col gap-6 w-full lg:w-[343px] shrink-0">
+          <div className="flex flex-col gap-6 w-full lg:w-[28%] flex-shrink-0">
             {/* First Card - Featured */}
             <button
               onClick={() => setSelectedIndex(0)}

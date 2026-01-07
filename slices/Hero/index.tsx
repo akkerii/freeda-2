@@ -126,7 +126,7 @@ const Hero = ({ slice }: HeroProps) => {
               fill="#F02C2C"
             />
           </svg>
-          <span className="font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-[#0E0E0E] whitespace-nowrap">
+          <span className="hidden xl:block font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-[#0E0E0E] whitespace-nowrap">
             {slice.primary.logo_text || "Freeda."}
           </span>
         </a>
@@ -141,7 +141,7 @@ const Hero = ({ slice }: HeroProps) => {
       </div>
 
       {/* Main Container */}
-      <div className="relative z-10 max-w-[1512px] mx-auto px-5 md:px-10">
+      <div className="relative z-10 max-w-[1250px] mx-auto px-5 md:px-10">
         {/* Hero Content */}
         <div className="flex flex-col items-center text-center pt-8 md:pt-12 lg:pt-16 xl:pt-20">
           {/* Title */}
