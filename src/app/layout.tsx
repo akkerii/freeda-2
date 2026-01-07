@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="overflow-x-hidden">
       <head>
         <script
           async
@@ -38,7 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${spaceMono.variable} antialiased`}
+        className={`${inter.variable} ${spaceMono.variable} antialiased overflow-x-hidden`}
         suppressHydrationWarning
       >
         {children}

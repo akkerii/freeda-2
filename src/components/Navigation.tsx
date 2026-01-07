@@ -28,7 +28,7 @@ export default function Navigation({ theme = "light" }: NavigationProps) {
   return (
     <div className="absolute top-0 left-0 right-0 z-[9999] flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
       {/* Left: Navigation */}
-      <nav className="hidden md:flex items-center gap-8">
+      <nav className="hidden md:flex items-center gap-8 z-10">
         {/* Applications Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
@@ -61,7 +61,7 @@ export default function Navigation({ theme = "light" }: NavigationProps) {
       </nav>
 
       {/* Center: Logo */}
-      <a href="/" className="flex items-center gap-3 md:gap-4 no-underline hover:opacity-80 transition-opacity absolute left-1/2 -translate-x-1/2">
+      <a href="/" className="flex items-center gap-3 md:gap-4 no-underline hover:opacity-80 transition-opacity absolute left-1/2 -translate-x-1/2 z-0 pointer-events-auto">
         <svg
           width="42"
           height="42"
@@ -83,7 +83,7 @@ export default function Navigation({ theme = "light" }: NavigationProps) {
       {/* Right: Contact Button */}
       <a
         href="/contact"
-        className={`hidden sm:flex items-center justify-center px-4 py-3 ${buttonBg} border-2 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] ${textColor} no-underline transition-colors`}
+        className={`hidden sm:flex items-center justify-center px-4 py-3 ${buttonBg} border-2 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] ${textColor} no-underline transition-colors z-10`}
       >
         Discuss a project
       </a>

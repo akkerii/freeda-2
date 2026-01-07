@@ -29,49 +29,49 @@ const Hero = ({ slice }: HeroProps) => {
       className="relative w-full h-[700px] sm:h-[800px] md:h-[900px] xl:h-[982px] bg-[#F2F2F2] overflow-hidden"
     >
       {/* Vector 5 - Left Vertical Line (animated LED effect going up) */}
-      <div className="absolute left-[28%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-20 hero-line-left" />
+      <div className="absolute left-[28%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-[1] hero-line-left" />
 
       {/* Vector 7 - Right Vertical Line (animated LED effect going down) */}
-      <div className="absolute right-[26%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-20 hero-line-right" />
+      <div className="absolute right-[26%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-[1] hero-line-right" />
 
       {/* Decorative Red Dots with "12300" Labels */}
       {/* Top Left - near Vector 5 (moved up to avoid title overlap) */}
-      <div className="absolute left-[28%] top-[10%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-1">
+      <div className="absolute left-[28%] top-[10%] hidden lg:flex items-start gap-2 pointer-events-none z-[1] -translate-x-[2.5px] hero-number-left-1">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
 
       {/* Middle Left - near Vector 5 */}
-      <div className="absolute left-[28%] top-[60%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-2">
+      <div className="absolute left-[28%] top-[60%] hidden lg:flex items-start gap-2 pointer-events-none z-[1] -translate-x-[2.5px] hero-number-left-2">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
 
       {/* Bottom Left - near Vector 5 */}
-      <div className="absolute left-[28%] top-[70.5%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-3">
+      <div className="absolute left-[28%] top-[70.5%] hidden lg:flex items-start gap-2 pointer-events-none z-[1] -translate-x-[2.5px] hero-number-left-3">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
 
       {/* Far Left Bottom */}
-      <div className="absolute left-[15%] top-[81%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-4">
+      <div className="absolute left-[15%] top-[81%] hidden lg:flex items-start gap-2 pointer-events-none z-[1] -translate-x-[2.5px] hero-number-left-4">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
 
       {/* Top Right - dot at top level of number */}
-      <div className="absolute right-[26%] top-[14%] hidden lg:flex items-start gap-2 pointer-events-none z-20 translate-x-[calc(100%-2.75px)] hero-number-right-1">
+      <div className="absolute right-[26%] top-[14%] hidden lg:flex items-start gap-2 pointer-events-none z-[1] translate-x-[calc(100%-2.75px)] hero-number-right-1">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
 
       {/* Upper Middle Right - number centered on line */}
-      <div className="absolute right-[26%] top-[27%] hidden lg:flex items-center pointer-events-none z-20 translate-x-[28%] hero-number-right-2">
+      <div className="absolute right-[26%] top-[27%] hidden lg:flex items-center pointer-events-none z-[1] translate-x-[28%] hero-number-right-2">
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
 
       {/* Middle Right - dot at top level of number */}
-      <div className="absolute right-[26%] top-[60%] hidden lg:flex items-start gap-2 pointer-events-none z-20 translate-x-[200%] hero-number-right-3">
+      <div className="absolute right-[26%] top-[60%] hidden lg:flex items-start gap-2 pointer-events-none z-[1] translate-x-[200%] hero-number-right-3">
         <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
         <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
       </div>
@@ -79,7 +79,7 @@ const Hero = ({ slice }: HeroProps) => {
       {/* Header - Full width */}
       <div className="relative z-[9999] flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
         {/* Left: Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-8 z-10">
           {/* Applications Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
@@ -112,7 +112,7 @@ const Hero = ({ slice }: HeroProps) => {
         </nav>
 
         {/* Center: Logo */}
-        <a href="/" className="flex items-center gap-3 md:gap-4 no-underline hover:opacity-80 transition-opacity absolute left-1/2 -translate-x-1/2">
+        <a href="/" className="flex items-center gap-3 md:gap-4 no-underline hover:opacity-80 transition-opacity absolute left-1/2 -translate-x-1/2 z-0">
           <svg
             width="42"
             height="42"
@@ -134,7 +134,7 @@ const Hero = ({ slice }: HeroProps) => {
         {/* Right: Contact Button */}
         <PrismicNextLink
           field={slice.primary.header_button_link}
-          className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-black no-underline hover:bg-black/5 transition-colors"
+          className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-black no-underline hover:bg-black/5 transition-colors z-10"
         >
           {slice.primary.header_button_text || "Discuss a project"}
         </PrismicNextLink>
