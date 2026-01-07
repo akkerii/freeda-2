@@ -87,11 +87,11 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
-  const cards = slice.primary.cards || [];
+  const cards = slice.primary.cards as any[] || [];
 
   if (cards.length === 0) return null;
 
-  const selectedCard = cards[selectedIndex];
+  const selectedCard = cards[selectedIndex] as any;
   const cardsPerView = 2;
   const maxSlide = Math.max(0, cards.length - cardsPerView);
 

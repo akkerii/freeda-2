@@ -35,6 +35,18 @@
 				"__TYPE__": "FieldContent",
 				"value": "Freeda is designed for teams dealing with complex projects, multiple stakeholders and regulatory constraints. We don't just deliver analyses. We help structure how risk is managed at the design stage.",
 				"type": "Text"
+			},
+			"button_text": {
+				"__TYPE__": "FieldContent",
+				"value": "→ Read More",
+				"type": "Text"
+			},
+			"button_link": {
+				"__TYPE__": "LinkContent",
+				"value": {
+					"link_type": "Web",
+					"url": "#"
+				}
 			}
 		},
 		"items": []

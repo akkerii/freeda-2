@@ -1,7 +1,7 @@
 "use client";
 
 import { FC, useState, useEffect } from "react";
-import { Content, isFilled } from "@prismicio/client";
+import { isFilled } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 import { createClient } from "@/prismicio";
@@ -10,8 +10,7 @@ import clsx from "clsx";
 /**
  * Props for `LatestUseCases`.
  */
-export type LatestUseCasesProps =
-  SliceComponentProps<Content.LatestUseCasesSlice>;
+export type LatestUseCasesProps = SliceComponentProps<any>;
 
 /**
  * Component for "LatestUseCases" Slices.

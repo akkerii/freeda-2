@@ -2,9 +2,17 @@
 
 import { useState, useRef, useEffect } from "react";
 
-export default function Navigation() {
+interface NavigationProps {
+  theme?: "light" | "dark";
+}
+
+export default function Navigation({ theme = "light" }: NavigationProps) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const textColor = theme === "dark" ? "text-white" : "text-black";
+  const logoTextColor = theme === "dark" ? "text-white" : "text-[#0E0E0E]";
+  const buttonBg = theme === "dark" ? "bg-white/10 border-white/15 hover:bg-white/20" : "bg-[#F2F2F2] border-black/15 hover:bg-black/5";
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -18,14 +26,14 @@ export default function Navigation() {
   }, []);
 
   return (
-    <div className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
+    <div className="absolute top-0 left-0 right-0 z-[9999] flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
       {/* Left: Navigation */}
       <nav className="hidden md:flex items-center gap-8">
         {/* Applications Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity flex items-center gap-1"
+            className={`font-mono text-[16px] leading-[145%] ${textColor} no-underline hover:opacity-70 transition-opacity flex items-center gap-1`}
           >
             Applications
             <svg className={`w-4 h-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,7 +42,7 @@ export default function Navigation() {
           </button>
           {/* Dropdown Menu */}
           {isDropdownOpen && (
-            <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50">
+            <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-[10000]">
               <a href="/case-study" className="block px-4 py-3 font-mono text-[14px] text-black no-underline hover:bg-gray-100 rounded-t-lg transition-colors">
                 Case Study
               </a>
@@ -44,10 +52,10 @@ export default function Navigation() {
             </div>
           )}
         </div>
-        <a href="/working-with-freeda" className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity">
+        <a href="/working-with-freeda" className={`font-mono text-[16px] leading-[145%] ${textColor} no-underline hover:opacity-70 transition-opacity`}>
           Working with Freeda
         </a>
-        <a href="/resources" className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity">
+        <a href="/resources" className={`font-mono text-[16px] leading-[145%] ${textColor} no-underline hover:opacity-70 transition-opacity`}>
           Resources
         </a>
       </nav>
@@ -67,7 +75,7 @@ export default function Navigation() {
             fill="#F02C2C"
           />
         </svg>
-        <span className="font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] text-[#0E0E0E] whitespace-nowrap">
+        <span className={`font-frama text-2xl md:text-3xl lg:text-[40px] font-normal tracking-[-2px] ${logoTextColor} whitespace-nowrap`}>
           Freeda.
         </span>
       </a>
@@ -75,7 +83,7 @@ export default function Navigation() {
       {/* Right: Contact Button */}
       <a
         href="/contact"
-        className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-black no-underline hover:bg-black/5 transition-colors"
+        className={`hidden sm:flex items-center justify-center px-4 py-3 ${buttonBg} border-2 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] ${textColor} no-underline transition-colors`}
       >
         Discuss a project
       </a>

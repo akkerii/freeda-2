@@ -1,13 +1,11 @@
 import { FC } from "react";
-import { Content } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText, PrismicText } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `ConstructionExpertise`.
  */
-export type ConstructionExpertiseProps =
-  SliceComponentProps<Content.ConstructionExpertiseSlice>;
+export type ConstructionExpertiseProps = SliceComponentProps<any>;
 
 /**
  * Component for "ConstructionExpertise" Slices.
@@ -35,7 +33,7 @@ const ConstructionExpertise: FC<ConstructionExpertiseProps> = ({ slice }) => {
 
       {/* Cards */}
       <div className="flex gap-[20px] items-center justify-center w-full">
-        {slice.primary.cards.map((item, index) => (
+        {slice.primary.cards.map((item: any, index: number) => (
           <div
             key={index}
             className="flex flex-col gap-[32px] items-start max-w-[388px] min-w-[336px] relative rounded-[8px] shrink-0 w-[343px]"
@@ -48,6 +46,7 @@ const ConstructionExpertise: FC<ConstructionExpertiseProps> = ({ slice }) => {
                     field={item.card_image}
                     className="absolute inset-0 w-full h-full object-cover rounded-[10px]"
                     imgixParams={{ sat: -100 }}
+                    fallbackAlt=""
                   />
                 </div>
               )}

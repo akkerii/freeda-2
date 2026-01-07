@@ -14,7 +14,8 @@ export type CaseStudyDetailsProps =
  * Alternating image/text sections for case study details
  */
 const CaseStudyDetails: FC<CaseStudyDetailsProps> = ({ slice }) => {
-  const sections = slice.primary.sections || [];
+  const primary = slice.primary as any;
+  const sections = primary.sections || [];
 
   return (
     <section
@@ -26,11 +27,11 @@ const CaseStudyDetails: FC<CaseStudyDetailsProps> = ({ slice }) => {
         {/* Title Section */}
         <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full max-w-[1087px]">
           {/* Section Title */}
-          {isFilled.richText(slice.primary.section_title) && (
+          {isFilled.richText(primary.section_title) && (
             <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
               <div className="flex flex-col font-trap font-semibold justify-center leading-[1.1] not-italic relative shrink-0 text-[50px] text-black text-center tracking-[-1.25px] max-w-[1064px]">
                 <PrismicRichText
-                  field={slice.primary.section_title}
+                  field={primary.section_title}
                   components={{
                     heading1: ({ children }) => (
                       <h1 className="block mb-0">{children}</h1>
@@ -42,10 +43,10 @@ const CaseStudyDetails: FC<CaseStudyDetailsProps> = ({ slice }) => {
           )}
 
           {/* Section Description */}
-          {isFilled.richText(slice.primary.section_description) && (
+          {isFilled.richText(primary.section_description) && (
             <div className="flex flex-col font-inter font-normal justify-center leading-[0] not-italic relative shrink-0 text-[18px] text-[rgba(0,0,0,0.65)] text-center tracking-[-0.09px] max-w-[705px]">
               <PrismicRichText
-                field={slice.primary.section_description}
+                field={primary.section_description}
                 components={{
                   paragraph: ({ children }) => (
                     <p className="leading-[1.45] m-0">{children}</p>

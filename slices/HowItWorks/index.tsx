@@ -92,21 +92,17 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
                   </div>
                 </div>
 
-                {/* Icon Container - Bottom Left */}
-                <div
-                  className="absolute bottom-0 left-0 w-[121px] h-[122px] bg-[#202020] flex items-center justify-center"
-                  style={{ borderRadius: "0 10px 0 10px" }}
-                >
-                  {/* Icon */}
-                  {item.icon?.url && (
+                {/* Icon at Bottom Left */}
+                {item.icon?.url && (
+                  <div className="absolute bottom-0 left-0">
                     <PrismicNextImage
                       field={item.icon}
-                      className="w-[70px] h-[70px] object-contain"
-                      style={{ filter: "brightness(0) invert(1)" }}
+                      className="w-[120px] h-[120px] object-contain"
                       fallbackAlt=""
+                      style={{ filter: 'none' }}
                     />
-                  )}
-                </div>
+                  </div>
+                )}
               </article>
             ))}
           </div>

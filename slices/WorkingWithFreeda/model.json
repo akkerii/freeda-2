@@ -33,6 +33,20 @@
             "label": "Description",
             "placeholder": "Freeda is designed for teams dealing with complex projects..."
           }
+        },
+        "button_text": {
+          "type": "Text",
+          "config": {
+            "label": "Button Text",
+            "placeholder": "→ Read More"
+          }
+        },
+        "button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Button Link",
+            "placeholder": ""
+          }
         }
       }
     }

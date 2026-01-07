@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 
 export const components = {
+  articles: dynamic(() => import("./Articles")),
   case_study_cards: dynamic(() => import("./CaseStudyCards")),
   case_study_details: dynamic(() => import("./CaseStudyDetails")),
   case_study_hero: dynamic(() => import("./CaseStudyHero")),
@@ -21,6 +22,9 @@ export const components = {
   key_metrics: dynamic(() => import("./KeyMetrics")),
   latest_use_cases: dynamic(() => import("./LatestUseCases")),
   logo_cloud: dynamic(() => import("./LogoCloud")),
+  newsroom: dynamic(() => import("./Newsroom")),
+  resources_hero: dynamic(() => import("./ResourcesHero")),
+  short_video: dynamic(() => import("./ShortVideo")),
   technology_cards: dynamic(() => import("./TechnologyCards")),
   technology_details: dynamic(() => import("./TechnologyDetails")),
   testimonials: dynamic(() => import("./Testimonials")),

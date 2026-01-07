@@ -1,13 +1,11 @@
 import { FC } from "react";
-import { Content } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `TechnologyDetails`.
  */
-export type TechnologyDetailsProps =
-  SliceComponentProps<Content.TechnologyDetailsSlice>;
+export type TechnologyDetailsProps = SliceComponentProps<any>;
 
 /**
  * Component for "TechnologyDetails" Slices.
@@ -20,7 +18,7 @@ const TechnologyDetails: FC<TechnologyDetailsProps> = ({ slice }) => {
       className="bg-white flex gap-[47px] items-center w-[1250px] mx-auto"
     >
       {/* Images */}
-      {slice.primary.images.map((item, index) => (
+      {slice.primary.images.map((item: any, index: number) => (
         <div
           key={index}
           className={`relative rounded-[5px] shrink-0 ${

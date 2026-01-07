@@ -20,22 +20,10 @@ const CaseStudyHero: FC<CaseStudyHeroProps> = ({ slice }) => {
   return (
     <div className="bg-[#202020] relative w-full h-[977px]" data-name="Hero">
       {/* Navigation */}
-      <Navigation />
+      <Navigation theme="dark" />
       <div className="absolute left-0 mix-blend-lighten size-[712px] top-[131px]" data-name="ChatGPT Image 2 déc. 2025, 16_50_59 2">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="" className="absolute left-0 max-w-none size-full top-0" src="/images/6c7c028e74db5ea2c485a653344802bd08faf5a5.png" />
-        </div>
-      </div>
-      <div className="absolute contents left-[calc(50%+0.5px)] top-[48px] translate-x-[-50%]">
-        <div className="absolute h-[42px] left-[43.72%] right-[53.51%] top-[52px]" data-name="Layer 1">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 42 42">
-            <g id="Layer 1">
-              <path d={svgPaths.p8198700} fill="var(--fill-0, #EC0606)" id="shape013" />
-            </g>
-          </svg>
-        </div>
-        <div className="absolute flex flex-col font-['PP_Frama:Regular',sans-serif] h-[50px] justify-center leading-[0] left-[719px] not-italic text-[40.2px] text-white top-[73px] tracking-[-2.01px] translate-y-[-50%] w-[133px]">
-          <p className="leading-[normal]">Freeda.</p>
         </div>
       </div>
       <div className="absolute h-[674px] left-[calc(50%-678.53px)] pointer-events-none rounded-[10px] top-[232px] translate-x-[-50%] w-[1138.935px]" data-name="Report Interactif 1">

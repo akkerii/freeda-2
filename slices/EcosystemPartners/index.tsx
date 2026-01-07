@@ -1,13 +1,11 @@
 import { FC } from "react";
-import { Content } from "@prismicio/client";
 import { SliceComponentProps, PrismicLink } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `EcosystemPartners`.
  */
-export type EcosystemPartnersProps =
-  SliceComponentProps<Content.EcosystemPartnersSlice>;
+export type EcosystemPartnersProps = SliceComponentProps<any>;
 
 /**
  * Component for "EcosystemPartners" Slices.
@@ -28,7 +26,7 @@ const EcosystemPartners: FC<EcosystemPartnersProps> = ({ slice }) => {
 
       {/* Partner Logos */}
       <div className="flex gap-[20px] items-center">
-        {slice.primary.logos.map((item, index) => (
+        {slice.primary.logos.map((item: any, index: number) => (
           <div
             key={index}
             className="bg-white h-[92px] w-[282px] rounded-[5px] overflow-hidden relative flex items-center justify-center"

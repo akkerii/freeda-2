@@ -1,12 +1,10 @@
 import { FC } from "react";
-import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 
 /**
  * Props for `TechnologyCards`.
  */
-export type TechnologyCardsProps =
-  SliceComponentProps<Content.TechnologyCardsSlice>;
+export type TechnologyCardsProps = SliceComponentProps<any>;
 
 /**
  * Component for "TechnologyCards" Slices.
@@ -37,7 +35,7 @@ const TechnologyCards: FC<TechnologyCardsProps> = ({ slice }) => {
 
         {/* Technology Cards */}
         <div className="flex gap-[47px] items-stretch">
-          {slice.primary.cards.map((card, index) => (
+          {slice.primary.cards.map((card: any, index: number) => (
             <article
               key={index}
               className="bg-black/5 flex flex-col items-start overflow-hidden p-0 rounded-[10px] w-[277px] min-h-[160px] shrink-0 relative"

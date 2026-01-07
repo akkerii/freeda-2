@@ -22,6 +22,15 @@
             "resources_grid": {
               "type": "SharedSlice"
             },
+            "short_video": {
+              "type": "SharedSlice"
+            },
+            "articles": {
+              "type": "SharedSlice"
+            },
+            "newsroom": {
+              "type": "SharedSlice"
+            },
             "join_us": {
               "type": "SharedSlice"
             },

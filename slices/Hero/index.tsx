@@ -77,7 +77,7 @@ const Hero = ({ slice }: HeroProps) => {
       </div>
 
       {/* Header - Full width */}
-      <div className="relative z-10 flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
+      <div className="relative z-[9999] flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
         {/* Left: Navigation */}
         <nav className="hidden md:flex items-center gap-8">
           {/* Applications Dropdown */}
@@ -93,7 +93,7 @@ const Hero = ({ slice }: HeroProps) => {
             </button>
             {/* Dropdown Menu */}
             {isDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50">
+              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-[10000]">
                 <a href="/case-study" className="block px-4 py-3 font-mono text-[14px] text-black no-underline hover:bg-gray-100 rounded-t-lg transition-colors">
                   Case Study
                 </a>

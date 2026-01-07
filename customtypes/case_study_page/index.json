@@ -25,6 +25,9 @@
             "case_study_details": {
               "type": "SharedSlice"
             },
+            "global_presence": {
+              "type": "SharedSlice"
+            },
             "footer": {
               "type": "SharedSlice"
             }

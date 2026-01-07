@@ -23,125 +23,134 @@ export const resourcesSlices = [
 
   // ============ SHORT VIDEO SECTION ============
   {
-    slice_type: "resources_grid",
+    slice_type: "short_video",
     slice_label: null,
     id: "short_video_1",
     variation: "default",
     version: "initial",
     primary: {
-      section_title: "Short Video",
+      title: "Short Video",
+      items: [
+        {
+          image: { url: "", alt: "Accessibility Video" },
+          card_title: "Accessibility (PMR)",
+          application: [
+            { type: "paragraph", text: "Detect accessibility non-compliances early, before permits or construction.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "Plans (PDF), technical notices, regulations.", spans: [] },
+          ],
+        },
+        {
+          image: { url: "", alt: "Real Estate" },
+          card_title: "Real estate programmes",
+          application: [
+            { type: "paragraph", text: "Ensure consistency and compliance across large, multi-phase developments.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "Plans, CCTP, specifications, internal guidelines.", spans: [] },
+          ],
+        },
+        {
+          image: { url: "", alt: "CCTP Analysis" },
+          card_title: "CCTP analysis",
+          application: [
+            { type: "paragraph", text: "Identify contradictions, missing requirements and unclear scopes.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "CCTP, plans, technical notices.", spans: [] },
+          ],
+        },
+      ],
     },
-    items: [
-      {
-        image: { url: "", alt: "Accessibility Video" },
-        title: "Accessibility (PMR)",
-        application_label: "Application",
-        application_text:
-          "Detect accessibility non-compliances early, before permits or construction.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans (PDF), technical notices, regulations.",
-      },
-      {
-        image: { url: "", alt: "Real Estate" },
-        title: "Real estate programmes",
-        application_label: "Application",
-        application_text:
-          "Ensure consistency and compliance across large, multi-phase developments.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans, CCTP, specifications, internal guidelines.",
-      },
-      {
-        image: { url: "", alt: "CCTP Analysis" },
-        title: "CCTP analysis",
-        application_label: "Application",
-        application_text:
-          "Identify contradictions, missing requirements and unclear scopes.",
-        documents_label: "Documents analysed",
-        documents_text: "CCTP, plans, technical notices.",
-      },
-    ],
   },
 
   // ============ ARTICLES SECTION ============
   {
-    slice_type: "resources_grid",
+    slice_type: "articles",
     slice_label: null,
     id: "articles_1",
     variation: "default",
     version: "initial",
     primary: {
-      section_title: "Articles",
+      title: "Articles",
+      items: [
+        {
+          image: { url: "", alt: "Accessibility Article" },
+          card_title: "Accessibility (PMR)",
+          application: [
+            { type: "paragraph", text: "Detect accessibility non-compliances early, before permits or construction.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "Plans (PDF), technical notices, regulations.", spans: [] },
+          ],
+        },
+        {
+          image: { url: "", alt: "Real Estate Article" },
+          card_title: "Real estate programmes",
+          application: [
+            { type: "paragraph", text: "Ensure consistency and compliance across large, multi-phase developments.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "Plans, CCTP, specifications, internal guidelines.", spans: [] },
+          ],
+        },
+        {
+          image: { url: "", alt: "CCTP Article" },
+          card_title: "CCTP analysis",
+          application: [
+            { type: "paragraph", text: "Identify contradictions, missing requirements and unclear scopes.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "CCTP, plans, technical notices.", spans: [] },
+          ],
+        },
+      ],
     },
-    items: [
-      {
-        image: { url: "", alt: "Accessibility Article" },
-        title: "Accessibility (PMR)",
-        application_label: "Application",
-        application_text:
-          "Detect accessibility non-compliances early, before permits or construction.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans (PDF), technical notices, regulations.",
-      },
-      {
-        image: { url: "", alt: "Real Estate Article" },
-        title: "Real estate programmes",
-        application_label: "Application",
-        application_text:
-          "Ensure consistency and compliance across large, multi-phase developments.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans, CCTP, specifications, internal guidelines.",
-      },
-      {
-        image: { url: "", alt: "CCTP Article" },
-        title: "CCTP analysis",
-        application_label: "Application",
-        application_text:
-          "Identify contradictions, missing requirements and unclear scopes.",
-        documents_label: "Documents analysed",
-        documents_text: "CCTP, plans, technical notices.",
-      },
-    ],
   },
 
   // ============ NEWSROOM SECTION ============
   {
-    slice_type: "resources_grid",
+    slice_type: "newsroom",
     slice_label: null,
     id: "newsroom_1",
     variation: "default",
     version: "initial",
     primary: {
-      section_title: "Newsroom",
+      title: "Newsroom",
+      items: [
+        {
+          image: { url: "", alt: "Accessibility News" },
+          card_title: "Accessibility (PMR)",
+          application: [
+            { type: "paragraph", text: "Detect accessibility non-compliances early, before permits or construction.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "Plans (PDF), technical notices, regulations.", spans: [] },
+          ],
+        },
+        {
+          image: { url: "", alt: "Real Estate News" },
+          card_title: "Real estate programmes",
+          application: [
+            { type: "paragraph", text: "Ensure consistency and compliance across large, multi-phase developments.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "Plans, CCTP, specifications, internal guidelines.", spans: [] },
+          ],
+        },
+        {
+          image: { url: "", alt: "CCTP News" },
+          card_title: "CCTP analysis",
+          application: [
+            { type: "paragraph", text: "Identify contradictions, missing requirements and unclear scopes.", spans: [] },
+          ],
+          documents: [
+            { type: "paragraph", text: "CCTP, plans, technical notices.", spans: [] },
+          ],
+        },
+      ],
     },
-    items: [
-      {
-        image: { url: "", alt: "Accessibility News" },
-        title: "Accessibility (PMR)",
-        application_label: "Application",
-        application_text:
-          "Detect accessibility non-compliances early, before permits or construction.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans (PDF), technical notices, regulations.",
-      },
-      {
-        image: { url: "", alt: "Real Estate News" },
-        title: "Real estate programmes",
-        application_label: "Application",
-        application_text:
-          "Ensure consistency and compliance across large, multi-phase developments.",
-        documents_label: "Documents analysed",
-        documents_text: "Plans, CCTP, specifications, internal guidelines.",
-      },
-      {
-        image: { url: "", alt: "CCTP News" },
-        title: "CCTP analysis",
-        application_label: "Application",
-        application_text:
-          "Identify contradictions, missing requirements and unclear scopes.",
-        documents_label: "Documents analysed",
-        documents_text: "CCTP, plans, technical notices.",
-      },
-    ],
   },
 
   // ============ JOIN US SECTION ============

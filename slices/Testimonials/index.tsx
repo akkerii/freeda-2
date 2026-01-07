@@ -2,31 +2,37 @@
 
 import { useState } from "react";
 import type { Content } from "@prismicio/client";
+import { isFilled } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 
 export type TestimonialsProps = SliceComponentProps<Content.TestimonialsSlice>;
 
 const Testimonials = ({ slice }: TestimonialsProps) => {
-  // Track which testimonial is selected (null = featured, number = item index)
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  // Track which testimonial is selected (0 = first card by default)
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   // Get the active testimonial data
-  const activeTestimonial = selectedIndex !== null && slice.items[selectedIndex]
+  const items = (slice.items || []) as any[];
+  const primary = slice.primary as any;
+
+  // Get active testimonial - ensure we have items and valid index
+  const activeItem = items[selectedIndex];
+  const activeTestimonial = activeItem
     ? {
-        logo: slice.items[selectedIndex].company_logo,
-        quote: slice.items[selectedIndex].quote,
-        authorImage: slice.items[selectedIndex].author_image,
-        authorName: slice.items[selectedIndex].author_name,
-        authorTitle: slice.items[selectedIndex].author_title,
-        videoUrl: slice.items[selectedIndex].video_url,
+        logo: activeItem.company_logo,
+        quote: activeItem.quote,
+        authorImage: activeItem.author_image,
+        authorName: activeItem.author_name,
+        authorTitle: activeItem.author_title,
+        videoUrl: activeItem.video_url,
       }
     : {
-        logo: slice.primary.featured_logo,
-        quote: slice.primary.featured_quote,
-        authorImage: slice.primary.author_image,
-        authorName: slice.primary.author_name,
-        authorTitle: slice.primary.author_title,
+        logo: primary.featured_logo,
+        quote: primary.featured_quote,
+        authorImage: primary.author_image,
+        authorName: primary.author_name,
+        authorTitle: primary.author_title,
         videoUrl: null,
       };
 
@@ -38,9 +44,9 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
     >
       <div className="max-w-[1432px] mx-auto px-5 md:px-6">
         {/* Title */}
-        {slice.primary.title && (
+        {primary.title && (
           <h2 className="font-trap text-3xl md:text-[38px] font-semibold leading-[1.16] text-black text-center mb-10 md:mb-14">
-            {slice.primary.title}
+            {primary.title}
           </h2>
         )}
 
@@ -49,7 +55,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
           {/* Main Featured Testimonial - Left */}
           <article className="relative w-full lg:w-[343px] h-auto lg:h-[427px] bg-[#F2F2F2] rounded-[10px] p-8 flex flex-col gap-4 shrink-0">
             {/* Company Logo */}
-            {activeTestimonial.logo?.url && (
+            {isFilled.image(activeTestimonial.logo) && (
               <div className="h-[31px] w-full max-w-[153px]">
                 <PrismicNextImage
                   field={activeTestimonial.logo}
@@ -60,7 +66,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
             )}
 
             {/* Quote */}
-            {activeTestimonial.quote && (
+            {isFilled.richText(activeTestimonial.quote) && (
               <div className="font-inter text-base text-black leading-[1.45] [&_p]:m-0 [&_p]:before:content-['\\201C'] [&_p]:before:text-[36px] [&_p]:before:leading-none">
                 <PrismicRichText field={activeTestimonial.quote} />
               </div>
@@ -69,7 +75,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
             {/* Author Info */}
             <div className="flex flex-col gap-3 mt-auto">
               {/* Author Image */}
-              {activeTestimonial.authorImage?.url && (
+              {isFilled.image(activeTestimonial.authorImage) && (
                 <div className="w-[49px] h-[49px] rounded-full overflow-hidden">
                   <PrismicNextImage
                     field={activeTestimonial.authorImage}
@@ -102,13 +108,13 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
             </svg>
 
             {/* Video or Placeholder */}
-            {activeTestimonial.videoUrl?.url ? (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <iframe
+            {isFilled.link(activeTestimonial.videoUrl) ? (
+              <div className="absolute inset-0">
+                <video
                   src={activeTestimonial.videoUrl.url}
-                  className="w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
+                  className="w-full h-full object-cover"
+                  controls
+                  preload="metadata"
                 />
               </div>
             ) : (
@@ -121,7 +127,7 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
             )}
 
             {/* Company Logo */}
-            {activeTestimonial.logo?.url && (
+            {isFilled.image(activeTestimonial.logo) && (
               <div className="absolute right-[5%] bottom-8 h-[31px] w-[153px] z-10">
                 <PrismicNextImage
                   field={activeTestimonial.logo}
@@ -134,18 +140,18 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
 
           {/* Side Cards - Right Column - Clickable */}
           <div className="flex flex-col gap-6 w-full lg:w-[343px] shrink-0">
-            {/* Featured Testimonial Card */}
+            {/* First Card - Featured */}
             <button
-              onClick={() => setSelectedIndex(null)}
+              onClick={() => setSelectedIndex(0)}
               className={`relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all cursor-pointer hover:bg-[#E0E0E0] ${
-                selectedIndex === null ? "bg-[#E0E0E0]" : "bg-[#EDEDED]"
+                selectedIndex === 0 ? "bg-[#E0E0E0]" : "bg-[#EDEDED]"
               }`}
             >
-              {/* Featured Logo */}
-              {slice.primary.featured_logo?.url && (
+              {/* Company Logo */}
+              {items[0] && isFilled.image(items[0].company_logo) && (
                 <div className="h-[48px] w-[110px]">
                   <PrismicNextImage
-                    field={slice.primary.featured_logo}
+                    field={items[0].company_logo}
                     className="h-full w-auto object-contain object-left"
                     fallbackAlt=""
                   />
@@ -158,22 +164,30 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
                   <circle cx="8.5" cy="8.5" fill="#F02C2C" r="8.5" />
                 </svg>
               </div>
+
+              {/* Coming Soon Text */}
+              {items[0]?.is_coming_soon && (
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 translate-x-[38px]">
+                  <p className="font-inter text-[13px] text-black/30 leading-[1.45] tracking-[-0.065px] text-center m-0">
+                    coming soon
+                  </p>
+                </div>
+              )}
             </button>
 
             {/* Other Testimonial Cards */}
-            {slice.items.map((item, index) => (
+            {items.slice(1).map((item: any, idx: number) => {
+              const index = idx + 1;
+              return (
               <button
                 key={index}
-                onClick={() => !item.is_coming_soon && setSelectedIndex(index)}
-                disabled={item.is_coming_soon}
-                className={`relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all ${
-                  item.is_coming_soon
-                    ? "bg-[#EDEDED] cursor-not-allowed"
-                    : `cursor-pointer hover:bg-[#E0E0E0] ${selectedIndex === index ? "bg-[#E0E0E0]" : "bg-[#EDEDED]"}`
+                onClick={() => setSelectedIndex(index)}
+                className={`relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all cursor-pointer hover:bg-[#E0E0E0] ${
+                  selectedIndex === index ? "bg-[#E0E0E0]" : "bg-[#EDEDED]"
                 }`}
               >
                 {/* Company Logo */}
-                {item.company_logo?.url && (
+                {isFilled.image(item.company_logo) && (
                   <div className="h-[48px] w-[110px]">
                     <PrismicNextImage
                       field={item.company_logo}
@@ -199,7 +213,8 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
                   </div>
                 )}
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   // Calculate total number of features (main + items)
-  const totalFeatures = 1 + slice.items.length;
+  const totalFeatures = 1 + (slice.items?.length || 0);
   // Calculate the actual index (0 for main, 1+ for items)
   const actualIndex = selectedIndex === null ? 0 : selectedIndex + 1;
 
@@ -20,12 +20,14 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
   const gradientPosition = (actualIndex / (totalFeatures - 1)) * 100;
 
   // Get the currently active feature data
+  const primary = slice.primary as any;
+  const items = slice.items as any[];
   const activeFeature = selectedIndex !== null
-    ? slice.items[selectedIndex]
+    ? items[selectedIndex]
     : {
-        feature_title: slice.primary.main_feature_title,
-        feature_description: slice.primary.main_feature_description,
-        feature_image: slice.primary.left_section_image,
+        feature_title: primary.main_feature_title,
+        feature_description: primary.main_feature_description,
+        feature_image: primary.left_section_image,
       };
 
   return (
@@ -37,14 +39,14 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
       <div className="relative z-10 max-w-[1250px] mx-auto px-5 md:px-6">
         {/* Header */}
         <div className="flex flex-col items-center gap-6 md:gap-8 mb-10 md:mb-14">
-          {slice.primary.title && (
+          {primary.title && (
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold leading-[1.1] text-black text-center max-w-[884px] m-0 whitespace-pre-line">
-              {slice.primary.title}
+              {primary.title}
             </h2>
           )}
-          {slice.primary.description && (
+          {primary.description && (
             <div className="text-sm sm:text-base md:text-lg text-black/65 leading-[1.45] tracking-[-0.09px] text-center max-w-[705px] [&_p]:m-0">
-              <PrismicRichText field={slice.primary.description} />
+              <PrismicRichText field={primary.description} />
             </div>
           )}
         </div>
@@ -79,25 +81,25 @@ const DocumentFeatures = ({ slice }: DocumentFeaturesProps) => {
           <div className="w-full lg:w-[433px] flex flex-col gap-8 lg:gap-10 shrink-0">
             {/* Main Feature - Clickable */}
             <div className="flex flex-col gap-4 md:gap-6">
-              {slice.primary.main_feature_title && (
+              {primary.main_feature_title && (
                 <button
                   onClick={() => setSelectedIndex(null)}
                   className={`text-left text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-semibold leading-[1.2] tracking-[-2px] m-0 whitespace-pre-line transition-colors cursor-pointer hover:text-black ${
                     selectedIndex === null ? "text-black" : "text-[#8B9187]"
                   }`}
                 >
-                  {slice.primary.main_feature_title}
+                  {primary.main_feature_title}
                 </button>
               )}
-              {selectedIndex === null && slice.primary.main_feature_description && (
+              {selectedIndex === null && primary.main_feature_description && (
                 <div className="text-base sm:text-lg md:text-xl lg:text-2xl text-black/55 tracking-[-0.12px] [&_p]:m-0">
-                  <PrismicRichText field={slice.primary.main_feature_description} />
+                  <PrismicRichText field={primary.main_feature_description} />
                 </div>
               )}
             </div>
 
             {/* Secondary Features - Clickable */}
-            {slice.items.map((item, index) => (
+            {items.map((item: any, index: number) => (
               <div key={index} className="flex flex-col gap-4 md:gap-6">
                 <button
                   onClick={() => setSelectedIndex(index)}
