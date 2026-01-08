@@ -88,9 +88,9 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
                   )}
 
                   {/* Bullet Points */}
-                  {item.bullet_points && (
+                  {(item as any).bullet_points && (
                     <ul className="list-disc list-inside font-inter text-base md:text-lg font-normal text-black/55 leading-[145%] tracking-[-0.09px] m-0 mt-2 pl-2">
-                      {item.bullet_points.split('\n').map((point: string, idx: number) => (
+                      {(item as any).bullet_points.split('\n').map((point: string, idx: number) => (
                         point.trim() && (
                           <li key={idx} className="m-0">{point.trim()}</li>
                         )

@@ -36,15 +36,22 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
         {/* Main Content Area with Image and Use Cases */}
         <div className="relative mb-[56px]">
           {/* Centered Image */}
-          <div className="flex justify-center">
+          <div className="w-full">
             {slice.primary.image?.url && (
-              <div className="w-full max-w-[749px] aspect-[749/443] rounded-[10px] overflow-hidden border-[5px] border-white flex-shrink-0">
-                <PrismicNextImage
-                  field={slice.primary.image}
-                  className="w-full h-full object-cover grayscale"
-                  fallbackAlt=""
+              slice.primary.image.url.endsWith('.svg') ? (
+                <object
+                  data={slice.primary.image.url}
+                  type="image/svg+xml"
+                  className="w-full h-auto rounded-[10px]"
+                  aria-label={slice.primary.image.alt || ""}
                 />
-              </div>
+              ) : (
+                <img
+                  src={slice.primary.image.url}
+                  alt={slice.primary.image.alt || ""}
+                  className="w-full h-auto rounded-[10px]"
+                />
+              )
             )}
           </div>
 

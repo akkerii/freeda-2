@@ -28,6 +28,18 @@ const Hero = ({ slice }: HeroProps) => {
       data-slice-variation={slice.variation}
       className="relative w-full h-[700px] sm:h-[800px] md:h-[900px] xl:h-[982px] bg-[#F2F2F2] overflow-hidden"
     >
+      {/* Floor Plan SVG Background Overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ mixBlendMode: 'color-dodge' }}
+      >
+        <img
+          src="/images/hero-floor-plan.svg"
+          alt=""
+          className="w-full h-full object-cover"
+        />
+      </div>
+
       {/* Vector 5 - Left Vertical Line (animated LED effect going up) */}
       <div className="absolute left-[28%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-20 hero-line-left" />
 
@@ -178,11 +190,11 @@ const Hero = ({ slice }: HeroProps) => {
       </div>
 
       {/* Hero Image - fixed position from bottom */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 w-full max-w-[1300px] px-5 md:px-10 translate-y-[55%] sm:translate-y-[50%] md:translate-y-[45%] xl:translate-y-[54.5%]">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 w-[95%] max-w-[1400px] translate-y-[10%] sm:translate-y-[5%] md:translate-y-[0%] xl:translate-y-[5%]">
         {slice.primary.hero_image?.url ? (
           <PrismicNextImage
             field={slice.primary.hero_image}
-            className="w-full h-auto rounded-[9px] grayscale shadow-[0_2px_9.6px_5px_rgba(0,0,0,0.25)]"
+            className="w-full h-auto"
             priority
             fallbackAlt=""
           />
@@ -190,7 +202,7 @@ const Hero = ({ slice }: HeroProps) => {
           <img
             src="/images/hero-dashboard.png"
             alt="Freeda Dashboard"
-            className="w-full h-auto rounded-[9px] grayscale shadow-[0_2px_9.6px_5px_rgba(0,0,0,0.25)]"
+            className="w-full h-auto"
           />
         )}
       </div>

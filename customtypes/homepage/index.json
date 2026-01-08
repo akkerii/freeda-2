@@ -57,6 +57,9 @@
             },
             "working_with_freeda": {
               "type": "SharedSlice"
+            },
+            "stats_by_numbers": {
+              "type": "SharedSlice"
             }
           }
         }

@@ -25,6 +25,7 @@ export const components = {
   newsroom: dynamic(() => import("./Newsroom")),
   resources_hero: dynamic(() => import("./ResourcesHero")),
   short_video: dynamic(() => import("./ShortVideo")),
+  stats_by_numbers: dynamic(() => import("./StatsByNumbers")),
   technology_cards: dynamic(() => import("./TechnologyCards")),
   technology_details: dynamic(() => import("./TechnologyDetails")),
   testimonials: dynamic(() => import("./Testimonials")),

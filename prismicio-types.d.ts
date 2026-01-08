@@ -122,7 +122,8 @@ type HomepageDocumentDataSlicesSlice =
   | GlobalPresenceSlice
   | ValuePropositionSlice
   | KeyMetricsSlice
-  | WorkingWithFreedaSlice;
+  | WorkingWithFreedaSlice
+  | StatsByNumbersSlice;
 
 /**
  * Content for Homepage documents
@@ -248,7 +249,8 @@ type UseCasesPageDocumentDataSlicesSlice =
   | FooterSlice
   | UseCaseProcessSlice
   | UseCaseCarouselSlice
-  | KeyMetricsSlice;
+  | KeyMetricsSlice
+  | LogoCloudSlice;
 
 /**
  * Content for Use Cases Page documents
@@ -2322,6 +2324,18 @@ export interface HowItWorksSliceDefaultItem {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   step_description: prismic.KeyTextField;
+
+  /**
+	 * Bullet Points field in *HowItWorks → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Point 1
+	Point 2
+	Point 3 (separate with new lines)
+	 * - **API ID Path**: how_it_works.items[].bullet_points
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+  bullet_points: prismic.KeyTextField;
 }
 
 /**
@@ -2413,6 +2427,26 @@ export interface JoinUsSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image_2: prismic.ImageField<never>;
+
+  /**
+   * Card Title field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Explain the idea
+   * - **API ID Path**: join_us.default.primary.card_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_title: prismic.KeyTextField;
+
+  /**
+   * Card Description field in *JoinUs → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Writing for websites is both simple and complex...
+   * - **API ID Path**: join_us.default.primary.card_description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_description: prismic.KeyTextField;
 }
 
 /**
@@ -2972,6 +3006,86 @@ export type ShortVideoSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *StatsByNumbers → Default → Primary*
+ */
+export interface StatsByNumbersSliceDefaultPrimary {
+  /**
+   * Title field in *StatsByNumbers → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Freeda by the numbers
+   * - **API ID Path**: stats_by_numbers.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *StatsByNumbers → Items*
+ */
+export interface StatsByNumbersSliceDefaultItem {
+  /**
+   * Stat Value field in *StatsByNumbers → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $20B
+   * - **API ID Path**: stats_by_numbers.items[].stat_value
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  stat_value: prismic.KeyTextField;
+
+  /**
+   * Stat Label field in *StatsByNumbers → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: In Project Value Analysed
+   * - **API ID Path**: stats_by_numbers.items[].stat_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  stat_label: prismic.KeyTextField;
+
+  /**
+   * Stat Description field in *StatsByNumbers → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Across thousands of projects worldwide
+   * - **API ID Path**: stats_by_numbers.items[].stat_description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  stat_description: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for StatsByNumbers Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type StatsByNumbersSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<StatsByNumbersSliceDefaultPrimary>,
+  Simplify<StatsByNumbersSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *StatsByNumbers*
+ */
+type StatsByNumbersSliceVariation = StatsByNumbersSliceDefault;
+
+/**
+ * StatsByNumbers Shared Slice
+ *
+ * - **API ID**: `stats_by_numbers`
+ * - **Description**: Statistics section displaying key metrics with numbers
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type StatsByNumbersSlice = prismic.SharedSlice<
+  "stats_by_numbers",
+  StatsByNumbersSliceVariation
+>;
+
+/**
  * Item in *TechnologyCards → Default → Primary → Technology Cards*
  */
 export interface TechnologyCardsSliceDefaultPrimaryCardsItem {
@@ -3188,6 +3302,16 @@ export interface TestimonialsSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   author_title: prismic.KeyTextField;
+
+  /**
+   * YouTube Video URL field in *Testimonials → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: https://www.youtube.com/watch?v=...
+   * - **API ID Path**: testimonials.default.primary.youtube_url
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  youtube_url: prismic.KeyTextField;
 }
 
 /**
@@ -3245,14 +3369,14 @@ export interface TestimonialsSliceDefaultItem {
   author_title: prismic.KeyTextField;
 
   /**
-   * Video (optional) field in *Testimonials → Items*
+   * YouTube Video URL field in *Testimonials → Items*
    *
-   * - **Field Type**: Link to Media
-   * - **Placeholder**: *None*
-   * - **API ID Path**: testimonials.items[].video_url
-   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   * - **Field Type**: Text
+   * - **Placeholder**: https://www.youtube.com/watch?v=...
+   * - **API ID Path**: testimonials.items[].youtube_url
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
-  video_url: prismic.LinkToMediaField<prismic.FieldState, never>;
+  youtube_url: prismic.KeyTextField;
 
   /**
    * Coming Soon field in *Testimonials → Items*
@@ -3511,6 +3635,16 @@ export interface UseCaseCardsSliceDefaultItem {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   detail_title: prismic.KeyTextField;
+
+  /**
+   * Detail Section Description field in *UseCaseCards → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ensure that architectural layouts comply with accessibility requirements...
+   * - **API ID Path**: use_case_cards.items[].detail_description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  detail_description: prismic.KeyTextField;
 }
 
 /**
@@ -4468,6 +4602,11 @@ declare module "@prismicio/client" {
       ShortVideoSliceDefaultPrimary,
       ShortVideoSliceVariation,
       ShortVideoSliceDefault,
+      StatsByNumbersSlice,
+      StatsByNumbersSliceDefaultPrimary,
+      StatsByNumbersSliceDefaultItem,
+      StatsByNumbersSliceVariation,
+      StatsByNumbersSliceDefault,
       TechnologyCardsSlice,
       TechnologyCardsSliceDefaultPrimaryCardsItem,
       TechnologyCardsSliceDefaultPrimary,
