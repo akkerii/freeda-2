@@ -3,6 +3,7 @@
   "label": "Resources Page",
   "repeatable": false,
   "status": true,
+  "format": "custom",
   "json": {
     "Main": {
       "uid": {
@@ -17,9 +18,6 @@
         "config": {
           "choices": {
             "resources_hero": {
-              "type": "SharedSlice"
-            },
-            "resources_grid": {
               "type": "SharedSlice"
             },
             "short_video": {
@@ -39,11 +37,13 @@
             },
             "footer": {
               "type": "SharedSlice"
+            },
+            "logo_cloud": {
+              "type": "SharedSlice"
             }
           }
         }
       }
     }
-  },
-  "format": "custom"
+  }
 }

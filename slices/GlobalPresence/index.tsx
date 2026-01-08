@@ -153,9 +153,9 @@ const GlobalPresence = ({ slice }: GlobalPresenceProps) => {
                 )}
               </div>
 
-              {/* Project Image - Grayscale */}
+              {/* Project Image */}
               {slice.items[activeLocation].project_image?.url && (
-                <div className="relative h-[150px] sm:h-[178px] grayscale">
+                <div className="relative h-[150px] sm:h-[178px]">
                   <PrismicNextImage
                     field={slice.items[activeLocation].project_image}
                     className="w-full h-full object-cover"

@@ -15,7 +15,7 @@ const TechnologyDetails: FC<TechnologyDetailsProps> = ({ slice }) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="bg-white flex gap-[47px] items-center w-[1250px] mx-auto"
+      className="bg-white flex gap-[47px] items-center w-[1250px] mx-auto py-16 lg:py-20"
     >
       {/* Images */}
       {slice.primary.images.map((item: any, index: number) => (

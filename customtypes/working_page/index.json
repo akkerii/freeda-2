@@ -57,6 +57,18 @@
             },
             "latest_use_cases": {
               "type": "SharedSlice"
+            },
+            "working_hero": {
+              "type": "SharedSlice"
+            },
+            "ecosystem": {
+              "type": "SharedSlice"
+            },
+            "last_case_study": {
+              "type": "SharedSlice"
+            },
+            "join_us": {
+              "type": "SharedSlice"
             }
           }
         }

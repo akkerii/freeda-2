@@ -42,7 +42,7 @@ const TechnologyCards: FC<TechnologyCardsProps> = ({ slice }) => {
             >
               {/* Card Content */}
               <div className="flex flex-col gap-[8px] items-start p-[32px] w-full relative">
-                <h5 className="font-heading text-[24px] font-semibold leading-[1.2] tracking-[-0.48px] text-black m-0">
+                <h5 className="font-heading text-[24px] font-semibold leading-[1.2] tracking-[-0.48px] text-black m-0 whitespace-pre-line">
                   {card.card_text}
                 </h5>
 

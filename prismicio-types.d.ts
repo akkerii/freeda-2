@@ -74,7 +74,8 @@ type CaseStudyPageDocumentDataSlicesSlice =
   | CaseStudyCardsSlice
   | CaseStudyDetailsSlice
   | GlobalPresenceSlice
-  | FooterSlice;
+  | FooterSlice
+  | LogoCloudSlice;
 
 /**
  * Content for Case Study Page documents
@@ -198,13 +199,13 @@ export type ProjectPageDocument<Lang extends string = string> =
 
 type ResourcesPageDocumentDataSlicesSlice =
   | ResourcesHeroSlice
-  | ResourcesGridSlice
   | ShortVideoSlice
   | ArticlesSlice
   | NewsroomSlice
   | JoinUsSlice
   | GlobalPresenceSlice
-  | FooterSlice;
+  | FooterSlice
+  | LogoCloudSlice;
 
 /**
  * Content for Resources Page documents
@@ -298,7 +299,11 @@ type WorkingPageDocumentDataSlicesSlice =
   | EcosystemPartnersSlice
   | ClientStepsSlice
   | ConstructionExpertiseSlice
-  | LatestUseCasesSlice;
+  | LatestUseCasesSlice
+  | WorkingHeroSlice
+  | EcosystemSlice
+  | LastCaseStudySlice
+  | JoinUsSlice;
 
 /**
  * Content for Working with Freeda Page documents
@@ -1533,6 +1538,86 @@ export type DocumentFeaturesSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Item in *Ecosystem → Default → Primary → Logos*
+ */
+export interface EcosystemSliceDefaultPrimaryLogosItem {
+  /**
+   * Logo field in *Ecosystem → Default → Primary → Logos*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: ecosystem.default.primary.logos[].logo
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  logo: prismic.ImageField<never>;
+
+  /**
+   * Company Name field in *Ecosystem → Default → Primary → Logos*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Company name for alt text
+   * - **API ID Path**: ecosystem.default.primary.logos[].company_name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  company_name: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Ecosystem → Default → Primary*
+ */
+export interface EcosystemSliceDefaultPrimary {
+  /**
+   * Title field in *Ecosystem → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Freeda is part of a recognised deeptech ecosystem:
+   * - **API ID Path**: ecosystem.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Logos field in *Ecosystem → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: ecosystem.default.primary.logos[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  logos: prismic.GroupField<Simplify<EcosystemSliceDefaultPrimaryLogosItem>>;
+}
+
+/**
+ * Default variation for Ecosystem Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Ecosystem logos with title and colored partner logos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EcosystemSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<EcosystemSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *Ecosystem*
+ */
+type EcosystemSliceVariation = EcosystemSliceDefault;
+
+/**
+ * Ecosystem Shared Slice
+ *
+ * - **API ID**: `ecosystem`
+ * - **Description**: Ecosystem partners logo section with colored logos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EcosystemSlice = prismic.SharedSlice<
+  "ecosystem",
+  EcosystemSliceVariation
+>;
+
+/**
  * Item in *EcosystemPartners → Default → Primary → Partner Logos*
  */
 export interface EcosystemPartnersSliceDefaultPrimaryLogosItem {
@@ -2265,6 +2350,16 @@ export interface HowItWorksSliceDefaultPrimary {
   title: prismic.KeyTextField;
 
   /**
+   * Description field in *HowItWorks → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A human-led, deeptech approach — tailored to each client and context.
+   * - **API ID Path**: how_it_works.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
    * Button Text field in *HowItWorks → Default → Primary*
    *
    * - **Field Type**: Text
@@ -2554,6 +2649,61 @@ type KeyMetricsSliceVariation = KeyMetricsSliceDefault;
 export type KeyMetricsSlice = prismic.SharedSlice<
   "key_metrics",
   KeyMetricsSliceVariation
+>;
+
+/**
+ * Primary content in *LastCaseStudy → Default → Primary*
+ */
+export interface LastCaseStudySliceDefaultPrimary {
+  /**
+   * Section Title field in *LastCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Latest CASE STUDIES
+   * - **API ID Path**: last_case_study.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Case Study Page field in *LastCaseStudy → Default → Primary*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: last_case_study.default.primary.case_study_page
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+   */
+  case_study_page: prismic.ContentRelationshipField<"case_study_page">;
+}
+
+/**
+ * Default variation for LastCaseStudy Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LastCaseStudySliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LastCaseStudySliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *LastCaseStudy*
+ */
+type LastCaseStudySliceVariation = LastCaseStudySliceDefault;
+
+/**
+ * LastCaseStudy Shared Slice
+ *
+ * - **API ID**: `last_case_study`
+ * - **Description**: Display latest case study cards from linked page
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LastCaseStudySlice = prismic.SharedSlice<
+  "last_case_study",
+  LastCaseStudySliceVariation
 >;
 
 /**
@@ -4363,6 +4513,51 @@ export type ValuePropositionSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *WorkingHero → Default → Primary*
+ */
+export interface WorkingHeroSliceDefaultPrimary {
+  /**
+   * Description field in *WorkingHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Freeda is designed for teams dealing with complex projects...
+   * - **API ID Path**: working_hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for WorkingHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default variation
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type WorkingHeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<WorkingHeroSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *WorkingHero*
+ */
+type WorkingHeroSliceVariation = WorkingHeroSliceDefault;
+
+/**
+ * WorkingHero Shared Slice
+ *
+ * - **API ID**: `working_hero`
+ * - **Description**: Hero section for the Working with Freeda page
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type WorkingHeroSlice = prismic.SharedSlice<
+  "working_hero",
+  WorkingHeroSliceVariation
+>;
+
+/**
  * Primary content in *WorkingWithFreeda → Default → Primary*
  */
 export interface WorkingWithFreedaSliceDefaultPrimary {
@@ -4538,6 +4733,11 @@ declare module "@prismicio/client" {
       DocumentFeaturesSliceDefaultItem,
       DocumentFeaturesSliceVariation,
       DocumentFeaturesSliceDefault,
+      EcosystemSlice,
+      EcosystemSliceDefaultPrimaryLogosItem,
+      EcosystemSliceDefaultPrimary,
+      EcosystemSliceVariation,
+      EcosystemSliceDefault,
       EcosystemPartnersSlice,
       EcosystemPartnersSliceDefaultPrimaryLogosItem,
       EcosystemPartnersSliceDefaultPrimary,
@@ -4578,6 +4778,10 @@ declare module "@prismicio/client" {
       KeyMetricsSliceDefaultItem,
       KeyMetricsSliceVariation,
       KeyMetricsSliceDefault,
+      LastCaseStudySlice,
+      LastCaseStudySliceDefaultPrimary,
+      LastCaseStudySliceVariation,
+      LastCaseStudySliceDefault,
       LatestUseCasesSlice,
       LatestUseCasesSliceDefaultPrimary,
       LatestUseCasesSliceVariation,
@@ -4650,6 +4854,10 @@ declare module "@prismicio/client" {
       ValuePropositionSliceDefaultPrimary,
       ValuePropositionSliceVariation,
       ValuePropositionSliceDefault,
+      WorkingHeroSlice,
+      WorkingHeroSliceDefaultPrimary,
+      WorkingHeroSliceVariation,
+      WorkingHeroSliceDefault,
       WorkingWithFreedaSlice,
       WorkingWithFreedaSliceDefaultPrimary,
       WorkingWithFreedaSliceVariation,

@@ -19,6 +19,13 @@
             "placeholder": "HOW IT WORKS"
           }
         },
+        "description": {
+          "type": "Text",
+          "config": {
+            "label": "Description",
+            "placeholder": "A human-led, deeptech approach — tailored to each client and context."
+          }
+        },
         "button_text": {
           "type": "Text",
           "config": {

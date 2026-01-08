@@ -94,24 +94,26 @@ const Footer = ({ slice }: FooterProps) => {
       className="content-stretch flex flex-col items-center relative w-full bg-white px-0 py-12 md:py-16 lg:py-0"
     >
       {/* Footer Section */}
-      <div className="relative w-full max-w-[1512px] overflow-hidden min-h-[400px] lg:min-h-[500px]">
+      <div className="relative w-full max-w-[1800px] min-h-[400px] lg:min-h-[750px] lg:mb-[60px]">
         {/* Background Decorative Elements - Desktop Only */}
         <div className="absolute left-0 top-0 w-full h-full pointer-events-none">
-          {/* Freeda X Logo */}
-          <div className="absolute h-[282.266px] left-0 right-[78.01%] top-[26.88px] hidden xl:block">
-            <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 282.266 282.266">
+          {/* Freeda X Logo - takes 3/14 of grey box width */}
+          <div className="absolute h-[282.266px] w-[calc((100%-80px)*3/14)] left-[40px] top-[26.88px] hidden xl:block">
+            <svg className="block h-full aspect-square" fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 282.266 282.266">
               <path d={svgPaths.logo} fill="#EDEDED" />
             </svg>
           </div>
-          {/* Freeda. Text */}
-          <div className="absolute flex flex-col font-frama justify-center leading-[0] not-italic text-[#ededed] tracking-[-0.05em] -translate-y-1/2 hidden xl:flex xl:text-[180px] xl:left-[25%] 2xl:text-[220px] 2xl:left-[30%] 3xl:text-[270px] top-[168.02px]">
-            <p className="leading-[normal] whitespace-nowrap">Freeda.</p>
-          </div>
+        </div>
+
+        {/* Freeda. Text - takes 11/14 of grey box, starts at 3/14 position */}
+        <div className="absolute font-frama text-[#ededed] tracking-[-0.05em] hidden xl:block xl:text-[clamp(200px,18vw,320px)] left-[calc((100%-80px)*3/14+40px)] top-[48px] pointer-events-none z-0">
+          <p className="leading-none whitespace-nowrap m-0">Freeda.</p>
         </div>
 
         {/* Footer Content Box */}
-        <footer className="relative lg:absolute bg-[rgba(242,242,242,0.4)] w-full lg:left-0 lg:top-[168px] rounded-none lg:rounded-[10px] px-5 md:px-8 lg:px-12 py-10 md:py-12 lg:pb-[60px] lg:pt-[60px]">
-          <div className="flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[80px] items-start w-full">
+        <footer className="relative lg:absolute bg-[rgba(242,242,242,0.4)] w-full lg:left-[40px] lg:right-[40px] lg:w-[calc(100%-80px)] lg:top-[168px] rounded-none lg:rounded-[10px] py-10 md:py-12 lg:pt-[60px] lg:pb-[180px] z-10">
+          {/* Inner container to keep content fixed while box expands */}
+          <div className="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-16 flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[96px] items-start w-full">
             {/* Left Content */}
             <div className="flex flex-col gap-8 md:gap-10 lg:gap-[56px] w-full lg:flex-1">
               {/* Logo placeholder and tagline */}

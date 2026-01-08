@@ -30,6 +30,9 @@
             },
             "footer": {
               "type": "SharedSlice"
+            },
+            "logo_cloud": {
+              "type": "SharedSlice"
             }
           }
         }

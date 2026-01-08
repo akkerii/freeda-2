@@ -12,7 +12,7 @@ const LogoCloud = ({ slice }: LogoCloudProps) => {
       className="bg-white py-10 md:py-16 overflow-hidden"
     >
       {slice.primary.title && (
-        <p className="font-mori text-center text-[20px] text-black/55 tracking-[-0.1px] leading-[145%] mb-8 md:mb-10 px-5">
+        <p className="font-trap text-center text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-semibold text-black/55 tracking-[-0.02em] leading-[110%] mb-8 md:mb-10 px-5">
           {slice.primary.title}
         </p>
       )}

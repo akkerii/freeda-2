@@ -99,7 +99,7 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="w-full py-16"
     >
-      <div className="flex flex-col gap-16 items-start mx-auto max-w-[1280px] px-8">
+      <div className="flex flex-col gap-16 items-start mx-auto max-w-[1500px] px-5 md:px-8 lg:px-[40px]">
         {/* Section Title */}
         {slice.primary.section_title && (
           <h1 className="font-heading text-[54px] font-semibold leading-[1.1] text-black m-0">
@@ -144,19 +144,17 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
 
                     {/* Label Section (top-right overlay) */}
                     <div className="absolute bg-[#f2f2f2] h-[100px] left-[220px] overflow-hidden rounded-bl-[10px] rounded-tr-[10px] top-0 w-[200px]">
-                      {/* Red Dot - only show on selected card */}
-                      {isSelected && (
-                        <div className="absolute left-[90px] w-[16px] h-[16px] top-[20px]">
-                          <svg
-                            className="block size-full"
-                            fill="none"
-                            preserveAspectRatio="none"
-                            viewBox="0 0 16 16"
-                          >
-                            <circle cx="8" cy="8" fill="#F02C2C" r="8" />
-                          </svg>
-                        </div>
-                      )}
+                      {/* Red Dot - always show */}
+                      <div className="absolute left-[90px] w-[16px] h-[16px] top-[20px]">
+                        <svg
+                          className="block size-full"
+                          fill="none"
+                          preserveAspectRatio="none"
+                          viewBox="0 0 16 16"
+                        >
+                          <circle cx="8" cy="8" fill="#F02C2C" r="8" />
+                        </svg>
+                      </div>
 
                       {/* Label Text */}
                       <div className="absolute flex flex-col font-mono justify-center leading-[1.2] left-[100px] text-[20px] text-black text-center top-[60px] -translate-x-1/2 -translate-y-1/2 w-[180px]">
@@ -382,11 +380,11 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
                   return (
                     <div
                       key={index}
-                      className="content-stretch flex flex-col lg:flex-row h-auto lg:h-[560px] items-center justify-between gap-10 lg:gap-0 relative shrink-0 w-full max-w-[1200px]"
+                      className="flex flex-col lg:flex-row h-auto items-stretch gap-8 lg:gap-[60px] w-full"
                     >
                       {/* Image Container */}
                       <div
-                        className={`h-[400px] lg:h-[560px] overflow-clip relative rounded-[10px] shrink-0 w-full lg:w-[523px] ${
+                        className={`h-[400px] lg:h-[560px] overflow-clip relative rounded-[10px] w-full lg:w-[40%] lg:shrink-0 ${
                           isImageLeft ? "order-1" : "order-1 lg:order-2"
                         }`}
                       >
@@ -407,14 +405,14 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
 
                       {/* Text Container */}
                       <div
-                        className={`content-stretch flex flex-col items-start relative shrink-0 w-full lg:w-[614px] ${
-                          isImageLeft ? "order-2" : "order-2 lg:order-1"
+                        className={`flex flex-col justify-center w-full lg:flex-1 ${
+                          isImageLeft ? "order-2 lg:pl-[40px]" : "order-2 lg:order-1 lg:pr-[40px]"
                         }`}
                       >
-                        <div className="content-stretch flex flex-col gap-[24px] items-start leading-[0] not-italic relative shrink-0 w-full">
+                        <div className="flex flex-col gap-[24px] items-start w-full">
                           {/* Section Heading */}
                           {isFilled.richText(section.heading) && (
-                            <div className="flex flex-col font-trap font-semibold justify-center leading-[1.2] relative shrink-0 text-[36px] text-black w-full">
+                            <div className="flex flex-col font-trap font-semibold leading-[1.2] text-[36px] text-black w-full">
                               <PrismicRichText
                                 field={section.heading}
                                 components={{
@@ -428,12 +426,12 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
 
                           {/* Body Text */}
                           {isFilled.richText(section.body_text) && (
-                            <div className="flex flex-col font-inter font-normal justify-center leading-[normal] relative shrink-0 text-[24px] text-[rgba(0,0,0,0.55)] tracking-[-0.12px] w-full">
+                            <div className="flex flex-col font-inter font-normal leading-[1.5] text-[24px] text-[rgba(0,0,0,0.55)] tracking-[-0.12px] w-full">
                               <PrismicRichText
                                 field={section.body_text}
                                 components={{
                                   paragraph: ({ children }) => (
-                                    <p className="mb-0 not-italic">{children}</p>
+                                    <p className="mb-0">{children}</p>
                                   ),
                                   strong: ({ children }) => (
                                     <span className="font-inter font-bold">

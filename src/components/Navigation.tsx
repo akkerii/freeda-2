@@ -12,7 +12,6 @@ export default function Navigation({ theme = "light" }: NavigationProps) {
 
   const textColor = theme === "dark" ? "text-white" : "text-black";
   const logoTextColor = theme === "dark" ? "text-white" : "text-[#0E0E0E]";
-  const buttonBg = theme === "dark" ? "bg-white/10 border-white/15 hover:bg-white/20" : "bg-[#F2F2F2] border-black/15 hover:bg-black/5";
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -83,7 +82,7 @@ export default function Navigation({ theme = "light" }: NavigationProps) {
       {/* Right: Contact Button */}
       <a
         href="/contact"
-        className={`hidden sm:flex items-center justify-center px-4 py-3 ${buttonBg} border-2 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] ${textColor} no-underline transition-colors z-10`}
+        className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 hover:bg-[#E8E8E8] rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-black no-underline transition-colors z-10"
       >
         Discuss a project
       </a>

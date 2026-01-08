@@ -15,7 +15,7 @@ const EcosystemPartners: FC<EcosystemPartnersProps> = ({ slice }) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="bg-white flex flex-col gap-[24px] items-center w-[1152px] mx-auto"
+      className="bg-white flex flex-col gap-[24px] items-center w-[1152px] mx-auto py-16 lg:py-20"
     >
       {/* Title */}
       {slice.primary.title && (
@@ -25,16 +25,16 @@ const EcosystemPartners: FC<EcosystemPartnersProps> = ({ slice }) => {
       )}
 
       {/* Partner Logos */}
-      <div className="flex gap-[20px] items-center">
+      <div className="flex gap-[60px] items-center justify-center">
         {slice.primary.logos.map((item: any, index: number) => (
           <div
             key={index}
-            className="bg-white h-[92px] w-[282px] rounded-[5px] overflow-hidden relative flex items-center justify-center"
+            className="h-[120px] w-[360px] overflow-hidden relative flex items-center justify-center"
           >
             {item.logo?.url && (
               <PrismicNextImage
                 field={item.logo}
-                className={`object-contain max-h-full max-w-full ${
+                className={`object-contain w-full h-full scale-125 ${
                   index === 0 || index === 2 ? "grayscale" : ""
                 }`}
                 fallbackAlt=""

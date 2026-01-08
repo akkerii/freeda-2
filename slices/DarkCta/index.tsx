@@ -38,20 +38,11 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
           {/* Centered Image */}
           <div className="w-full">
             {slice.primary.image?.url && (
-              slice.primary.image.url.endsWith('.svg') ? (
-                <object
-                  data={slice.primary.image.url}
-                  type="image/svg+xml"
-                  className="w-full h-auto rounded-[10px]"
-                  aria-label={slice.primary.image.alt || ""}
-                />
-              ) : (
-                <img
-                  src={slice.primary.image.url}
-                  alt={slice.primary.image.alt || ""}
-                  className="w-full h-auto rounded-[10px]"
-                />
-              )
+              <img
+                src={slice.primary.image.url}
+                alt={slice.primary.image.alt || ""}
+                className="block w-full h-auto rounded-[10px]"
+              />
             )}
           </div>
 

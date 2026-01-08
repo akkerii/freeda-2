@@ -24,6 +24,12 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
               {slice.primary.title}
             </h2>
           )}
+          {/* Description */}
+          {(slice.primary as any).description && (
+            <p className="font-inter text-lg md:text-xl lg:text-[24px] text-black/65 leading-[145%] tracking-[-0.12px] text-center m-0 max-w-[554px]">
+              {(slice.primary as any).description}
+            </p>
+          )}
         </div>
 
         {/* Cards - Dynamic Layout */}
@@ -69,10 +75,10 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
             {slice.items.map((item, index) => (
               <article
                 key={index}
-                className="relative w-full h-[361px] bg-black/5 rounded-[10px] flex flex-col overflow-hidden"
+                className="relative w-full min-h-[361px] bg-black/5 rounded-[10px] flex flex-col overflow-hidden"
               >
                 {/* Text Content */}
-                <div className="flex flex-col gap-2 p-8">
+                <div className="flex flex-col gap-2 p-8 pb-[140px]">
                   {/* Step Title */}
                   {item.step_title && (
                     <h3 className="font-trap text-xl md:text-2xl font-semibold leading-[1.2] tracking-[-0.48px] text-black m-0 max-w-[402px]">

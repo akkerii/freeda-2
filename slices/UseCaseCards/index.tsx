@@ -122,7 +122,27 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
 
         {/* Detail View - Dynamic Steps Section */}
         {cards[selectedIndex] && (
-          <div className="mt-16 md:mt-20 lg:mt-24">
+          <div className="mt-16 md:mt-20 lg:mt-24 relative min-h-[400px]">
+            {/* Sticky Sidebar Navigation - Desktop only */}
+            <div className="hidden lg:block absolute right-[-120px] xl:right-[-180px] top-[30px] h-full">
+              <div className="sticky top-[150px] bg-[#F2F2F2] rounded-[5px] p-4 flex flex-col gap-6">
+                {cards.map((card: any, idx: number) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedIndex(idx)}
+                    className={clsx(
+                      "font-trap text-[16px] leading-[1.2] text-left transition-colors",
+                      idx === selectedIndex
+                        ? "font-bold text-black"
+                        : "font-semibold text-[#D2D2D2] hover:text-black/50"
+                    )}
+                  >
+                    {card.card_title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Detail Title */}
             {cards[selectedIndex].detail_title && (
               <h3 className="font-trap text-2xl md:text-3xl lg:text-[40px] font-semibold text-black mb-4 leading-[1.1] whitespace-pre-line text-center">
