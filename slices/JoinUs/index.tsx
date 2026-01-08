@@ -36,18 +36,23 @@ const JoinUs = ({ slice }: JoinUsProps) => {
             )}
 
             {/* Text Card */}
-            <div className="w-full min-h-[140px] md:min-h-[166px] bg-black/5 rounded-[5px] p-5 md:p-6 flex flex-col gap-3 md:gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-4 md:w-[18px] md:h-[18px] rounded-full bg-[#F02C2C]" />
-                <span className="text-lg sm:text-xl md:text-2xl font-semibold tracking-[-0.36px] text-black">
-                  {slice.primary.card_title || "Explain the idea"}
-                </span>
+            {(slice.primary.card_title || slice.primary.card_description) && (
+              <div className="w-full min-h-[140px] md:min-h-[166px] bg-black/5 rounded-[5px] p-5 md:p-6 flex flex-col gap-3 md:gap-4">
+                {slice.primary.card_title && (
+                  <div className="flex items-center gap-3">
+                    <div className="w-4 h-4 md:w-[18px] md:h-[18px] rounded-full bg-[#F02C2C]" />
+                    <span className="font-trap text-lg sm:text-xl md:text-2xl font-semibold tracking-[-0.36px] text-black">
+                      {slice.primary.card_title}
+                    </span>
+                  </div>
+                )}
+                {slice.primary.card_description && (
+                  <p className="font-inter text-sm sm:text-base md:text-lg font-medium leading-[1.45] tracking-[-0.09px] text-black/55 m-0">
+                    {slice.primary.card_description}
+                  </p>
+                )}
               </div>
-              <p className="text-sm sm:text-base md:text-lg font-medium leading-[1.45] tracking-[-0.09px] text-black/55 m-0">
-                {slice.primary.card_description ||
-                  "Writing for websites is both simple and complex. On the one hand, all you need to do is say what you mean and in your words."}
-              </p>
-            </div>
+            )}
           </div>
 
           {/* Right Column */}

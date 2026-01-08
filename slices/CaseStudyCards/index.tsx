@@ -83,69 +83,14 @@ const getIcon = (iconType: string) => {
  */
 const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
   const cards = slice.primary.cards as any[] || [];
 
   if (cards.length === 0) return null;
 
   const selectedCard = cards[selectedIndex] as any;
-  const cardsPerView = 2;
-  const maxSlide = Math.max(0, cards.length - cardsPerView);
 
   const handleCardClick = (index: number) => {
     setSelectedIndex(index);
-    // If card is not in current view, scroll to it
-    if (index >= currentSlide + cardsPerView) {
-      setCurrentSlide(Math.min(maxSlide, index - cardsPerView + 1));
-    } else if (index < currentSlide) {
-      setCurrentSlide(index);
-    }
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true);
-    setStartX(e.pageX);
-    setScrollLeft(currentSlide);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    e.preventDefault();
-  };
-
-  const handleMouseUp = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    const x = e.pageX;
-    const diff = startX - x;
-
-    // If dragged more than 50px, slide to next/prev
-    if (diff > 50 && currentSlide < maxSlide) {
-      setCurrentSlide(currentSlide + 1);
-    } else if (diff < -50 && currentSlide > 0) {
-      setCurrentSlide(currentSlide - 1);
-    }
-
-    setIsDragging(false);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setStartX(e.touches[0].pageX);
-    setScrollLeft(currentSlide);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const x = e.changedTouches[0].pageX;
-    const diff = startX - x;
-
-    // If swiped more than 50px, slide to next/prev
-    if (diff > 50 && currentSlide < maxSlide) {
-      setCurrentSlide(currentSlide + 1);
-    } else if (diff < -50 && currentSlide > 0) {
-      setCurrentSlide(currentSlide - 1);
-    }
   };
 
   return (
@@ -164,23 +109,15 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
 
         {/* Carousel Container */}
         <div className="relative w-full">
-          {/* Cards Container */}
+          {/* Cards Container - Native horizontal scroll */}
           <div
-            className="overflow-hidden max-w-[1200px]"
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            className="overflow-x-auto scrollbar-hide pb-4"
+            style={{
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+            }}
           >
-            <div
-              className="flex gap-5 transition-transform duration-300 ease-out select-none"
-              style={{
-                transform: `translateX(-${currentSlide * (524 + 20)}px)`,
-                cursor: isDragging ? 'grabbing' : 'grab',
-              }}
-            >
+            <div className="flex gap-5">
               {cards.map((card: any, index: number) => {
                 const isSelected = index === selectedIndex;
 
@@ -188,11 +125,11 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
                   <button
                     key={index}
                     onClick={() => handleCardClick(index)}
-                    className="flex flex-col items-start shrink-0 w-[524px] cursor-pointer hover:opacity-90 transition-opacity"
+                    className="flex flex-col items-start shrink-0 w-[420px] cursor-pointer hover:opacity-90 transition-opacity"
                   >
-                <div className="h-[698px] relative shrink-0 w-full overflow-hidden">
+                <div className="h-[560px] relative shrink-0 w-full overflow-hidden">
                   {/* Main Card Container */}
-                  <div className="absolute h-[698px] left-0 overflow-hidden rounded-[10px] top-0 w-[524px]">
+                  <div className="absolute h-[560px] left-0 overflow-hidden rounded-[10px] top-0 w-[420px]">
                     {/* Card Image */}
                     {isFilled.image(card.image) && (
                       <div className="absolute inset-0">
@@ -206,23 +143,23 @@ const CaseStudyCards: FC<CaseStudyCardsProps> = ({ slice }) => {
                     )}
 
                     {/* Label Section (top-right overlay) */}
-                    <div className="absolute bg-[#f2f2f2] h-[118px] left-[293px] overflow-hidden rounded-bl-[10px] rounded-tr-[10px] top-0 w-[231px]">
+                    <div className="absolute bg-[#f2f2f2] h-[100px] left-[220px] overflow-hidden rounded-bl-[10px] rounded-tr-[10px] top-0 w-[200px]">
                       {/* Red Dot - only show on selected card */}
                       {isSelected && (
-                        <div className="absolute left-[106px] w-[19px] h-[19px] top-[26px]">
+                        <div className="absolute left-[90px] w-[16px] h-[16px] top-[20px]">
                           <svg
                             className="block size-full"
                             fill="none"
                             preserveAspectRatio="none"
-                            viewBox="0 0 19 19"
+                            viewBox="0 0 16 16"
                           >
-                            <circle cx="9.5" cy="9.5" fill="#F02C2C" r="9.5" />
+                            <circle cx="8" cy="8" fill="#F02C2C" r="8" />
                           </svg>
                         </div>
                       )}
 
                       {/* Label Text */}
-                      <div className="absolute flex flex-col font-mono justify-center leading-[1.2] left-[115.5px] text-[24px] text-black text-center top-[73.5px] -translate-x-1/2 -translate-y-1/2 w-[209px]">
+                      <div className="absolute flex flex-col font-mono justify-center leading-[1.2] left-[100px] text-[20px] text-black text-center top-[60px] -translate-x-1/2 -translate-y-1/2 w-[180px]">
                         <p className="m-0">{card.label}</p>
                       </div>
                     </div>

@@ -161,6 +161,13 @@
             "label": "Detail Section Title",
             "placeholder": "Accessibility (PMR) Compliance Check"
           }
+        },
+        "detail_description": {
+          "type": "Text",
+          "config": {
+            "label": "Detail Section Description",
+            "placeholder": "Ensure that architectural layouts comply with accessibility requirements..."
+          }
         }
       }
     }

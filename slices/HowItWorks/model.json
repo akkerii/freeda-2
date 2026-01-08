@@ -53,6 +53,13 @@
             "label": "Step Description",
             "placeholder": "Project type, location, regulations..."
           }
+        },
+        "bullet_points": {
+          "type": "Text",
+          "config": {
+            "label": "Bullet Points",
+            "placeholder": "Point 1\nPoint 2\nPoint 3 (separate with new lines)"
+          }
         }
       }
     }

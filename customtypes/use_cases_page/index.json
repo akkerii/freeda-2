@@ -48,6 +48,9 @@
             },
             "key_metrics": {
               "type": "SharedSlice"
+            },
+            "logo_cloud": {
+              "type": "SharedSlice"
             }
           }
         }

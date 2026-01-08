@@ -125,9 +125,16 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
           <div className="mt-16 md:mt-20 lg:mt-24">
             {/* Detail Title */}
             {cards[selectedIndex].detail_title && (
-              <h3 className="font-trap text-2xl md:text-3xl lg:text-[40px] font-semibold text-black mb-12 md:mb-16 leading-[1.1]">
+              <h3 className="font-trap text-2xl md:text-3xl lg:text-[40px] font-semibold text-black mb-4 leading-[1.1] whitespace-pre-line text-center">
                 {cards[selectedIndex].detail_title}
               </h3>
+            )}
+
+            {/* Detail Description */}
+            {cards[selectedIndex].detail_description && (
+              <p className="font-inter text-lg md:text-xl lg:text-[24px] text-black/55 leading-[1.45] tracking-[-0.12px] mb-12 md:mb-16 max-w-[800px] mx-auto text-center">
+                {cards[selectedIndex].detail_description}
+              </p>
             )}
 
             {/* Steps Container */}
@@ -151,13 +158,13 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
                         isImageLeft ? "lg:flex-row" : "lg:flex-row-reverse"
                       )}
                     >
-                      {/* Image */}
+                      {/* Image with Freeda logo badge */}
                       {isFilled.image(step.step_image) && (
-                        <div className="relative w-full lg:w-[523px] h-[400px] lg:h-[560px] shrink-0 rounded-[10px] overflow-hidden">
+                        <div className="relative w-full lg:w-[523px] h-[400px] lg:h-[558px] shrink-0 rounded-[10px] overflow-hidden">
                           <PrismicNextImage
                             field={step.step_image}
                             fill
-                            className="object-cover grayscale"
+                            className="object-cover"
                             fallbackAlt=""
                           />
                         </div>
@@ -165,11 +172,6 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
 
                       {/* Content */}
                       <div className="flex flex-col gap-6 flex-1">
-                        {/* Icon Badge */}
-                        <div className="w-[76px] h-[76px] rounded-full bg-[#F02C2C] flex items-center justify-center shrink-0">
-                          <span className="font-trap text-white text-2xl font-semibold">{stepNum}</span>
-                        </div>
-
                         {/* Title */}
                         <h4 className="font-trap text-xl md:text-2xl font-semibold text-black leading-[1.2]">
                           {step.step_title}
@@ -190,58 +192,26 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
                           </div>
                         )}
 
-                        {/* Tag Sections */}
+                        {/* Tags - Vertical layout, one per line with red dot */}
                         <div className="flex flex-col gap-4 mt-2">
-                          {/* Section 1 */}
-                          {step.tags_section1 && (
-                            <div>
-                              {step.tags_section1_title && (
-                                <p className="font-inter text-sm font-semibold text-black/80 mb-2">{step.tags_section1_title}</p>
-                              )}
-                              <div className="flex flex-wrap gap-2">
-                                {step.tags_section1.split(',').map((tag: string, idx: number) => (
-                                  <div key={idx} className="flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] rounded-full">
-                                    <div className="w-[6px] h-[6px] rounded-full bg-[#F02C2C]" />
-                                    <span className="font-inter text-sm text-black/70">{tag.trim()}</span>
-                                  </div>
-                                ))}
-                              </div>
+                          {step.tags_section1 && step.tags_section1.split(',').map((tag: string, idx: number) => (
+                            <div key={`s1-${idx}`} className="inline-flex items-center gap-[10px] px-4 py-[7px] bg-[#F0F0F0] rounded-[5px]" style={{ width: 'fit-content' }}>
+                              <div className="w-[8px] h-[8px] rounded-full bg-[#F02C2C] shrink-0" />
+                              <span className="font-mono text-[18px] text-black leading-[1.2]">{tag.trim()}</span>
                             </div>
-                          )}
-
-                          {/* Section 2 */}
-                          {step.tags_section2 && (
-                            <div>
-                              {step.tags_section2_title && (
-                                <p className="font-inter text-sm font-semibold text-black/80 mb-2">{step.tags_section2_title}</p>
-                              )}
-                              <div className="flex flex-wrap gap-2">
-                                {step.tags_section2.split(',').map((tag: string, idx: number) => (
-                                  <div key={idx} className="flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] rounded-full">
-                                    <div className="w-[6px] h-[6px] rounded-full bg-[#F02C2C]" />
-                                    <span className="font-inter text-sm text-black/70">{tag.trim()}</span>
-                                  </div>
-                                ))}
-                              </div>
+                          ))}
+                          {step.tags_section2 && step.tags_section2.split(',').map((tag: string, idx: number) => (
+                            <div key={`s2-${idx}`} className="inline-flex items-center gap-[10px] px-4 py-[7px] bg-[#F0F0F0] rounded-[5px]" style={{ width: 'fit-content' }}>
+                              <div className="w-[8px] h-[8px] rounded-full bg-[#F02C2C] shrink-0" />
+                              <span className="font-mono text-[18px] text-black leading-[1.2]">{tag.trim()}</span>
                             </div>
-                          )}
-
-                          {/* Section 3 */}
-                          {step.tags_section3 && (
-                            <div>
-                              {step.tags_section3_title && (
-                                <p className="font-inter text-sm font-semibold text-black/80 mb-2">{step.tags_section3_title}</p>
-                              )}
-                              <div className="flex flex-wrap gap-2">
-                                {step.tags_section3.split(',').map((tag: string, idx: number) => (
-                                  <div key={idx} className="flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] rounded-full">
-                                    <div className="w-[6px] h-[6px] rounded-full bg-[#F02C2C]" />
-                                    <span className="font-inter text-sm text-black/70">{tag.trim()}</span>
-                                  </div>
-                                ))}
-                              </div>
+                          ))}
+                          {step.tags_section3 && step.tags_section3.split(',').map((tag: string, idx: number) => (
+                            <div key={`s3-${idx}`} className="inline-flex items-center gap-[10px] px-4 py-[7px] bg-[#F0F0F0] rounded-[5px]" style={{ width: 'fit-content' }}>
+                              <div className="w-[8px] h-[8px] rounded-full bg-[#F02C2C] shrink-0" />
+                              <span className="font-mono text-[18px] text-black leading-[1.2]">{tag.trim()}</span>
                             </div>
-                          )}
+                          ))}
                         </div>
                       </div>
                     </div>

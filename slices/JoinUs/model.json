@@ -49,6 +49,20 @@
             "constraint": {},
             "thumbnails": []
           }
+        },
+        "card_title": {
+          "type": "Text",
+          "config": {
+            "label": "Card Title",
+            "placeholder": "Explain the idea"
+          }
+        },
+        "card_description": {
+          "type": "Text",
+          "config": {
+            "label": "Card Description",
+            "placeholder": "Writing for websites is both simple and complex..."
+          }
         }
       },
       "items": {}

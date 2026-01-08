@@ -82,9 +82,20 @@ const HowItWorks = ({ slice }: HowItWorksProps) => {
 
                   {/* Description */}
                   {item.step_description && (
-                    <p className="font-inter text-base md:text-lg font-normal text-black/55 leading-[145%] tracking-[-0.09px] m-0">
+                    <p className="font-inter text-base md:text-lg font-medium text-black/55 leading-[145%] tracking-[-0.09px] m-0">
                       {item.step_description}
                     </p>
+                  )}
+
+                  {/* Bullet Points */}
+                  {item.bullet_points && (
+                    <ul className="list-disc list-inside font-inter text-base md:text-lg font-normal text-black/55 leading-[145%] tracking-[-0.09px] m-0 mt-2 pl-2">
+                      {item.bullet_points.split('\n').map((point: string, idx: number) => (
+                        point.trim() && (
+                          <li key={idx} className="m-0">{point.trim()}</li>
+                        )
+                      ))}
+                    </ul>
                   )}
 
                   {/* Red Dot */}

@@ -20,7 +20,7 @@ export default async function WorkingWithFreedaPage() {
 
   return (
     <main className="relative">
-      <Navigation theme="light" />
+      <Navigation theme="dark" />
       <SliceZone slices={processedSlices as any} components={components} />
     </main>
   );

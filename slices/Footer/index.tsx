@@ -91,10 +91,10 @@ const Footer = ({ slice }: FooterProps) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="content-stretch flex flex-col items-center relative w-full bg-white px-5 md:px-10 py-12 md:py-16 lg:py-0"
+      className="content-stretch flex flex-col items-center relative w-full bg-white px-0 py-12 md:py-16 lg:py-0"
     >
       {/* Footer Section */}
-      <div className="relative w-full max-w-[1250px] overflow-hidden min-h-[400px] lg:min-h-[657px]">
+      <div className="relative w-full max-w-[1512px] overflow-hidden min-h-[400px] lg:min-h-[500px]">
         {/* Background Decorative Elements - Desktop Only */}
         <div className="absolute left-0 top-0 w-full h-full pointer-events-none">
           {/* Freeda X Logo */}
@@ -104,14 +104,14 @@ const Footer = ({ slice }: FooterProps) => {
             </svg>
           </div>
           {/* Freeda. Text */}
-          <div className="absolute flex flex-col font-['PP_Frama:Regular',sans-serif] justify-center leading-[0] not-italic text-[#ededed] tracking-[-0.05em] -translate-y-1/2 hidden xl:flex xl:text-[220px] xl:left-[30%] 2xl:text-[270px] 2xl:left-[389.8px] top-[168.02px]">
+          <div className="absolute flex flex-col font-frama justify-center leading-[0] not-italic text-[#ededed] tracking-[-0.05em] -translate-y-1/2 hidden xl:flex xl:text-[180px] xl:left-[25%] 2xl:text-[220px] 2xl:left-[30%] 3xl:text-[270px] top-[168.02px]">
             <p className="leading-[normal] whitespace-nowrap">Freeda.</p>
           </div>
         </div>
 
         {/* Footer Content Box */}
-        <footer className="relative lg:absolute bg-[rgba(242,242,242,0.4)] w-full lg:left-0 lg:top-[168px] rounded-[10px] px-6 md:px-8 lg:px-12 py-12 md:py-16 lg:pb-[120px] lg:pt-[80px]">
-          <div className="flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[120px] items-start w-full">
+        <footer className="relative lg:absolute bg-[rgba(242,242,242,0.4)] w-full lg:left-0 lg:top-[168px] rounded-none lg:rounded-[10px] px-5 md:px-8 lg:px-12 py-10 md:py-12 lg:pb-[60px] lg:pt-[60px]">
+          <div className="flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[80px] items-start w-full">
             {/* Left Content */}
             <div className="flex flex-col gap-8 md:gap-10 lg:gap-[56px] w-full lg:flex-1">
               {/* Logo placeholder and tagline */}
