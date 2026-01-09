@@ -1,7 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 
 export type StatsByNumbersProps = SliceComponentProps<Content.StatsByNumbersSlice>;
+
+// Parse number, prefix and suffix from stat value (e.g., "$20B" -> { prefix: "$", number: 20, suffix: "B" })
+const parseStatValue = (value: string) => {
+  const match = value.match(/^([^\d]*)([\d,.]+)(.*)$/);
+  if (match) {
+    const prefix = match[1] || "";
+    const number = parseFloat(match[2].replace(/,/g, ""));
+    const suffix = match[3] || "";
+    return { prefix, number, suffix };
+  }
+  return { prefix: "", number: 0, suffix: value };
+};
+
+// Format number with commas
+const formatNumber = (num: number) => {
+  return Math.round(num).toLocaleString();
+};
+
+// Animated counter component
+const AnimatedNumber = ({ value }: { value: string }) => {
+  const [displayValue, setDisplayValue] = useState("0");
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimated) {
+            setHasAnimated(true);
+            const { prefix, number, suffix } = parseStatValue(value);
+            const duration = 2000; // 2 seconds
+            const steps = 60;
+            const stepDuration = duration / steps;
+            let currentStep = 0;
+
+            const timer = setInterval(() => {
+              currentStep++;
+              const progress = currentStep / steps;
+              // Ease out cubic for smooth deceleration
+              const easedProgress = 1 - Math.pow(1 - progress, 3);
+              const currentValue = number * easedProgress;
+              setDisplayValue(prefix + formatNumber(currentValue) + suffix);
+
+              if (currentStep >= steps) {
+                clearInterval(timer);
+                setDisplayValue(prefix + formatNumber(number) + suffix);
+              }
+            }, stepDuration);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [value, hasAnimated]);
+
+  return (
+    <span
+      ref={ref}
+      className="font-trap text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-semibold leading-[1] text-[#F02C2C] tracking-[-2px]"
+    >
+      {displayValue}
+    </span>
+  );
+};
 
 const StatsByNumbers = ({ slice }: StatsByNumbersProps) => {
   return (
@@ -25,11 +99,9 @@ const StatsByNumbers = ({ slice }: StatsByNumbersProps) => {
               key={index}
               className="flex flex-col items-center text-center gap-4"
             >
-              {/* Stat Value - Large Red Number */}
+              {/* Stat Value - Animated Large Red Number */}
               {item.stat_value && (
-                <span className="font-trap text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-semibold leading-[1] text-[#F02C2C] tracking-[-2px]">
-                  {item.stat_value}
-                </span>
+                <AnimatedNumber value={item.stat_value} />
               )}
 
               {/* Stat Label */}

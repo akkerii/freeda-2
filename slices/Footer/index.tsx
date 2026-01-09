@@ -2,14 +2,11 @@
 
 import type { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
-import { PrismicNextLink } from "@prismicio/next";
 
 export type FooterProps = SliceComponentProps<Content.FooterSlice>;
 
 // SVG Paths from Figma export
 const svgPaths = {
-  // Freeda X logo
-  logo: "M230.391 41.5113H282.266V0H223.805L141.133 82.6988L58.4614 0H0V41.5113H51.8757C78.2454 41.5113 99.6218 62.8878 99.6218 89.2575V193.009C99.6218 219.379 78.2454 240.755 51.8757 240.755H0V282.266H58.4614L141.133 199.595L223.805 282.266H282.266V240.755H230.391C204.021 240.755 182.644 219.379 182.644 193.009V89.2575C182.644 62.8878 204.021 41.5113 230.391 41.5113Z",
   // Instagram
   instagram: "M12 2.163C15.204 2.163 15.584 2.175 16.85 2.233C20.102 2.381 21.621 3.924 21.769 7.152C21.827 8.417 21.838 8.797 21.838 12.001C21.838 15.206 21.826 15.585 21.769 16.85C21.62 20.075 20.105 21.621 16.85 21.769C15.584 21.827 15.206 21.839 12 21.839C8.796 21.839 8.416 21.827 7.151 21.769C3.891 21.62 2.38 20.07 2.232 16.849C2.174 15.584 2.162 15.205 2.162 12C2.162 8.796 2.175 8.417 2.232 7.151C2.381 3.924 3.896 2.38 7.151 2.232C8.417 2.175 8.796 2.163 12 2.163ZM12 0C8.741 0 8.333 0.014 7.053 0.072C2.695 0.272 0.273 2.69 0.073 7.052C0.014 8.333 0 8.741 0 12C0 15.259 0.014 15.668 0.072 16.948C0.272 21.306 2.69 23.728 7.052 23.928C8.333 23.986 8.741 24 12 24C15.259 24 15.668 23.986 16.948 23.928C21.302 23.728 23.73 21.31 23.927 16.948C23.986 15.668 24 15.259 24 12C24 8.741 23.986 8.333 23.928 7.053C23.732 2.699 21.311 0.273 16.949 0.073C15.668 0.014 15.259 0 12 0ZM12 5.838C8.597 5.838 5.838 8.597 5.838 12C5.838 15.403 8.597 18.163 12 18.163C15.403 18.163 18.162 15.404 18.162 12C18.162 8.597 15.403 5.838 12 5.838ZM12 16C9.791 16 8 14.21 8 12C8 9.791 9.791 8 12 8C14.209 8 16 9.791 16 12C16 14.21 14.209 16 12 16ZM18.406 4.155C17.61 4.155 16.965 4.8 16.965 5.595C16.965 6.39 17.61 7.035 18.406 7.035C19.201 7.035 19.845 6.39 19.845 5.595C19.845 4.8 19.201 4.155 18.406 4.155Z",
   // LinkedIn background
@@ -95,18 +92,8 @@ const Footer = ({ slice }: FooterProps) => {
     >
       {/* Footer Section */}
       <div className="relative w-full max-w-[1800px] lg:min-h-[580px]">
-        {/* Background Decorative Elements - Desktop Only */}
-        <div className="absolute left-0 top-0 w-full h-full pointer-events-none">
-          {/* Freeda X Logo - takes 3/14 of grey box width */}
-          <div className="absolute h-[282.266px] w-[calc((100%-80px)*3/14)] left-[40px] top-[26.88px] hidden xl:block">
-            <svg className="block h-full aspect-square" fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 282.266 282.266">
-              <path d={svgPaths.logo} fill="#EDEDED" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Freeda. Text - positioned after X logo with small gap */}
-        <div className="absolute font-frama text-[#ededed] tracking-[-0.05em] hidden xl:block xl:text-[clamp(200px,18vw,320px)] left-[380px] top-[48px] pointer-events-none z-0">
+        {/* Freeda. Text - background decoration */}
+        <div className="absolute font-frama text-[#ededed] tracking-[-0.05em] hidden xl:block xl:text-[clamp(200px,18vw,320px)] left-[40px] top-[48px] pointer-events-none z-0">
           <p className="leading-none whitespace-nowrap m-0">Freeda.</p>
         </div>
 
@@ -116,9 +103,13 @@ const Footer = ({ slice }: FooterProps) => {
           <div className="w-full px-5 md:px-8 lg:px-[60px] flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[80px] items-start lg:justify-end">
             {/* Left Content */}
             <div className="flex flex-col gap-8 md:gap-10 lg:gap-[56px] w-full lg:w-[280px] lg:shrink-0">
-              {/* Logo placeholder and tagline */}
-              <div className="flex flex-col gap-2">
-                <div className="h-[35px] w-[100px]" />
+              {/* Logo and tagline */}
+              <div className="flex flex-col items-center lg:items-start gap-2">
+                <img
+                  src="/images/freeda-logo-dark.svg"
+                  alt="Freeda"
+                  className="h-[35px] w-auto"
+                />
                 <p className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px]">
                   {slice.primary.company_tagline || "Descriptive line about what your company does."}
                 </p>
@@ -165,30 +156,28 @@ const Footer = ({ slice }: FooterProps) => {
                 if (prismicLinks.length === 0 && !usesFallback) return null;
 
                 return (
-                  <nav key={columnName} className="flex flex-col gap-2">
+                  <div key={columnName} className="flex flex-col gap-2">
                     <HeaderText text={columnName} />
                     {hasNavData ? (
                       prismicLinks.map((link, j) => (
-                        <PrismicNextLink
+                        <span
                           key={j}
-                          field={link.link_url}
-                          className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px] hover:text-black transition-colors"
+                          className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px]"
                         >
                           {link.link_text}
-                        </PrismicNextLink>
+                        </span>
                       ))
                     ) : (
                       fallbackLinks.map((link, j) => (
-                        <a
+                        <span
                           key={j}
-                          href={link.url}
-                          className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px] hover:text-black transition-colors"
+                          className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px]"
                         >
                           {link.text}
-                        </a>
+                        </span>
                       ))
                     )}
-                  </nav>
+                  </div>
                 );
               })}
             </div>
