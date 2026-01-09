@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import type { GlobalPresenceSlice } from "@/prismicio-types";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink, PrismicNextImage } from "@prismicio/next";
 
 export type GlobalPresenceProps = SliceComponentProps<GlobalPresenceSlice>;
+
+// Map aspect ratio (width / height) - adjust this to match your world-map.svg
+const MAP_ASPECT_RATIO = 2.1; // approximate world map ratio
 
 // Location Marker with radar pulse effect
 const LocationMarker = ({
@@ -16,15 +19,15 @@ const LocationMarker = ({
   isActive = false,
   onClick,
 }: {
-  left: string;
-  top: string;
+  left: number;
+  top: number;
   hasPulse?: boolean;
   isActive?: boolean;
   onClick?: () => void;
 }) => (
   <div
     className="absolute cursor-pointer z-20"
-    style={{ left, top, transform: "translate(-50%, -50%)" }}
+    style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
     onClick={onClick}
   >
     {/* Radar pulse rings - always show for all markers */}
@@ -42,6 +45,47 @@ const LocationMarker = ({
 
 const GlobalPresence = ({ slice }: GlobalPresenceProps) => {
   const [activeLocation, setActiveLocation] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [mapBounds, setMapBounds] = useState({ offsetX: 0, offsetY: 0, width: 100, height: 100 });
+
+  // Calculate the actual map bounds within the container (accounting for object-contain)
+  useEffect(() => {
+    const calculateBounds = () => {
+      if (!containerRef.current) return;
+
+      const container = containerRef.current;
+      const containerWidth = container.offsetWidth;
+      const containerHeight = container.offsetHeight;
+      const containerRatio = containerWidth / containerHeight;
+
+      let mapWidth, mapHeight, offsetX, offsetY;
+
+      if (containerRatio > MAP_ASPECT_RATIO) {
+        // Container is wider than map - map will have horizontal letterboxing
+        mapHeight = containerHeight;
+        mapWidth = containerHeight * MAP_ASPECT_RATIO;
+        offsetX = (containerWidth - mapWidth) / 2;
+        offsetY = 0;
+      } else {
+        // Container is taller than map - map will have vertical letterboxing
+        mapWidth = containerWidth;
+        mapHeight = containerWidth / MAP_ASPECT_RATIO;
+        offsetX = 0;
+        offsetY = (containerHeight - mapHeight) / 2;
+      }
+
+      setMapBounds({
+        offsetX: (offsetX / containerWidth) * 100,
+        offsetY: (offsetY / containerHeight) * 100,
+        width: (mapWidth / containerWidth) * 100,
+        height: (mapHeight / containerHeight) * 100,
+      });
+    };
+
+    calculateBounds();
+    window.addEventListener("resize", calculateBounds);
+    return () => window.removeEventListener("resize", calculateBounds);
+  }, []);
 
   const handleDotClick = (index: number) => {
     setActiveLocation(activeLocation === index ? null : index);
@@ -51,12 +95,20 @@ const GlobalPresence = ({ slice }: GlobalPresenceProps) => {
     setActiveLocation(null);
   };
 
+  // Convert marker position from map-relative % to container-relative %
+  const getAdjustedPosition = (x: number, y: number) => {
+    return {
+      left: mapBounds.offsetX + (x / 100) * mapBounds.width,
+      top: mapBounds.offsetY + (y / 100) * mapBounds.height,
+    };
+  };
+
   // Only show markers from Prismic items - no defaults
   const markers =
     slice.items && slice.items.length > 0
       ? slice.items.map((item) => ({
-          left: `${item.position_x || 50}%`,
-          top: `${item.position_y || 50}%`,
+          x: item.position_x || 50,
+          y: item.position_y || 50,
           hasPulse: item.has_pulse || false,
         }))
       : [];
@@ -83,7 +135,7 @@ const GlobalPresence = ({ slice }: GlobalPresenceProps) => {
         </div>
 
         {/* Map Section */}
-        <div className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[593px]">
+        <div ref={containerRef} className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[593px]">
           {/* SVG World Map from Figma */}
           <div className="absolute inset-0">
             <Image
@@ -95,17 +147,20 @@ const GlobalPresence = ({ slice }: GlobalPresenceProps) => {
             />
           </div>
 
-          {/* Location Markers */}
-          {markers.map((pos, i) => (
-            <LocationMarker
-              key={i}
-              left={pos.left}
-              top={pos.top}
-              hasPulse={pos.hasPulse}
-              isActive={activeLocation === i}
-              onClick={() => handleDotClick(i)}
-            />
-          ))}
+          {/* Location Markers - positioned relative to actual map bounds */}
+          {markers.map((marker, i) => {
+            const pos = getAdjustedPosition(marker.x, marker.y);
+            return (
+              <LocationMarker
+                key={i}
+                left={pos.left}
+                top={pos.top}
+                hasPulse={marker.hasPulse}
+                isActive={activeLocation === i}
+                onClick={() => handleDotClick(i)}
+              />
+            );
+          })}
 
           {/* Info Card - Shows when a marker is clicked */}
           {activeLocation !== null && slice.items && slice.items[activeLocation] && (

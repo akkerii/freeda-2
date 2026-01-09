@@ -2,69 +2,53 @@
   "id": "use_case_hero",
   "type": "SharedSlice",
   "name": "UseCaseHero",
-  "description": "Dark hero section with overlapping images and centered content for use case pages",
+  "description": "Dark hero section with centered content for use case pages",
   "variations": [
     {
       "id": "default",
       "name": "Default",
       "docURL": "...",
       "version": "initial",
-      "description": "Dark hero with three overlapping images, badge, heading, and description",
+      "description": "Dark hero with centered title, description, report card, image and CTA button",
       "imageUrl": "",
       "primary": {
-        "badge_text": {
+        "title": {
           "type": "Text",
           "config": {
-            "label": "Badge Text",
-            "placeholder": "Uses cases"
-          }
-        },
-        "heading": {
-          "type": "StructuredText",
-          "config": {
-            "label": "Heading",
-            "placeholder": "Real use. Real impact.",
-            "single": "heading1"
+            "label": "Title",
+            "placeholder": "Use Cases\n& Cases Study"
           }
         },
         "description": {
-          "type": "StructuredText",
-          "config": {
-            "label": "Description",
-            "placeholder": "Freeda is not used in theory. It is applied on real projects, under real regulatory and operational constraints.",
-            "allowTargetBlank": true,
-            "multi": "paragraph, strong, em"
-          }
-        },
-        "image_left": {
-          "type": "Image",
-          "config": {
-            "label": "Left Background Image",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "image_center": {
-          "type": "Image",
-          "config": {
-            "label": "Center Main Image",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "image_right": {
-          "type": "Image",
-          "config": {
-            "label": "Right Foreground Image",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
-        "counter_number": {
           "type": "Text",
           "config": {
-            "label": "Counter Number",
-            "placeholder": "1345"
+            "label": "Description",
+            "placeholder": "Concrete applications, real projects\nFreeda is used across a wide range of applications"
+          }
+        },
+        "background_image": {
+          "type": "Image",
+          "config": {
+            "label": "Background Image (Building)",
+            "constraint": {
+              "width": 523,
+              "height": 558
+            },
+            "thumbnails": []
+          }
+        },
+        "button_text": {
+          "type": "Text",
+          "config": {
+            "label": "Button Text",
+            "placeholder": "→ Explore Use Cases & Cases Study"
+          }
+        },
+        "button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Button Link",
+            "allowTargetBlank": true
           }
         }
       },
