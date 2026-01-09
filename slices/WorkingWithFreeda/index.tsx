@@ -10,10 +10,10 @@ const WorkingWithFreeda = ({ slice }: WorkingWithFreedaProps) => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="relative w-full h-[550px] sm:h-[650px] md:h-[750px] lg:h-[850px] overflow-hidden bg-white"
+      className="relative w-full h-[550px] sm:h-[650px] md:h-[750px] lg:h-[850px] overflow-hidden bg-[#202020]"
     >
-      {/* Background Image - stops before white space */}
-      <div className="absolute left-0 top-0 bottom-0 right-[150px] sm:right-[200px] md:right-[300px] lg:right-[400px] xl:right-[500px]">
+      {/* Background Video/Image - Left Side */}
+      <div className="absolute left-0 top-0 bottom-0 w-full lg:w-[55%]">
         {slice.primary.background_image?.url ? (
           <img
             src={slice.primary.background_image.url}
@@ -33,9 +33,9 @@ const WorkingWithFreeda = ({ slice }: WorkingWithFreedaProps) => {
         )}
       </div>
 
-      {/* Dark Content Box - Overlapping on Right */}
-      <div className="absolute right-[50px] sm:right-[100px] md:right-[150px] lg:right-[200px] xl:right-[250px] top-0 bottom-0 w-[calc(100%-50px)] sm:w-[400px] md:w-[520px] lg:w-[650px] xl:w-[700px] bg-[#202020] h-full rounded-[10px]">
-        <div className="flex flex-col gap-6 sm:gap-8 md:gap-10 lg:gap-12 items-start justify-center h-full w-full py-10 sm:py-12 px-6 sm:px-10 md:px-14 lg:px-[80px] xl:px-[100px]">
+      {/* Dark Content Box - Right Side, Edge to Edge */}
+      <div className="absolute right-0 top-0 bottom-0 w-full sm:w-[400px] md:w-[520px] lg:w-[600px] xl:w-[700px] bg-[#202020] h-full rounded-l-[10px]">
+        <div className="flex flex-col gap-6 sm:gap-8 md:gap-10 lg:gap-12 items-start justify-center h-full w-full py-10 sm:py-12 px-6 sm:px-10 md:px-14 lg:px-[80px]">
           {/* Title */}
           <h2 className="font-trap font-semibold leading-[110%] text-[32px] sm:text-[40px] md:text-[50px] lg:text-[58px] xl:text-[64px] text-white m-0">
             Working{" "}
