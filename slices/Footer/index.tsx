@@ -92,9 +92,13 @@ const Footer = ({ slice }: FooterProps) => {
     >
       {/* Footer Section */}
       <div className="relative w-full max-w-[1800px] lg:min-h-[580px]">
-        {/* Freeda. Text - background decoration */}
-        <div className="absolute font-frama text-[#ededed] tracking-[-0.05em] hidden xl:block xl:text-[clamp(200px,18vw,320px)] left-[40px] top-[48px] pointer-events-none z-0">
-          <p className="leading-none whitespace-nowrap m-0">Freeda.</p>
+        {/* X Freeda. Logo - background decoration */}
+        <div className="absolute left-[40px] top-[20px] pointer-events-none z-0 hidden xl:block">
+          <img
+            src="/images/freeda-logo-footer.svg"
+            alt=""
+            className="h-[280px] w-auto"
+          />
         </div>
 
         {/* Footer Content Box */}
@@ -103,17 +107,10 @@ const Footer = ({ slice }: FooterProps) => {
           <div className="w-full px-5 md:px-8 lg:px-[60px] flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-[80px] items-start lg:justify-end">
             {/* Left Content */}
             <div className="flex flex-col gap-8 md:gap-10 lg:gap-[56px] w-full lg:w-[280px] lg:shrink-0">
-              {/* Logo and tagline */}
-              <div className="flex flex-col items-center lg:items-start gap-2">
-                <img
-                  src="/images/freeda-logo-dark.svg"
-                  alt="Freeda"
-                  className="h-[35px] w-auto"
-                />
-                <p className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px]">
-                  {slice.primary.company_tagline || "Descriptive line about what your company does."}
-                </p>
-              </div>
+              {/* Tagline */}
+              <p className="font-inter text-sm md:text-base font-medium text-black/55 leading-[1.45] tracking-[-0.08px] text-center lg:text-left">
+                {slice.primary.company_tagline || "Descriptive line about what your company does."}
+              </p>
 
               {/* Social links */}
               <nav className="flex gap-6 items-center">

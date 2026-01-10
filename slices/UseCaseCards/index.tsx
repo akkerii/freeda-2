@@ -27,6 +27,28 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="relative w-full bg-white py-16 md:py-20 lg:py-24 overflow-hidden"
     >
+      {/* Fixed Floating Navigation - Always visible */}
+      {cards.length > 0 && (
+        <div className="fixed right-4 md:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-50">
+          <div className="bg-[#F2F2F2] rounded-[10px] p-3 md:p-4 flex flex-col gap-4 md:gap-5 shadow-lg max-w-[180px] md:max-w-[220px]">
+            {cards.map((card: any, idx: number) => (
+              <button
+                key={idx}
+                onClick={() => setSelectedIndex(idx)}
+                className={clsx(
+                  "font-trap text-[13px] md:text-[15px] leading-[1.2] text-left transition-colors",
+                  idx === selectedIndex
+                    ? "font-bold text-black"
+                    : "font-semibold text-[#D2D2D2] hover:text-black/50"
+                )}
+              >
+                {card.card_title}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 lg:px-[67px]">
         {/* Section Title */}
         {slice.primary.section_title && (
@@ -123,26 +145,6 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
         {/* Detail View - Dynamic Steps Section */}
         {cards[selectedIndex] && (
           <div className="mt-16 md:mt-20 lg:mt-24 relative min-h-[400px]">
-            {/* Sticky Sidebar Navigation - Desktop only */}
-            <div className="hidden lg:block absolute right-[-120px] xl:right-[-180px] top-[30px] h-full">
-              <div className="sticky top-[150px] bg-[#F2F2F2] rounded-[5px] p-4 flex flex-col gap-6">
-                {cards.map((card: any, idx: number) => (
-                  <button
-                    key={idx}
-                    onClick={() => setSelectedIndex(idx)}
-                    className={clsx(
-                      "font-trap text-[16px] leading-[1.2] text-left transition-colors",
-                      idx === selectedIndex
-                        ? "font-bold text-black"
-                        : "font-semibold text-[#D2D2D2] hover:text-black/50"
-                    )}
-                  >
-                    {card.card_title}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {/* Detail Title */}
             {cards[selectedIndex].detail_title && (
               <h3 className="font-trap text-2xl md:text-3xl lg:text-[40px] font-semibold text-black mb-4 leading-[1.1] whitespace-pre-line text-center">
