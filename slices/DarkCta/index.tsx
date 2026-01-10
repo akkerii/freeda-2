@@ -12,19 +12,19 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
       className="relative bg-[#202020] overflow-hidden"
     >
       {/* Content Container */}
-      <div className="relative z-10 max-w-[1512px] mx-auto px-5 md:px-[64px] pt-[40px] md:pt-[50px] pb-0">
+      <div className="relative z-10 max-w-[1512px] mx-auto px-5 md:px-[64px] pt-[50px] md:pt-[80px] pb-0">
         {/* Header Section */}
-        <div className="flex flex-col items-center gap-[10px] mb-[24px]">
+        <div className="flex flex-col items-center gap-[12px] mb-[40px]">
           {/* Title */}
           {slice.primary.title && (
-            <h2 className="font-trap text-3xl sm:text-4xl md:text-[50px] font-semibold leading-[110%] tracking-[-0.02em] text-white text-center m-0 whitespace-pre-line">
+            <h2 className="font-trap text-2xl sm:text-3xl md:text-[40px] lg:text-[48px] font-semibold leading-[110%] tracking-[-0.02em] text-white text-center m-0 whitespace-pre-line">
               {slice.primary.title}
             </h2>
           )}
 
           {/* Description */}
           {slice.primary.description && (
-            <div className="font-inter text-sm sm:text-base md:text-[18px] font-normal leading-[145%] tracking-[-0.09px] text-white/65 text-center max-w-[705px] [&_p]:m-0">
+            <div className="font-inter text-sm sm:text-base md:text-[16px] lg:text-[18px] font-normal leading-[145%] tracking-[-0.09px] text-white/65 text-center max-w-[650px] [&_p]:m-0">
               <PrismicRichText field={slice.primary.description} />
             </div>
           )}
@@ -35,11 +35,11 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
           {/* Image and Use Cases Container */}
           <div className="relative w-full">
             {/* Main composed image - compact size like Figma, cropped to show ~90% */}
-            <div className="relative w-full max-w-[900px] mx-auto overflow-hidden h-[500px] md:h-[640px]">
+            <div className="relative w-full max-w-[950px] mx-auto overflow-hidden h-[400px] md:h-[600px]">
               <img
                 src={slice.primary.image?.url || "/images/dark-cta-hero.svg"}
                 alt={slice.primary.image?.alt || "Use Cases Composition"}
-                className="w-full h-auto"
+                className="w-full h-full object-cover object-top"
               />
 
               {/* CTA Button - centered horizontally, overlapping bottom of image */}
@@ -57,13 +57,13 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
 
             {/* Use Cases List - Desktop: positioned along right side of building image */}
             {slice.items && slice.items.length > 0 && (
-              <div className="hidden xl:flex flex-col justify-between absolute right-[12%] top-[-5%] bottom-[5%]">
+              <div className="hidden xl:flex flex-col justify-between absolute right-[10.5%] top-[-25ni%] bottom-[8%]">
                 {slice.items.map((item, index) => (
-                  <div key={index} className="flex flex-col items-center w-[140px]">
+                  <div key={index} className="flex flex-col items-center w-[160px]">
                     {/* Red Dot - above text */}
                     <div className="w-[18px] h-[18px] rounded-full bg-[#F02C2C] flex-shrink-0 mb-3" />
                     {/* Label - center aligned */}
-                    <span className="font-mono text-[16px] font-normal leading-[140%] text-white text-center whitespace-pre-line">
+                    <span className="font-mono text-[16px] font-bold leading-[145%] text-white text-center whitespace-pre-line">
                       {item.use_case_label}
                     </span>
                   </div>
@@ -89,8 +89,8 @@ const DarkCta = ({ slice }: DarkCtaProps) => {
             <div className="flex xl:hidden flex-wrap justify-center gap-6 py-6">
               {slice.items.map((item, index) => (
                 <div key={index} className="flex flex-col items-center">
-                  <div className="w-[14px] h-[14px] rounded-full bg-[#F02C2C] flex-shrink-0 mb-2" />
-                  <span className="font-mono text-sm font-normal leading-[145%] text-white text-center max-w-[100px]">
+                  <div className="w-[16px] h-[16px] rounded-full bg-[#F02C2C] flex-shrink-0 mb-2" />
+                  <span className="font-mono text-[14px] sm:text-[16px] font-bold leading-[145%] text-white text-center max-w-[120px]">
                     {item.use_case_label}
                   </span>
                 </div>

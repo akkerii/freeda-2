@@ -49,7 +49,56 @@
               "step_image": {
                 "type": "Image",
                 "config": {
-                  "label": "Step Image",
+                  "label": "Step Image (single image)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "use_composition": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Use Image Composition",
+                  "default_value": false,
+                  "placeholder_false": "Single Image",
+                  "placeholder_true": "Composition (3 images)"
+                }
+              },
+              "use_lottie": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Use Lottie Animation",
+                  "default_value": false,
+                  "placeholder_false": "Static",
+                  "placeholder_true": "Animated"
+                }
+              },
+              "lottie_url": {
+                "type": "Text",
+                "config": {
+                  "label": "Lottie Animation URL",
+                  "placeholder": "/animations/step1-config.json"
+                }
+              },
+              "composition_main_image": {
+                "type": "Image",
+                "config": {
+                  "label": "Composition: Main Image (large, right)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "composition_card_image": {
+                "type": "Image",
+                "config": {
+                  "label": "Composition: Card Image (top right)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "composition_small_image": {
+                "type": "Image",
+                "config": {
+                  "label": "Composition: Small Image (bottom left)",
                   "constraint": {},
                   "thumbnails": []
                 }

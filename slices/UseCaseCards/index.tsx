@@ -1,10 +1,12 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC, useState, useEffect } from "react";
 import { isFilled } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 import clsx from "clsx";
+import UseCaseImageComposition from "@/components/UseCaseImageComposition";
+import UseCaseLottieAnimation from "@/components/UseCaseLottieAnimation";
 
 // Type will be generated after pushing to Prismic
 export type UseCaseCardsProps = SliceComponentProps<any>;
@@ -12,6 +14,44 @@ export type UseCaseCardsProps = SliceComponentProps<any>;
 const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
   const cards = slice.items || [];
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+
+  // Track header and footer visibility to hide nav when they're in view
+  useEffect(() => {
+    const checkVisibility = () => {
+      // Find header (Navigation) and footer elements
+      const header = document.querySelector('[data-name="Hero"]') ||
+                     document.querySelector('header') ||
+                     document.querySelector('nav');
+      const footer = document.querySelector('[data-name="Footer"]') ||
+                     document.querySelector('footer');
+
+      let headerVisible = false;
+      let footerVisible = false;
+
+      if (header) {
+        const rect = header.getBoundingClientRect();
+        // Header is visible if its bottom is below the top of viewport
+        headerVisible = rect.bottom > 100;
+      }
+
+      if (footer) {
+        const rect = footer.getBoundingClientRect();
+        // Footer is visible if its top is above the bottom of viewport
+        footerVisible = rect.top < window.innerHeight - 100;
+      }
+
+      // Show nav only when neither header nor footer is significantly visible
+      setIsNavVisible(!headerVisible && !footerVisible);
+    };
+
+    // Check on scroll
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    // Initial check
+    checkVisibility();
+
+    return () => window.removeEventListener('scroll', checkVisibility);
+  }, []);
 
   if (cards.length === 0) return null;
 
@@ -27,9 +67,14 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="relative w-full bg-white py-16 md:py-20 lg:py-24 overflow-hidden"
     >
-      {/* Fixed Floating Navigation - Always visible */}
+      {/* Floating Navigation - Only visible when section is in view */}
       {cards.length > 0 && (
-        <div className="fixed right-4 md:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-50">
+        <div
+          className={clsx(
+            "fixed right-4 md:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-50 transition-opacity duration-300",
+            isNavVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+          )}
+        >
           <div className="bg-[#F2F2F2] rounded-[10px] p-3 md:p-4 flex flex-col gap-4 md:gap-5 shadow-lg max-w-[180px] md:max-w-[220px]">
             {cards.map((card: any, idx: number) => (
               <button
@@ -180,8 +225,21 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
                         isImageLeft ? "lg:flex-row" : "lg:flex-row-reverse"
                       )}
                     >
-                      {/* Image with Freeda logo badge */}
-                      {isFilled.image(step.step_image) && (
+                      {/* Image with Freeda logo badge or Lottie animation */}
+                      {/* Hardcode Lottie for first step of first card */}
+                      {selectedIndex === 0 && stepIndex === 0 ? (
+                        <UseCaseLottieAnimation
+                          src="/animations/step1-config.json"
+                          className="w-full lg:w-auto"
+                        />
+                      ) : step.use_composition ? (
+                        <UseCaseImageComposition
+                          className="w-full lg:w-auto"
+                          mainImage={step.composition_main_image?.url || "/images/use-cases/main-screenshot.png"}
+                          cardImage={step.composition_card_image?.url || "/images/use-cases/card-requirements.png"}
+                          smallImage={step.composition_small_image?.url || "/images/use-cases/small-frame.png"}
+                        />
+                      ) : isFilled.image(step.step_image) ? (
                         <div className="relative w-full lg:w-[523px] h-[400px] lg:h-[558px] shrink-0 rounded-[10px] overflow-hidden">
                           <PrismicNextImage
                             field={step.step_image}
@@ -190,6 +248,8 @@ const UseCaseCards: FC<UseCaseCardsProps> = ({ slice }) => {
                             fallbackAlt=""
                           />
                         </div>
+                      ) : (
+                        <UseCaseImageComposition className="w-full lg:w-auto" />
                       )}
 
                       {/* Content */}

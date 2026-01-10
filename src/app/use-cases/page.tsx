@@ -1,21 +1,13 @@
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
 import { createClient } from "../../../prismicio";
-import { useCasesSlices } from "@/mocks/use-cases";
 
 export default async function UseCasesPage() {
-  let slices;
+  const client = createClient();
+  const page = await client.getSingle("use_cases_page");
 
-  try {
-    const client = createClient();
-    const page = await client.getSingle("use_cases_page");
-    slices = page.data.slices;
-  } catch {
-    slices = useCasesSlices;
-  }
-
-  // Replace any GlobalPresence slices with data from homepage
-  const processedSlices = await replaceGlobalPresenceWithHomepage(slices as any[]);
+  // Replace GlobalPresence with homepage version
+  const processedSlices = await replaceGlobalPresenceWithHomepage(page.data.slices as any[]);
 
   return (
     <main>
@@ -37,7 +29,6 @@ async function replaceGlobalPresenceWithHomepage(slices: any[]) {
 
     if (!homepageGlobalPresence) return slices;
 
-    // Replace all global_presence slices with the one from homepage
     return slices.map((slice: any) =>
       slice.slice_type === "global_presence" ? homepageGlobalPresence : slice
     );

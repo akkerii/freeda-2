@@ -78,6 +78,8 @@ export const useCasesSlices = [
             alt: "Configuration setup",
             dimensions: { width: 523, height: 560 },
           },
+          step1_use_lottie: true,
+          step1_lottie_url: "/animations/step1-config.json",
           step1_tags: [
             { type: "list-item", text: "Applicable accessibility", spans: [] },
             { type: "list-item", text: "Building type", spans: [] },
@@ -228,8 +230,8 @@ export const useCasesSlices = [
       {
         step_number: "1",
         step_title: "1 - Define use case",
-        step_description: [{ type: "paragraph", text: "Project type, location, regulations, documents, objectives", spans: [] }],
-        step_icon: {
+        step_description: "Project type, location, regulations, documents, objectives",
+        icon: {
           url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7ea6bef2-4125-4a2f-b850-0c6b8f4affbb",
           alt: "Define use case icon",
           dimensions: { width: 143, height: 143 },
@@ -238,8 +240,8 @@ export const useCasesSlices = [
       {
         step_number: "2",
         step_title: "2 - Analyse documents",
-        step_description: [{ type: "paragraph", text: "Plans and technical files are analysed by Freeda, with expert validation", spans: [] }],
-        step_icon: {
+        step_description: "Plans and technical files are analysed by Freeda, with expert validation",
+        icon: {
           url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/94798e6c-2dd6-4101-8592-e80bb7fd05ac",
           alt: "Analyse documents icon",
           dimensions: { width: 143, height: 143 },
@@ -248,8 +250,8 @@ export const useCasesSlices = [
       {
         step_number: "3",
         step_title: "3 - Act with clarity",
-        step_description: [{ type: "paragraph", text: "Receive structured, custom reports to support decisions & next steps.", spans: [] }],
-        step_icon: {
+        step_description: "Receive structured, custom reports to support decisions & next steps.",
+        icon: {
           url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/632174c0-1c05-477b-b68c-98643560eed1",
           alt: "Act with clarity icon",
           dimensions: { width: 143, height: 143 },

@@ -4,6 +4,7 @@ import { FC, useState } from "react";
 import { Content, isFilled } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
+import UseCaseLottieAnimation from "@/components/UseCaseLottieAnimation";
 
 export type UseCaseCarouselProps =
   SliceComponentProps<Content.UseCaseCarouselSlice>;
@@ -184,24 +185,11 @@ const UseCaseCarousel: FC<UseCaseCarouselProps> = ({ slice }) => {
 
             {/* Step 1 - Image Left, Content Right */}
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-[111px] items-center">
-              {/* Image */}
-              <div className="w-full lg:w-[523px] h-[400px] lg:h-[560px] relative rounded-[10px] overflow-hidden flex-shrink-0">
-                {isFilled.image(selectedCase.step1_image) ? (
-                  <PrismicNextImage
-                    field={selectedCase.step1_image}
-                    fill
-                    className="object-cover grayscale"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#F5F5F5]" />
-                )}
-                {/* Icon Badge */}
-                <div className="absolute bottom-6 left-6">
-                  <div className="w-[76px] h-[76px] rounded-full bg-[#F02C2C] flex items-center justify-center">
-                    <Step1Icon />
-                  </div>
-                </div>
-              </div>
+              {/* Lottie Animation for Step 1 */}
+              <UseCaseLottieAnimation
+                src="/animations/step1-config.json"
+                className="w-full lg:w-auto"
+              />
 
               {/* Content */}
               <div className="flex-1">
