@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Mono } from "next/font/google";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "../../prismicio";
+import { ScrollObserver } from "@/components/ScrollObserver";
 import "./globals.css";
 
 // Google Fonts
@@ -41,6 +42,7 @@ export default function RootLayout({
         className={`${inter.variable} ${spaceMono.variable} antialiased`}
         suppressHydrationWarning
       >
+        <ScrollObserver />
         {children}
         <PrismicPreview repositoryName={repositoryName} />
       </body>

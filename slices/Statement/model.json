@@ -1,0 +1,58 @@
+{
+  "id": "statement",
+  "type": "SharedSlice",
+  "name": "Statement",
+  "description": "A powerful statement or quote section",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Light background statement",
+      "imageUrl": "",
+      "primary": {
+        "statement": {
+          "type": "Text",
+          "config": {
+            "label": "Statement",
+            "placeholder": "Made for Fast Growing Teams..."
+          }
+        },
+        "subtitle": {
+          "type": "Text",
+          "config": {
+            "label": "Subtitle",
+            "placeholder": "Optional subtitle text"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Dark background statement",
+      "imageUrl": "",
+      "primary": {
+        "statement": {
+          "type": "Text",
+          "config": {
+            "label": "Statement",
+            "placeholder": "Made for Fast Growing Teams..."
+          }
+        },
+        "subtitle": {
+          "type": "Text",
+          "config": {
+            "label": "Subtitle",
+            "placeholder": "Optional subtitle text"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

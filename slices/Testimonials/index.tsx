@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { Content } from "@prismicio/client";
 import { isFilled } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
@@ -8,33 +8,41 @@ import { PrismicNextImage } from "@prismicio/next";
 
 export type TestimonialsProps = SliceComponentProps<Content.TestimonialsSlice>;
 
-// Helper function to convert YouTube URL to embed URL
-function getYouTubeEmbedUrl(url: string): string | null {
-  if (!url) return null;
-
-  // Match various YouTube URL formats
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-  const match = url.match(regExp);
-  const videoId = match && match[2].length === 11 ? match[2] : null;
-
-  if (!videoId) return null;
-
-  // Check for timestamp parameter (t= or start=)
-  const timeMatch = url.match(/[?&](t|start)=(\d+)/);
-  const startTime = timeMatch ? timeMatch[2] : null;
-
-  return `https://www.youtube.com/embed/${videoId}${startTime ? `?start=${startTime}` : ''}`;
-}
-
 const Testimonials = ({ slice }: TestimonialsProps) => {
-  // Track which testimonial is selected (0 = first card by default)
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
-  // Get the active testimonial data
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   const items = (slice.items || []) as any[];
   const primary = slice.primary as any;
 
-  // Get active testimonial - ensure we have items and valid index
+  const handleSelect = (index: number) => {
+    if (index === selectedIndex || isTransitioning) return;
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setSelectedIndex(index);
+      setIsTransitioning(false);
+    }, 300);
+  };
+
   const activeItem = items[selectedIndex];
   const activeTestimonial = activeItem
     ? {
@@ -43,147 +51,156 @@ const Testimonials = ({ slice }: TestimonialsProps) => {
         authorImage: activeItem.author_image,
         authorName: activeItem.author_name,
         authorTitle: activeItem.author_title,
-        videoUrl: activeItem.video_url,
       }
-    : {
-        logo: primary.featured_logo,
-        quote: primary.featured_quote,
-        authorImage: primary.author_image,
-        authorName: primary.author_name,
-        authorTitle: primary.author_title,
-        videoUrl: null,
-      };
+    : null;
 
   return (
     <section
+      ref={sectionRef}
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="relative bg-white py-12 md:py-16"
+      className="relative bg-[#f5f5f3] py-32 md:py-44 overflow-hidden"
     >
-      <div className="w-full mx-auto px-5 md:px-10 lg:px-16 xl:px-24">
-        {/* Title */}
+      {/* Subtle gradient */}
+      <div
+        className="absolute bottom-0 right-0 w-[600px] h-[600px] rounded-full opacity-30 pointer-events-none blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(201, 210, 231, 0.5) 0%, transparent 70%)' }}
+      />
+
+      <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16 lg:px-20">
+        {/* Header */}
         {primary.title && (
-          <h2 className="font-trap text-3xl md:text-[38px] font-semibold leading-[1.16] text-black text-center mb-10 md:mb-14">
-            {primary.title}
-          </h2>
+          <div
+            className={`text-center mb-20 md:mb-28 transition-all duration-1000 ease-out ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'
+            }`}
+          >
+            <div className="inline-flex items-center gap-3 mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e85a4f]" />
+              <span className="text-[11px] tracking-[0.3em] uppercase text-[#181520]/30">
+                Testimonials
+              </span>
+            </div>
+            <h2 className="font-trap text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#181520]">
+              {primary.title}
+            </h2>
+          </div>
         )}
 
-        {/* Layout Container */}
-        <div className="flex flex-col lg:flex-row gap-5 items-stretch">
-          {/* Featured Testimonial Card - Left */}
-          <article className="relative w-full lg:w-[343px] h-auto lg:h-[427px] bg-[#F2F2F2] rounded-[10px] p-[33px] flex flex-col flex-shrink-0 overflow-hidden">
-            {/* Logo and Quote Section */}
-            <div className="flex flex-col gap-6 flex-1 min-h-0">
-              {/* Company Logo */}
-              {isFilled.image(activeTestimonial.logo) && (
-                <div className="h-[31px] w-full max-w-[153px] flex-shrink-0">
-                  <PrismicNextImage
-                    field={activeTestimonial.logo}
-                    className="h-full w-auto object-contain object-left"
-                    fallbackAlt=""
-                  />
+        {/* Testimonial Content */}
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          {/* Left - Quote */}
+          <div
+            className={`transition-all duration-1000 ease-out ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'
+            }`}
+            style={{ transitionDelay: '200ms' }}
+          >
+            {activeTestimonial && (
+              <div className={`transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}>
+                {/* Large quote mark */}
+                <div className="mb-8">
+                  <span className="text-[120px] leading-none text-[#e85a4f]/20 font-serif">"</span>
                 </div>
-              )}
 
-              {/* Quote */}
-              {isFilled.richText(activeTestimonial.quote) && (
-                <div className="font-inter text-[16px] text-black leading-normal [&_p]:m-0 overflow-y-auto flex-1">
-                  <span className="block text-[36px] leading-none mb-1">"</span>
-                  <PrismicRichText field={activeTestimonial.quote} />
-                </div>
-              )}
-            </div>
+                {/* Quote */}
+                {isFilled.richText(activeTestimonial.quote) && (
+                  <div className="mb-12 -mt-16">
+                    <div className="text-[clamp(1.25rem,3vw,2rem)] font-trap font-medium leading-[1.4] tracking-[-0.02em] text-[#181520] [&_p]:m-0">
+                      <PrismicRichText field={activeTestimonial.quote} />
+                    </div>
+                  </div>
+                )}
 
-            {/* Author Info */}
-            <div className="flex flex-col gap-[14px] mt-4 flex-shrink-0">
-              {/* Author Image */}
-              {isFilled.image(activeTestimonial.authorImage) && (
-                <div className="w-[49px] h-[49px] rounded-full overflow-hidden">
-                  <PrismicNextImage
-                    field={activeTestimonial.authorImage}
-                    className="w-full h-full object-cover"
-                    fallbackAlt=""
-                  />
-                </div>
-              )}
-
-              {/* Author Name and Title */}
-              {activeTestimonial.authorName && (
-                <p className="font-trap text-[16px] font-semibold uppercase text-black m-0">
-                  {activeTestimonial.authorName}
-                  {activeTestimonial.authorTitle && ` - ${activeTestimonial.authorTitle}`}
-                </p>
-              )}
-            </div>
-          </article>
-
-          {/* Video - Center */}
-          <article className="relative w-full lg:flex-1 h-[250px] md:h-[350px] lg:h-[427px] bg-[#F2F2F2] rounded-[10px] overflow-hidden">
-            {/* YouTube Video Embed */}
-            {primary.youtube_url && getYouTubeEmbedUrl(primary.youtube_url) ? (
-              <div className="absolute inset-0">
-                <iframe
-                  src={getYouTubeEmbedUrl(primary.youtube_url)!}
-                  title="Testimonial Video"
-                  className="w-full h-full"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-20 h-20 text-[#F02C2C]" viewBox="0 0 100 100" fill="currentColor">
-                  <polygon points="30,20 30,80 80,50" />
-                </svg>
-              </div>
-            )}
-          </article>
-
-          {/* Side Cards - Right Column - Clickable (hide selected one) */}
-          <div className="flex flex-col gap-5 w-full lg:w-[280px] flex-shrink-0 lg:pt-[210px]">
-            {/* Only show non-selected testimonial cards */}
-            {items.map((item: any, index: number) => {
-              // Skip the currently selected item
-              if (index === selectedIndex) return null;
-
-              return (
-                <button
-                  key={index}
-                  onClick={() => setSelectedIndex(index)}
-                  className="relative h-[101px] rounded-[10px] p-8 flex items-center justify-start transition-all cursor-pointer bg-[#EDEDED] hover:bg-[#E0E0E0]"
-                >
-                  {/* Company Logo */}
-                  <div className="h-[48px] w-[110px]">
-                    {isFilled.image(item.company_logo) ? (
+                {/* Author */}
+                <div className="flex items-center gap-5">
+                  {isFilled.image(activeTestimonial.authorImage) && (
+                    <div className="w-14 h-14 rounded-full overflow-hidden bg-[#181520]/5">
                       <PrismicNextImage
-                        field={item.company_logo}
-                        className="h-full w-auto object-contain object-left"
+                        field={activeTestimonial.authorImage}
+                        className="w-full h-full object-cover"
                         fallbackAlt=""
                       />
-                    ) : (
-                      <span className="text-sm text-black/50">No logo</span>
-                    )}
-                  </div>
-
-                  {/* Red Dot */}
-                  <div className="absolute right-[29px] top-[15px] w-[17px] h-[17px]">
-                    <svg className="block size-full" fill="none" viewBox="0 0 17 17">
-                      <circle cx="8.5" cy="8.5" fill="#F02C2C" r="8.5" />
-                    </svg>
-                  </div>
-
-                  {/* Coming Soon Text */}
-                  {item.is_coming_soon && (
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 translate-x-[38px]">
-                      <p className="font-inter text-[13px] text-black/30 leading-[1.45] tracking-[-0.065px] text-center m-0">
-                        coming soon
-                      </p>
                     </div>
                   )}
-                </button>
-              );
-            })}
+                  <div>
+                    {activeTestimonial.authorName && (
+                      <p className="font-trap text-[16px] font-medium text-[#181520] mb-1">
+                        {activeTestimonial.authorName}
+                      </p>
+                    )}
+                    {activeTestimonial.authorTitle && (
+                      <p className="text-[14px] text-[#181520]/50">
+                        {activeTestimonial.authorTitle}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Right - Selector */}
+          <div
+            className={`transition-all duration-1000 ease-out ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'
+            }`}
+            style={{ transitionDelay: '400ms' }}
+          >
+            <div className="space-y-4">
+              {items.map((item: any, index: number) => {
+                const isActive = index === selectedIndex;
+
+                return (
+                  <button
+                    key={index}
+                    onClick={() => handleSelect(index)}
+                    className={`group w-full text-left p-6 rounded-2xl border transition-all duration-500 ${
+                      isActive
+                        ? 'bg-white border-[#181520]/10 shadow-lg shadow-black/5'
+                        : 'bg-transparent border-transparent hover:bg-white/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-6">
+                      {/* Company Logo */}
+                      <div className="w-24 h-8 flex-shrink-0">
+                        {isFilled.image(item.company_logo) && (
+                          <PrismicNextImage
+                            field={item.company_logo}
+                            className={`h-full w-auto object-contain object-left transition-all duration-500 ${
+                              isActive ? 'opacity-70 grayscale-0' : 'opacity-30 grayscale group-hover:opacity-50'
+                            }`}
+                            fallbackAlt=""
+                          />
+                        )}
+                      </div>
+
+                      {/* Arrow indicator */}
+                      <div className="flex-1" />
+                      <div
+                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
+                          isActive
+                            ? 'bg-[#e85a4f]'
+                            : 'bg-[#181520]/5 group-hover:bg-[#181520]/10'
+                        }`}
+                      >
+                        <svg
+                          className={`w-4 h-4 transition-all duration-500 ${
+                            isActive ? 'text-white' : 'text-[#181520]/30'
+                          }`}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

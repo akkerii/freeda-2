@@ -2,199 +2,204 @@
 
 import { useState, useRef, useEffect } from "react";
 import type { HeroSlice } from "@/prismicio-types";
-import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { SliceComponentProps } from "@prismicio/react";
+import { PrismicNextLink } from "@prismicio/next";
+import Link from "next/link";
 
 export type HeroProps = SliceComponentProps<HeroSlice>;
 
 const Hero = ({ slice }: HeroProps) => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [scrollY, setScrollY] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false);
-      }
+    const timer = setTimeout(() => setIsLoaded(true), 300);
+
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
+
+  // Calculate opacity based on scroll - fade out faster
+  const heroOpacity = Math.max(0, 1 - (scrollY / 400));
 
   return (
     <section
+      ref={heroRef}
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="relative w-full h-[700px] sm:h-[800px] md:h-[900px] xl:h-[982px] bg-[#F2F2F2] overflow-hidden"
+      className="relative bg-[#c9d2e7] min-h-screen overflow-hidden"
     >
-      {/* Floor Plan SVG Background Overlay */}
+      {/* Gradient background */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ mixBlendMode: 'color-dodge' }}
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.4) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(200,210,230,0.6) 0%, transparent 50%)',
+        }}
+      />
+
+      {/* Animated gradient orbs */}
+      <div
+        className="absolute w-[800px] h-[800px] rounded-full opacity-30 blur-3xl pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(180,190,220,0.8) 0%, transparent 70%)',
+          top: '10%',
+          left: '20%',
+          transform: `translate(${scrollY * 0.05}px, ${scrollY * 0.02}px)`,
+        }}
+      />
+      <div
+        className="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-3xl pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(220,180,180,0.6) 0%, transparent 70%)',
+          bottom: '20%',
+          right: '10%',
+          transform: `translate(${-scrollY * 0.03}px, ${-scrollY * 0.04}px)`,
+        }}
+      />
+
+      {/* Header */}
+      <header
+        className="absolute top-0 left-0 right-0 z-50"
+        style={{
+          opacity: heroOpacity,
+        }}
       >
-        <img
-          src="/images/hero-floor-plan.svg"
-          alt=""
-          className="w-full h-full object-cover"
-        />
-      </div>
+        <div className="flex items-center justify-between px-10 md:px-16 lg:px-20 py-8 md:py-10">
+          {/* Logo */}
+          <Link href="/" className="group">
+            <span className="text-[15px] md:text-[17px] font-medium tracking-[0.15em] uppercase text-[#181520]">
+              Freeda
+            </span>
+          </Link>
 
-      {/* Vector 5 - Left Vertical Line (animated LED effect going up) */}
-      <div className="absolute left-[28%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-20 hero-line-left" />
+          {/* Nav */}
+          <nav className="hidden lg:flex items-center gap-12">
+            {["Work", "About", "Resources"].map((item) => (
+              <a
+                key={item}
+                href={item === "About" ? "/working-with-freeda" : item === "Resources" ? "/resources" : "#"}
+                className="group relative text-[13px] tracking-[0.05em] text-[#181520]/60 hover:text-[#181520] transition-colors duration-300"
+              >
+                {item}
+                <span className="absolute left-0 -bottom-1 w-full h-[1px] bg-[#181520] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+              </a>
+            ))}
+          </nav>
 
-      {/* Vector 7 - Right Vertical Line (animated LED effect going down) */}
-      <div className="absolute right-[26%] top-0 w-[1.26px] h-full pointer-events-none hidden lg:block z-20 hero-line-right" />
+          {/* CTA */}
+          <PrismicNextLink
+            field={slice.primary.header_button_link}
+            className="text-[13px] tracking-[0.05em] text-[#181520]/60 hover:text-[#181520] transition-colors duration-300"
+          >
+            Contact
+          </PrismicNextLink>
+        </div>
+      </header>
 
-      {/* Decorative Red Dots with "12300" Labels */}
-      {/* Top Left - near Vector 5 (moved up to avoid title overlap) */}
-      <div className="absolute left-[28%] top-[10%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-1">
-        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
+      {/* Main Hero Content */}
+      <div
+        className="relative min-h-screen flex items-center justify-center px-10 md:px-16 lg:px-20"
+        style={{
+          opacity: heroOpacity,
+          transform: `translateY(${scrollY * 0.3}px)`,
+        }}
+      >
+        <div className="text-center max-w-[1400px]">
+          {/* Eyebrow */}
+          <div
+            className={`mb-8 md:mb-12 transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+            style={{ transitionDelay: '200ms' }}
+          >
+            <span className="text-[11px] md:text-[12px] tracking-[0.3em] uppercase text-[#181520]/40">
+              Construction Risk Intelligence
+            </span>
+          </div>
 
-      {/* Middle Left - near Vector 5 */}
-      <div className="absolute left-[28%] top-[60%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-2">
-        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
-
-      {/* Bottom Left - near Vector 5 */}
-      <div className="absolute left-[28%] top-[70.5%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-3">
-        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
-
-      {/* Far Left Bottom */}
-      <div className="absolute left-[15%] top-[81%] hidden lg:flex items-start gap-2 pointer-events-none z-20 -translate-x-[2.5px] hero-number-left-4">
-        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
-
-      {/* Top Right - dot at top level of number */}
-      <div className="absolute right-[26%] top-[14%] hidden lg:flex items-start gap-2 pointer-events-none z-20 translate-x-[calc(100%-2.75px)] hero-number-right-1">
-        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
-
-      {/* Upper Middle Right - number centered on line */}
-      <div className="absolute right-[26%] top-[27%] hidden lg:flex items-center pointer-events-none z-20 translate-x-[28%] hero-number-right-2">
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
-
-      {/* Middle Right - dot at top level of number */}
-      <div className="absolute right-[26%] top-[60%] hidden lg:flex items-start gap-2 pointer-events-none z-20 translate-x-[200%] hero-number-right-3">
-        <div className="w-[5px] h-[5px] rounded-full bg-[#F02C2C] mt-2" />
-        <span className="font-mono text-[20px] text-[#F02C2C] tracking-[-1px] uppercase">12300</span>
-      </div>
-
-      {/* Header - Full width */}
-      <div className="relative z-[9999] flex items-center justify-between px-5 md:px-10 lg:px-14 py-6 md:py-8">
-        {/* Left: Navigation */}
-        <nav className="hidden md:flex items-center gap-8 z-10">
-          {/* Applications Dropdown */}
-          <div className="relative" ref={dropdownRef}>
-            <button
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity flex items-center gap-1"
+          {/* Main headline */}
+          <div className="overflow-hidden mb-6">
+            <h1
+              className={`font-trap text-[clamp(3.5rem,15vw,12rem)] font-medium leading-[0.9] tracking-[-0.04em] text-[#181520] transition-all duration-1000 ${isLoaded ? 'translate-y-0' : 'translate-y-full'}`}
+              style={{ transitionDelay: '400ms' }}
             >
-              Applications
-              <svg className={`w-4 h-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            {/* Dropdown Menu */}
-            {isDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-[10000]">
-                <a href="/case-study" className="block px-4 py-3 font-mono text-[14px] text-black no-underline hover:bg-gray-100 rounded-t-lg transition-colors">
-                  Case Study
-                </a>
-                <a href="/use-cases" className="block px-4 py-3 font-mono text-[14px] text-black no-underline hover:bg-gray-100 rounded-b-lg transition-colors">
-                  Use Cases
-                </a>
-              </div>
-            )}
+              You build.
+            </h1>
           </div>
-          <a href="/working-with-freeda" className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity">
-            Working with Freeda
-          </a>
-          <a href="/resources" className="font-mono text-[16px] leading-[145%] text-black no-underline hover:opacity-70 transition-opacity">
-            Resources
-          </a>
-        </nav>
-
-        {/* Center: Logo */}
-        <a href="/" className="flex items-center no-underline hover:opacity-80 transition-opacity absolute left-1/2 -translate-x-1/2 z-0">
-          <img
-            src="/images/freeda-logo-dark.svg"
-            alt="Freeda"
-            className="h-8 md:h-10 lg:h-12 w-auto"
-          />
-        </a>
-
-        {/* Right: Contact Button */}
-        <PrismicNextLink
-          field={slice.primary.header_button_link}
-          className="hidden sm:flex items-center justify-center px-4 py-3 bg-[#F2F2F2] border-2 border-black/15 rounded-[9px] font-mono text-sm lg:text-[18px] leading-[145%] text-black no-underline hover:bg-black/5 transition-colors z-10"
-        >
-          {slice.primary.header_button_text || "Discuss a project"}
-        </PrismicNextLink>
-      </div>
-
-      {/* Main Container */}
-      <div className="relative z-10 max-w-[1250px] mx-auto px-5 md:px-10">
-        {/* Hero Content */}
-        <div className="flex flex-col items-center text-center pt-8 md:pt-12 lg:pt-16 xl:pt-20">
-          {/* Title */}
-          <h1 className="font-trap text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-semibold leading-[1.1] tracking-[-1.6px] text-black max-w-[1152px] whitespace-pre-line">
-            {slice.primary.heading || "You build. We double-check."}
-          </h1>
-
-          {/* Description */}
-          <div className="mt-4 md:mt-6 max-w-[705px] font-inter text-sm sm:text-base md:text-lg xl:text-[18px] font-normal leading-[145%] tracking-[-0.09px] text-black/65 [&_p]:m-0">
-            {slice.primary.description && slice.primary.description.length > 0 ? (
-              <PrismicRichText field={slice.primary.description} />
-            ) : (
-              <p>Construction risk starts long before the site opens. Freeda analyses plans and technical documents to detect errors early - before they turn into delays, redesigns, or disputes.</p>
-            )}
+          <div className="overflow-hidden mb-10 md:mb-16">
+            <h1
+              className={`font-trap text-[clamp(3.5rem,15vw,12rem)] font-medium leading-[0.9] tracking-[-0.04em] text-[#181520] transition-all duration-1000 ${isLoaded ? 'translate-y-0' : 'translate-y-full'}`}
+              style={{ transitionDelay: '600ms' }}
+            >
+              We <span className="text-[#e85a4f]">de-risk</span>.
+            </h1>
           </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mt-6 md:mt-8">
+          {/* Subtitle */}
+          <div
+            className={`max-w-[600px] mx-auto mb-12 md:mb-16 transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+            style={{ transitionDelay: '800ms' }}
+          >
+            <p className="text-[16px] md:text-[18px] leading-[1.7] text-[#181520]/50">
+              AI-powered analysis of construction documents to identify risks before they become costly problems.
+            </p>
+          </div>
+
+          {/* CTA */}
+          <div
+            className={`transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+            style={{ transitionDelay: '1000ms' }}
+          >
             <PrismicNextLink
               field={slice.primary.primary_button_link}
-              className="inline-flex items-center justify-center h-[50px] px-4 bg-[#F02C2C] rounded-[9px] font-mono text-base md:text-lg xl:text-[18px] leading-[145%] text-white no-underline hover:bg-[#d92626] transition-colors"
+              className="group inline-flex items-center gap-4"
             >
-              {slice.primary.primary_button_text || "Discuss a project"}
-            </PrismicNextLink>
-            <PrismicNextLink
-              field={slice.primary.secondary_button_link}
-              className="inline-flex items-center justify-center h-[50px] px-4 border-2 border-black/15 rounded-[9px] font-mono text-base md:text-lg xl:text-[18px] leading-[145%] text-black no-underline hover:border-black/30 transition-colors"
-            >
-              {slice.primary.secondary_button_text || "Explore use cases"}
+              <span className="relative px-8 py-4 bg-[#181520] text-white text-[13px] tracking-[0.1em] uppercase rounded-full overflow-hidden">
+                <span className="relative z-10">{slice.primary.primary_button_text || "Start a project"}</span>
+                <span className="absolute inset-0 bg-[#e85a4f] translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+              </span>
             </PrismicNextLink>
           </div>
-
         </div>
       </div>
 
-      {/* Hero Image - fixed position from bottom */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 w-[95%] max-w-[1400px] translate-y-[10%] sm:translate-y-[5%] md:translate-y-[0%] xl:translate-y-[5%]">
-        {slice.primary.hero_image?.url ? (
-          <PrismicNextImage
-            field={slice.primary.hero_image}
-            className="w-full h-auto"
-            priority
-            fallbackAlt=""
-          />
-        ) : (
-          <img
-            src="/images/hero-dashboard.png"
-            alt="Freeda Dashboard"
-            className="w-full h-auto"
-          />
-        )}
+      {/* Scroll indicator */}
+      <div
+        className={`absolute bottom-10 left-1/2 -translate-x-1/2 transition-all duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        style={{
+          opacity: heroOpacity * 0.6,
+          transitionDelay: '1200ms',
+        }}
+      >
+        <div className="flex flex-col items-center gap-3">
+          <span className="text-[10px] tracking-[0.2em] uppercase text-[#181520]/30">Scroll</span>
+          <div className="w-[1px] h-12 bg-[#181520]/10 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-6 bg-[#181520]/40 animate-scroll-indicator" />
+          </div>
+        </div>
       </div>
+
+      <style jsx>{`
+        @keyframes scroll-indicator {
+          0%, 100% {
+            transform: translateY(-100%);
+          }
+          50% {
+            transform: translateY(200%);
+          }
+        }
+        .animate-scroll-indicator {
+          animation: scroll-indicator 2s ease-in-out infinite;
+        }
+      `}</style>
     </section>
   );
 };
