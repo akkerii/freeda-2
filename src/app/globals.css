@@ -1339,3 +1339,630 @@ html {
   -webkit-mask-image: linear-gradient(to bottom, black 0%, black 100%, black 100%);
   mask-image: linear-gradient(to bottom, black 0%, black 100%, black 100%);
 }
+
+/* ========================================
+   AWWWARDS-LEVEL SCROLL EXPERIENCE
+   Premium velocity-based effects
+   ======================================== */
+
+/* Scrolling state indicator on body */
+[data-scrolling="true"] {
+  --scroll-active: 1;
+}
+
+[data-scrolling="false"] {
+  --scroll-active: 0;
+}
+
+/* Velocity-based blur effect */
+[data-scroll-velocity="blur"] {
+  transition: filter 0.2s ease-out;
+  will-change: filter;
+}
+
+/* Velocity-based opacity effect */
+[data-scroll-velocity="opacity"] {
+  transition: opacity 0.2s ease-out;
+  will-change: opacity;
+}
+
+/* Velocity-based scale effect */
+[data-scroll-velocity="scale"] {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* Split text animation styles */
+.split-text {
+  display: inline-block;
+}
+
+/* Counter animation */
+.counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enhanced section transitions during scroll */
+.scroll-container[data-scrolling="true"] .section-entrance {
+  transition-duration: 0.6s;
+}
+
+/* Faster transitions while scrolling fast */
+.scroll-container[data-scrolling="true"] .scroll-section {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Scroll snap hints for premium feel */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* Depth layers for scroll stacking */
+.depth-layer-1 { z-index: 10; transform: translateZ(0); }
+.depth-layer-2 { z-index: 20; transform: translateZ(10px); }
+.depth-layer-3 { z-index: 30; transform: translateZ(20px); }
+.depth-layer-4 { z-index: 40; transform: translateZ(30px); }
+.depth-layer-5 { z-index: 50; transform: translateZ(40px); }
+
+/* Preserve 3D for depth effects */
+.preserve-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Scroll-triggered gradient animations */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.scroll-gradient-animate {
+  background-size: 200% 200%;
+  animation: gradientFlow 8s ease infinite;
+  animation-play-state: paused;
+}
+
+.scroll-container[data-scrolling="true"] .scroll-gradient-animate {
+  animation-play-state: running;
+}
+
+/* Text scramble effect placeholder */
+.text-scramble {
+  position: relative;
+  display: inline-block;
+}
+
+/* Smooth image loading */
+.image-reveal {
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 0.8s ease-out, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-reveal.loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Horizontal scroll section styles */
+.horizontal-scroll-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  will-change: transform;
+}
+
+.horizontal-scroll-item {
+  flex: 0 0 100vw;
+  min-width: 100vw;
+}
+
+/* Enhanced cursor hover targets */
+[data-cursor-hover] {
+  cursor: none;
+}
+
+/* Scroll reveal with 3D rotation */
+.scroll-reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(10deg) translateY(50px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-3d.is-inview {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0);
+}
+
+/* Floating elements with scroll-based wobble */
+@keyframes scrollWobble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(1deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+  75% { transform: translateY(-6px) rotate(0.5deg); }
+}
+
+.scroll-wobble {
+  animation: scrollWobble 4s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.scroll-container[data-scrolling="true"] .scroll-wobble {
+  animation-play-state: running;
+}
+
+/* Magnetic button base styles */
+.magnetic {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.magnetic > * {
+  pointer-events: none;
+}
+
+/* Section overlap with shadow depth */
+.section-overlap-shadow {
+  position: relative;
+  margin-top: -80px;
+  z-index: 1;
+}
+
+.section-overlap-shadow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 100px;
+  background: inherit;
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, 0.15);
+  z-index: -1;
+}
+
+/* Text mask gradient reveal */
+.text-mask-reveal {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-mask-reveal.is-inview {
+  background-position: 0% 0;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Scroll-triggered line drawing */
+.line-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.line-draw.is-inview {
+  stroke-dashoffset: 0;
+}
+
+/* Premium loading skeleton */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.05) 0%,
+    rgba(255,255,255,0.1) 50%,
+    rgba(255,255,255,0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* Scroll-triggered counter styles */
+.scroll-counter {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Enhanced easing curves */
+.ease-premium {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ease-bounce {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ease-smooth {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll-based color transitions */
+.scroll-color-shift {
+  transition: color 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+/* Perspective container for 3D effects */
+.perspective-container {
+  perspective: 2000px;
+  perspective-origin: center center;
+}
+
+/* Card tilt on hover */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+}
+
+.tilt-card:hover {
+  transform: rotateY(5deg) rotateX(5deg);
+}
+
+/* Scroll-triggered image pan */
+.image-pan {
+  overflow: hidden;
+}
+
+.image-pan img {
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* Premium focus states */
+:focus-visible {
+  outline: 2px solid rgba(232, 90, 79, 0.5);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ========================================
+   NOOMO-STYLE PREMIUM SCROLL ENHANCEMENTS
+   ======================================== */
+
+/* Scroll velocity blur - more intense */
+.velocity-blur-intense {
+  transition: filter 0.15s ease-out;
+}
+
+.scroll-container[data-scrolling="true"] .velocity-blur-intense {
+  filter: blur(2px);
+}
+
+/* Scroll stretch effect - elements stretch slightly when scrolling */
+.scroll-stretch {
+  transition: transform 0.2s ease-out;
+}
+
+.scroll-container[data-scrolling="true"] .scroll-stretch {
+  transform: scaleY(1.02);
+}
+
+/* Scroll compress effect */
+.scroll-compress {
+  transition: transform 0.2s ease-out;
+}
+
+.scroll-container[data-scrolling="true"] .scroll-compress {
+  transform: scaleY(0.98);
+}
+
+/* Scroll skew effect - subtle tilt during scroll */
+.scroll-skew-down {
+  transition: transform 0.15s ease-out;
+}
+
+.scroll-container[data-scrolling="true"] .scroll-skew-down {
+  transform: skewY(1deg);
+}
+
+.scroll-skew-up {
+  transition: transform 0.15s ease-out;
+}
+
+.scroll-container[data-scrolling="true"] .scroll-skew-up {
+  transform: skewY(-1deg);
+}
+
+/* Section parallax depth classes */
+.parallax-slow { --parallax-speed: 0.03; }
+.parallax-medium { --parallax-speed: 0.08; }
+.parallax-fast { --parallax-speed: 0.15; }
+
+/* Floating orbs base animation */
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -30px) scale(1.05);
+  }
+  50% {
+    transform: translate(-15px, -50px) scale(0.95);
+  }
+  75% {
+    transform: translate(25px, -20px) scale(1.02);
+  }
+}
+
+.floating-orb {
+  animation: orbFloat 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-orb:nth-child(2) {
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+.floating-orb:nth-child(3) {
+  animation-delay: -10s;
+  animation-duration: 18s;
+}
+
+/* Enhanced scroll reveal with rotation */
+@keyframes revealRotate {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.reveal-rotate {
+  opacity: 0;
+}
+
+.reveal-rotate.is-inview {
+  animation: revealRotate 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered reveal delays */
+.reveal-stagger-1 { animation-delay: 0ms; }
+.reveal-stagger-2 { animation-delay: 100ms; }
+.reveal-stagger-3 { animation-delay: 200ms; }
+.reveal-stagger-4 { animation-delay: 300ms; }
+.reveal-stagger-5 { animation-delay: 400ms; }
+.reveal-stagger-6 { animation-delay: 500ms; }
+
+/* Section overlap curves */
+.section-curve-top {
+  position: relative;
+}
+
+.section-curve-top::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: inherit;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 1;
+}
+
+.section-curve-bottom {
+  position: relative;
+}
+
+.section-curve-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: inherit;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  z-index: 1;
+}
+
+/* Scroll-linked text gradient */
+.text-gradient-scroll {
+  background: linear-gradient(
+    90deg,
+    #181520 0%,
+    #e85a4f 50%,
+    #181520 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGradientScroll 3s ease infinite;
+  animation-play-state: paused;
+}
+
+@keyframes textGradientScroll {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.scroll-container[data-scrolling="true"] .text-gradient-scroll {
+  animation-play-state: running;
+}
+
+/* Premium button magnetic field indicator */
+.magnetic-field {
+  position: relative;
+}
+
+.magnetic-field::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(232, 90, 79, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease-out;
+  pointer-events: none;
+}
+
+.magnetic-field:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hero text scramble effect */
+@keyframes textFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.text-flicker {
+  animation: textFlicker 0.1s ease-in-out;
+}
+
+/* Scroll-based noise overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.scroll-container[data-scrolling="true"] .noise-overlay {
+  opacity: 0.03;
+}
+
+/* Enhanced link hover with underline animation */
+.link-hover-slide {
+  position: relative;
+  display: inline-block;
+}
+
+.link-hover-slide::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-hover-slide:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Progress ring animation */
+@keyframes progressRing {
+  0% { stroke-dashoffset: 283; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.progress-ring {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.progress-ring.is-inview {
+  animation: progressRing 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Cursor text reveal on hover */
+[data-cursor-text] {
+  cursor: none;
+}
+
+/* Section entrance with scale */
+.section-entrance-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-entrance-scale.is-inview {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Scroll speed indicator pulse */
+@keyframes speedPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.5); opacity: 0; }
+}
+
+.speed-indicator {
+  animation: speedPulse 0.6s ease-out;
+}
+
+/* Premium glass morphism */
+.glass-premium {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(24, 21, 32, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Scroll-triggered card elevation */
+.card-elevate {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-elevate:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.2);
+}
+
+/* Reduced motion fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-section,
+  .section-entrance,
+  [data-scroll] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .velocity-blur-intense,
+  .scroll-stretch,
+  .scroll-compress,
+  .scroll-skew-down,
+  .scroll-skew-up {
+    transform: none !important;
+    filter: none !important;
+  }
+}

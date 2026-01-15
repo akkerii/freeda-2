@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
-
 export type FooterProps = SliceComponentProps<Content.FooterSlice>;
 
 const Footer = ({ slice }: FooterProps) => {

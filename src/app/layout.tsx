@@ -3,6 +3,7 @@ import { Inter, Space_Mono } from "next/font/google";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "../../prismicio";
 import { ScrollObserver } from "@/components/ScrollObserver";
+import { ScrollTransitions } from "@/components/ScrollTransitions";
 import "./globals.css";
 
 // Google Fonts
@@ -43,7 +44,9 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ScrollObserver />
-        {children}
+        <ScrollTransitions>
+          {children}
+        </ScrollTransitions>
         <PrismicPreview repositoryName={repositoryName} />
       </body>
     </html>
